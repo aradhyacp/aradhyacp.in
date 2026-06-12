@@ -1,16 +1,10 @@
 "use client";
 
-import {
-  LucideArrowUpDown,
-  LucideExternalLink,
-  LucideHome,
-  LucideSearch,
-  LucideStar,
-} from "lucide-react";
 import { motion } from "motion/react";
-import { useMemo, useState } from "react";
-import ShinyText from "@/components/ShinyText";
+import { type ChangeEvent, type MouseEvent, useMemo, useState } from "react";
 import repoData from "@/components/sections/repo.json";
+import HandStar from "@/components/ui/HandStar";
+import { cn } from "@/lib/utils";
 
 interface Repository {
   description: string | null;
@@ -21,20 +15,23 @@ interface Repository {
   stargazers_count: number;
 }
 
+type SortBy = "stars" | "name";
+
+const repos = repoData as Repository[];
+
 export default function ProjectsPage() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [sortBy, setSortBy] = useState<"stars" | "name">("stars");
+  const [sortBy, setSortBy] = useState<SortBy>("stars");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
 
   const filteredAndSortedRepos = useMemo(() => {
-    const filtered = (repoData as Repository[]).filter((repo) => {
-      const query = searchQuery.toLowerCase();
-      return (
+    const query = searchQuery.toLowerCase();
+    const filtered = repos.filter(
+      (repo) =>
         repo.name.toLowerCase().includes(query) ||
         repo.description?.toLowerCase().includes(query) ||
         repo.language?.toLowerCase().includes(query)
-      );
-    });
+    );
 
     filtered.sort((a, b) => {
       if (sortBy === "stars") {
@@ -42,18 +39,14 @@ export default function ProjectsPage() {
           ? b.stargazers_count - a.stargazers_count
           : a.stargazers_count - b.stargazers_count;
       }
-      const nameA = a.name.toLowerCase();
-      const nameB = b.name.toLowerCase();
-      if (sortOrder === "desc") {
-        return nameB.localeCompare(nameA);
-      }
-      return nameA.localeCompare(nameB);
+      const compared = a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+      return sortOrder === "desc" ? -compared : compared;
     });
 
     return filtered;
   }, [searchQuery, sortBy, sortOrder]);
 
-  const toggleSort = (type: "stars" | "name") => {
+  const toggleSort = (type: SortBy) => {
     if (sortBy === type) {
       setSortOrder(sortOrder === "asc" ? "desc" : "asc");
     } else {
@@ -62,270 +55,158 @@ export default function ProjectsPage() {
     }
   };
 
-  const getLanguageColor = (language: string | null) => {
-    const colors: Record<string, string> = {
-      JavaScript: "text-yellow-400",
-      TypeScript: "text-blue-500",
-      Python: "text-blue-400",
-      Java: "text-orange-500",
-      Go: "text-cyan-400",
-      Rust: "text-orange-300",
-      C: "text-gray-400",
-      "C++": "text-pink-400",
-      "C#": "text-green-500",
-      HTML: "text-orange-600",
-      CSS: "text-purple-500",
-      Shell: "text-green-400",
-      Bash: "text-green-400",
-      PHP: "text-indigo-400",
-      Ruby: "text-red-500",
-      Swift: "text-orange-400",
-      Kotlin: "text-purple-400",
-      Dart: "text-teal-400",
-      Scala: "text-red-600",
-      ObjectiveC: "text-blue-400",
-      Haskell: "text-purple-600",
-      Elixir: "text-purple-500",
-      Lua: "text-blue-700",
-      Groovy: "text-sky-500",
-      PowerShell: "text-blue-600",
-      Dockerfile: "text-blue-300",
-      Makefile: "text-green-600",
-      JSON: "text-gray-300",
-      YAML: "text-red-500",
-      Markdown: "text-blue-300",
-      Vue: "text-green-500",
-      Svelte: "text-orange-500",
-      "Jupyter Notebook": "text-orange-400",
-    };
-
-    return colors[language || ""] || "text-gray-400"; // fallback
+  const handleSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
+    setSearchQuery(event.target.value);
   };
 
+  const handleSortClick = (event: MouseEvent<HTMLButtonElement>) => {
+    toggleSort(event.currentTarget.dataset.sort as SortBy);
+  };
+
+  const orderGlyph = sortOrder === "desc" ? "↓" : "↑";
+
   return (
-    <div className="relative min-h-screen bg-black text-white">
-      {/* Background Effects */}
-      <div className="fixed inset-0 -z-10">
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-zinc-900/50 to-black" />
-        <div className="dot-grid opacity-20" />
-      </div>
-
-      {/* Main Content */}
-      <section className="relative z-10 min-h-screen px-6 py-24 md:px-12 lg:px-24">
-        <div className="mx-auto max-w-7xl">
-          {/* Header */}
-          <motion.div
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            transition={{ duration: 0.6 }}
+    <div
+      className="relative min-h-screen bg-sheet px-6 py-16 text-onsheet md:px-12 lg:px-20"
+      data-zone="sheet"
+    >
+      {/* Header */}
+      <motion.header
+        animate={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: 20 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <a
+          className="type-label group inline-flex items-center gap-2 text-onsheet/60 transition-colors hover:text-signal"
+          href="/"
+        >
+          <span
+            aria-hidden="true"
+            className="transition-transform group-hover:-translate-x-1"
           >
-            {/* Back Button */}
-            <a
-              className="mb-6 inline-flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white"
-              href="/"
-            >
-              <LucideHome className="h-4 w-4" />
-              Back to Home
-            </a>
+            ←
+          </span>
+          Back to home
+        </a>
 
-            <div className="mb-2 font-mono text-[#3fb950] text-sm uppercase tracking-widest">
-              All Repositories
-            </div>
-
-            <ShinyText
-              className="font-semibold text-3xl text-white tracking-tight sm:text-4xl md:text-5xl"
-              color="#b5b5b5"
-              delay={0}
-              direction="left"
-              shineColor="#ffffff"
-              speed={2}
-              spread={120}
-              text="Complete Project Collection"
-            />
-
-            <p className="mt-4 max-w-2xl text-lg text-white/60">
-              {repoData.length} public repositories on GitHub
-            </p>
-          </motion.div>
-
-          {/* Search and Sort Controls */}
-          <motion.div
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
-            initial={{ opacity: 0, y: 20 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            {/* Search */}
-            <div className="relative w-full flex-1 sm:max-w-md">
-              <LucideSearch className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-white/40" />
-              <input
-                className="w-full rounded-lg border border-white/10 bg-white/5 py-2.5 pr-4 pl-10 text-sm text-white placeholder-white/40 transition-all focus:border-white/20 focus:bg-white/10 focus:outline-none"
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search projects..."
-                type="text"
-                value={searchQuery}
-              />
-            </div>
-
-            {/* Sort Buttons */}
-            <div className="flex w-full flex-wrap gap-2 sm:w-auto sm:flex-nowrap">
-              <button
-                className={`flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm transition-all sm:min-h-0 sm:flex-none ${
-                  sortBy === "stars"
-                    ? "border-[#3fb950]/30 bg-[#3fb950]/10 text-[#3fb950]"
-                    : "border-white/10 bg-white/5 text-white/70 hover:border-white/20 hover:bg-white/10"
-                }`}
-                onClick={() => toggleSort("stars")}
-                type="button"
-              >
-                <LucideStar className="h-4 w-4" />
-                Stars
-                <LucideArrowUpDown className="h-3 w-3" />
-              </button>
-              <button
-                className={`flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm transition-all sm:min-h-0 sm:flex-none ${
-                  sortBy === "name"
-                    ? "border-[#3fb950]/30 bg-[#3fb950]/10 text-[#3fb950]"
-                    : "border-white/10 bg-white/5 text-white/70 hover:border-white/20 hover:bg-white/10"
-                }`}
-                onClick={() => toggleSort("name")}
-                type="button"
-              >
-                Name
-                <LucideArrowUpDown className="h-3 w-3" />
-              </button>
-            </div>
-          </motion.div>
-
-          {/* Results Count */}
-          <motion.div
-            animate={{ opacity: 1 }}
-            className="mb-4 text-sm text-white/40"
-            initial={{ opacity: 0 }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-          >
-            Showing {filteredAndSortedRepos.length}{" "}
-            {filteredAndSortedRepos.length === 1 ? "project" : "projects"}
-          </motion.div>
-
-          {/* Projects Table/Cards */}
-          {filteredAndSortedRepos.length === 0 ? (
-            <motion.div
-              animate={{ opacity: 1, y: 0 }}
-              className="flex flex-col items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] py-20 text-center"
-              initial={{ opacity: 0, y: 20 }}
-              transition={{ duration: 0.5 }}
-            >
-              <LucideSearch className="mb-4 h-12 w-12 text-white/20" />
-              <h3 className="mb-2 font-semibold text-lg text-white">
-                No projects found
-              </h3>
-              <p className="text-sm text-white/60">
-                Try adjusting your search query
-              </p>
-            </motion.div>
-          ) : (
-            <div className="space-y-3">
-              {/* Sticky Header */}
-              <div className="sticky top-0 z-10 hidden rounded-lg border border-white/10 bg-black/80 px-6 py-3 backdrop-blur-xl md:grid md:grid-cols-12 md:gap-4">
-                <div className="col-span-4 font-semibold text-white/60 text-xs uppercase tracking-wider">
-                  Project
-                </div>
-                <div className="col-span-5 font-semibold text-white/60 text-xs uppercase tracking-wider">
-                  Description
-                </div>
-                <div className="col-span-2 font-semibold text-white/60 text-xs uppercase tracking-wider">
-                  Language
-                </div>
-                <div className="col-span-1 text-right font-semibold text-white/60 text-xs uppercase tracking-wider">
-                  Stars
-                </div>
-              </div>
-
-              {/* Project Rows */}
-              {filteredAndSortedRepos.map((repo, index) => (
-                <motion.div
-                  animate={{ opacity: 1, y: 0 }}
-                  className="group rounded-lg border border-white/10 bg-white/[0.03] p-4 transition-all hover:border-white/20 hover:bg-white/[0.05] sm:p-6"
-                  initial={{ opacity: 0, y: 20 }}
-                  key={repo.full_name}
-                  transition={{ duration: 0.4, delay: index * 0.03 }}
-                >
-                  <div className="grid gap-4 md:grid-cols-12 md:items-center">
-                    {/* Project Name */}
-                    <div className="col-span-12 md:col-span-4">
-                      <a
-                        className="flex items-center gap-2 font-semibold text-base text-white transition-colors hover:text-[#3fb950]"
-                        href={repo.html_url}
-                        rel="noopener noreferrer"
-                        target="_blank"
-                      >
-                        {/* <LucideGithub className="h-5 w-5 flex-shrink-0" /> */}
-                        <span className="truncate">{repo.name}</span>
-                        <LucideExternalLink className="h-3 w-3 flex-shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
-                      </a>
-                      <div className="mt-1 break-all text-white/40 text-xs">
-                        {repo.full_name}
-                      </div>
-                    </div>
-
-                    {/* Description */}
-                    <div className="col-span-12 md:col-span-5">
-                      <p
-                        className="break-words text-sm text-white/60"
-                        title={repo.description || ""}
-                      >
-                        {repo.description}
-                      </p>
-                    </div>
-
-                    {/* Language Badge */}
-                    <div className="col-span-6 md:col-span-2">
-                      {repo.language ? (
-                        // <span
-                        //   className={`inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-medium ${getLanguageColor(
-                        //     repo.language
-                        //   )}`}
-                        // >
-                        <span className="inline-flex items-center px-2.5 py-1 font-medium text-xs">
-                          <svg
-                            aria-hidden="true"
-                            className={`mr-2 ${getLanguageColor(repo.language)}`}
-                            data-view-component="true"
-                            height="16"
-                            version="1.1"
-                            viewBox="0 0 16 16"
-                            width="16"
-                          >
-                            <path
-                              d="M8 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"
-                              fill="currentColor"
-                            />
-                          </svg>
-                          {repo.language}
-                        </span>
-                      ) : (
-                        <span className="ml-2 inline-flex items-center rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-medium text-white/40 text-xs">
-                          N/A
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Stars */}
-                    <div className="col-span-6 text-right md:col-span-1">
-                      <div className="inline-flex items-center gap-1.5 font-semibold text-sm text-white">
-                        <LucideStar className="h-4 w-4 text-yellow-500" />
-                        {repo.stargazers_count}
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          )}
+        <div className="mt-8 mb-5 flex items-center gap-4">
+          <span className="type-label text-signal">[A] / All repositories</span>
+          <div className="hairline flex-1" />
         </div>
-      </section>
+
+        <h1 className="type-display text-[clamp(2.75rem,10vw,9rem)]">Index</h1>
+
+        <p className="type-statement mt-6 max-w-xl text-onsheet/70 text-xl">
+          Every public repository on GitHub —{" "}
+          <span className="highlight">{repos.length} and counting.</span>
+        </p>
+      </motion.header>
+
+      {/* Controls */}
+      <motion.div
+        animate={{ opacity: 1 }}
+        className="mt-14 flex flex-col gap-6 border-onsheet/15 border-y py-5 sm:flex-row sm:items-center sm:justify-between"
+        initial={{ opacity: 0 }}
+        transition={{ delay: 0.15, duration: 0.5 }}
+      >
+        <div className="flex flex-1 items-baseline gap-3 sm:max-w-md">
+          <label className="type-label text-onsheet/50" htmlFor="repo-search">
+            Search /
+          </label>
+          <input
+            className="w-full border-onsheet/25 border-b bg-transparent pb-1 font-mono text-sm placeholder:text-onsheet/35 focus:border-signal focus:outline-none"
+            id="repo-search"
+            onChange={handleSearchChange}
+            placeholder="name, description, language…"
+            type="text"
+            value={searchQuery}
+          />
+        </div>
+
+        <div className="type-label flex items-center gap-6">
+          <span className="text-onsheet/40">Sort by</span>
+          <button
+            className={cn(
+              "transition-colors",
+              sortBy === "stars"
+                ? "text-signal"
+                : "text-onsheet/60 hover:text-onsheet"
+            )}
+            data-sort="stars"
+            onClick={handleSortClick}
+            type="button"
+          >
+            Stars {sortBy === "stars" && orderGlyph}
+          </button>
+          <button
+            className={cn(
+              "transition-colors",
+              sortBy === "name"
+                ? "text-signal"
+                : "text-onsheet/60 hover:text-onsheet"
+            )}
+            data-sort="name"
+            onClick={handleSortClick}
+            type="button"
+          >
+            Name {sortBy === "name" && orderGlyph}
+          </button>
+        </div>
+      </motion.div>
+
+      <p className="type-label mt-4 text-onsheet/40">
+        Showing {filteredAndSortedRepos.length} of {repos.length}
+      </p>
+
+      {/* Repo index */}
+      {filteredAndSortedRepos.length === 0 ? (
+        <div className="border-onsheet/15 border-b py-20 text-center">
+          <p className="type-statement text-2xl">Nothing matches.</p>
+          <p className="mt-2 text-onsheet/60">
+            Try a different search — repository names, descriptions, and
+            languages are all searchable.
+          </p>
+        </div>
+      ) : (
+        <ol className="mt-6">
+          {filteredAndSortedRepos.map((repo, index) => (
+            <li key={repo.full_name}>
+              <a
+                className="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 border-onsheet/15 border-b py-5 transition-colors duration-200 hover:bg-signal/5 md:grid-cols-[3.5rem_minmax(0,5fr)_minmax(0,5fr)_6rem_5rem]"
+                href={repo.html_url}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span className="font-mono text-onsheet/40 text-sm tabular-nums">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+
+                <span className="min-w-0">
+                  <span className="block truncate font-semibold text-base transition-colors group-hover:text-signal md:text-lg">
+                    {repo.name}
+                  </span>
+                  <span className="type-label block truncate text-onsheet/40">
+                    {repo.full_name}
+                  </span>
+                </span>
+
+                <span className="col-span-full col-start-2 block text-onsheet/60 text-sm leading-snug md:col-span-1 md:col-start-auto">
+                  {repo.description}
+                </span>
+
+                <span className="hidden font-mono text-onsheet/50 text-xs md:block">
+                  {repo.language ?? "—"}
+                </span>
+
+                <span className="flex items-center justify-end gap-1.5 font-mono text-sm tabular-nums">
+                  <HandStar className="h-4 w-4" />
+                  {repo.stargazers_count}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      )}
     </div>
   );
 }
