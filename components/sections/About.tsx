@@ -1,211 +1,145 @@
 "use client";
 
-import {
-  LucideBrainCircuit,
-  LucideDollarSign,
-  LucideGlobe,
-  LucideMonitorCog,
-  LucideShieldUser,
-} from "lucide-react";
 import { motion } from "motion/react";
-import ShinyText from "@/components/ShinyText";
+import CountUp from "@/components/ui/CountUp";
+import IndexList from "@/components/ui/IndexList";
+import SectionHeader from "@/components/ui/SectionHeader";
+
+const stats = [
+  { decimals: 2, label: "CGPA", suffix: "", value: 9.12 },
+  { decimals: 0, label: "PRs Merged", suffix: "+", value: 50 },
+  { decimals: 0, label: "Daily Users", suffix: "+", value: 500 },
+  { decimals: 0, label: "CTF Wins", suffix: "+", value: 3 },
+];
 
 const interests = [
-  { icon: <LucideGlobe height={20} width={20} />, label: "Web Dev" },
-  {
-    icon: <LucideBrainCircuit height={20} width={20} />,
-    label: "AI Applications",
-  },
-  {
-    icon: <LucideMonitorCog height={20} width={20} />,
-    label: "Developer Tools",
-  },
-  { icon: <LucideShieldUser height={20} width={20} />, label: "Security/CTF" },
-  { icon: <LucideGlobe height={20} width={20} />, label: "Open Source" },
-  { icon: <LucideDollarSign height={20} width={20} />, label: "SaaS Products" },
+  "Web Dev",
+  "AI Applications",
+  "Developer Tools",
+  "Security / CTF",
+  "Open Source",
+  "SaaS Products",
 ];
+
+const workingStyle = [
+  "Builds from genuine curiosity, not to pad a resume",
+  "Contributes to OSS tools he actually uses",
+  "Thinks in product + engineering, not just code",
+  "Prefers small, fast-moving teams with ownership",
+  "Cares deeply about what gets shipped",
+];
+
+const fadeUp = {
+  initial: { opacity: 0, y: 24 },
+  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
+  viewport: { margin: "-100px", once: true },
+  whileInView: { opacity: 1, y: 0 },
+};
 
 export default function About() {
   return (
-    <section className="relative z-10 min-h-screen px-6 py-24 md:px-12 lg:px-24">
-      <div className="mx-auto max-w-6xl">
-        {/* Section Header */}
-        <motion.div
-          className="mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true, margin: "-100px" }}
-          whileInView={{ opacity: 1, y: 0 }}
-        >
-          <div className="mb-2 font-mono text-[#3fb950] text-sm uppercase tracking-widest">
-            01 / About
-          </div>
-          {/* <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-5xl">
-            About Me
-          </h2> */}
-          <ShinyText
-            className="font-semibold text-3xl text-white tracking-tight sm:text-4xl md:text-5xl"
-            color="#b5b5b5"
-            delay={0}
-            direction="left"
-            disabled={false}
-            pauseOnHover={false}
-            shineColor="#ffffff"
-            speed={2}
-            spread={120}
-            text="About Me"
-            yoyo={false}
-          />
-        </motion.div>
+    <section
+      className="relative bg-sheet px-6 py-24 text-onsheet md:px-12 lg:px-20"
+      data-zone="sheet"
+      id="about"
+    >
+      <SectionHeader eyebrow="About" index="01" wordmark="About" />
 
-        <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
-          {/* Left - Bio */}
-          <motion.div
-            className="space-y-6"
-            initial={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            viewport={{ once: true, margin: "-100px" }}
-            whileInView={{ opacity: 1, x: 0 }}
+      <div className="grid gap-12 lg:grid-cols-[auto_1fr] lg:gap-16">
+        {/* Folio rail */}
+        <div className="hidden flex-col items-center justify-between border-onsheet/15 border-r pr-6 lg:flex">
+          <span aria-hidden="true" className="type-display text-2xl text-mark">
+            *
+          </span>
+          <span
+            className="type-label text-onsheet/60"
+            style={{ writingMode: "vertical-rl" }}
           >
-            <p className="text-lg text-white/70 leading-relaxed">
-              I&apos;m a Computer Science student at{" "}
-              <span className="text-white">
+            About
+          </span>
+          <span
+            className="type-label text-onsheet/40"
+            style={{ writingMode: "vertical-rl" }}
+          >
+            [01-1]
+          </span>
+        </div>
+
+        <div className="grid gap-16 lg:grid-cols-2 lg:gap-20">
+          {/* Bio */}
+          <motion.div {...fadeUp} className="space-y-6">
+            <div className="flex items-center gap-4">
+              <span className="type-label text-signal">[+] A bit about me</span>
+              <div className="hairline flex-1" />
+            </div>
+
+            <p className="text-lg text-onsheet/75 leading-relaxed">
+              Hey, I&apos;m{" "}
+              <strong className="highlight font-semibold">
+                Tejpal Aradhya CP, a full-stack developer
+              </strong>{" "}
+              and Computer Science student at{" "}
+              <strong className="font-semibold text-onsheet">
                 Dayananda Sagar College of Engineering
-              </span>
+              </strong>
               , Bengaluru. Most of my learning has come from building real
-              projects, contributing to open source, and competing in{" "}
-              <span className="text-white">CTF security competitions</span>.
+              projects, contributing to open source, and competing in CTF
+              security competitions.
             </p>
 
-            <p className="text-lg text-white/70 leading-relaxed">
+            <p className="text-lg text-onsheet/75 leading-relaxed">
               I got into coding out of curiosity, then moved into security
               through CTFs — which trained me to read unfamiliar codebases fast
-              and think in failure modes. From there, I moved into{" "}
-              <span className="text-white">
-                full-stack development and open source
-              </span>
-              .
+              and think in failure modes. From there, I moved into full-stack
+              development and open source.
             </p>
 
-            <p className="text-lg text-white/70 leading-relaxed">
+            <p className="text-lg text-onsheet/75 leading-relaxed">
               I don&apos;t wait for permission to start building. My work is
-              driven by curiosity about how real systems function end-to-end. I
-              like building products from scratch, experimenting with APIs, and
-              understanding how different components interact in production.
+              driven by curiosity about how real systems function end-to-end —
+              building products from scratch, experimenting with APIs, and
+              understanding how components interact in production.
             </p>
 
-            {/* Key Stats */}
-            <div className="grid grid-cols-2 gap-4 pt-6 sm:grid-cols-4">
-              <div className="rounded-lg border border-white/10 bg-white/[0.02] p-4 text-center">
-                <div className="font-bold text-2xl text-white">9.12</div>
-                <div className="mt-1 text-white/50 text-xs uppercase tracking-wider">
-                  CGPA
+            {/* Stats: numeral-forward, hairline-ruled grid */}
+            <div className="grid grid-cols-2 border-onsheet/15 border-t sm:grid-cols-4 sm:divide-x sm:divide-onsheet/15">
+              {stats.map((stat) => (
+                <div
+                  className="min-w-0 overflow-hidden px-4 py-6 text-center sm:px-8"
+                  key={stat.label}
+                >
+                  <CountUp
+                    className="type-thin block max-w-full text-5xl tabular-nums md:text-4xl"
+                    decimals={stat.decimals}
+                    suffix={stat.suffix}
+                    value={stat.value}
+                  />
+                  <span className="type-label mt-2 block break-words text-center text-onsheet/50">
+                    {stat.label}
+                  </span>
                 </div>
-              </div>
-              <div className="rounded-lg border border-white/10 bg-white/[0.02] p-4 text-center">
-                <div className="font-bold text-2xl text-[#3fb950]">50+</div>
-                <div className="mt-1 text-white/50 text-xs uppercase tracking-wider">
-                  PRs Merged
-                </div>
-              </div>
-              <div className="rounded-lg border border-white/10 bg-white/[0.02] p-4 text-center">
-                <div className="font-bold text-2xl text-white">500+</div>
-                <div className="mt-1 text-white/50 text-xs uppercase tracking-wider">
-                  Daily Users
-                </div>
-              </div>
-              <div className="rounded-lg border border-white/10 bg-white/[0.02] p-4 text-center">
-                <div className="font-bold text-2xl text-white">3+</div>
-                <div className="mt-1 text-white/50 text-xs uppercase tracking-wider">
-                  CTF Wins
-                </div>
-              </div>
+              ))}
             </div>
           </motion.div>
 
-          {/* Right - Interests & Values */}
-          <motion.div
-            className="space-y-8"
-            initial={{ opacity: 0, x: 20 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true, margin: "-100px" }}
-            whileInView={{ opacity: 1, x: 0 }}
-          >
-            {/* <ProfileCard 
-             name="Tejpal Aradhya C P"
-  title="Software Engineer"
-  handle="aradhyacp"
-  status="Level Up"
-  contactText="Contact Me"
-  avatarUrl="/IMG_5648_edit2bgrm.png"
-  showUserInfo
-  enableTilt={true}
-  enableMobileTilt={false}
-  onContactClick={() => console.log('Contact clicked')}
-  behindGlowColor="rgba(125, 190, 255, 0.67)"
-  iconUrl="/terminal.png"
-  behindGlowEnabled
-  innerGradient="linear-gradient(145deg,#60496e8c 0%,#71C4FF44 100%)"
-  /> */}
-            {/* Interests Grid */}
+          {/* Index lists */}
+          <motion.div {...fadeUp} className="space-y-12">
             <div>
-              <h3 className="mb-4 font-medium text-lg text-white uppercase tracking-wider">
-                What I&apos;m Into
-              </h3>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {interests.map((interest, index) => (
-                  <motion.div
-                    className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2.5 transition-colors hover:border-white/20 hover:bg-white/[0.04]"
-                    initial={{ opacity: 0, y: 10 }}
-                    key={interest.label}
-                    transition={{ duration: 0.4, delay: index * 0.05 }}
-                    viewport={{ once: true }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                  >
-                    <span className="text-lg">{interest.icon}</span>
-                    <span className="text-sm text-white/70">
-                      {interest.label}
-                    </span>
-                  </motion.div>
-                ))}
+              <div className="mb-4 flex items-center gap-4">
+                <span className="type-label text-signal">
+                  [+] What I&apos;m into
+                </span>
+                <div className="hairline flex-1" />
               </div>
+              <IndexList items={interests} />
             </div>
 
-            {/* Values */}
             <div>
-              <h3 className="mb-4 font-medium text-lg text-white uppercase tracking-wider">
-                How I Work
-              </h3>
-              <ul className="space-y-3 text-white/70">
-                <li className="flex items-start gap-3">
-                  <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#3fb950]" />
-                  <span>
-                    Builds from genuine curiosity, not to pad a resume
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#3fb950]" />
-                  <span>
-                    Contributes to OSS because I use the tools and notice rough
-                    edges
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#3fb950]" />
-                  <span>
-                    Thinks in product + engineering — not just &quot;what does
-                    this do&quot; but &quot;why does this matter&quot;
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#3fb950]" />
-                  <span>Prefers small, fast-moving teams with ownership</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#3fb950]" />
-                  <span>Cares deeply about what gets shipped</span>
-                </li>
-              </ul>
+              <div className="mb-4 flex items-center gap-4">
+                <span className="type-label text-signal">[+] How I work</span>
+                <div className="hairline flex-1" />
+              </div>
+              <IndexList items={workingStyle} />
             </div>
           </motion.div>
         </div>
