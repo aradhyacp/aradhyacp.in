@@ -3,8 +3,7 @@
 import { IconBrandGithub } from "@tabler/icons-react";
 import {
   ArrowUpRight,
-  Code2,
-  GitFork,
+  CalendarDays,
   GitMerge,
   GitPullRequest,
   Star,
@@ -13,6 +12,8 @@ import { motion } from "motion/react";
 import Image from "next/image";
 import { type ReactNode, useCallback, useState } from "react";
 import { TextMorph } from "torph/react";
+import ContributionCard from "@/components/oss/ContributionCard";
+import KpiTile, { PrDots, TickBar } from "@/components/oss/KpiTile";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { cn } from "@/lib/utils";
 
@@ -57,6 +58,8 @@ interface Contribution {
   logo: ReactNode;
   mark: ReactNode;
   merged: number;
+  /** Months between my first PR and now. */
+  months: number;
   org: string;
   prs: PullRequest[];
   repo: string;
@@ -92,6 +95,7 @@ const contributions: Contribution[] = [
     logo: <VercelWordmark className="h-5 w-auto" />,
     mark: <VercelMark className="h-3.5 w-4" />,
     merged: 17,
+    months: 10,
     org: "Vercel",
     prs: [
       {
@@ -138,6 +142,7 @@ const contributions: Contribution[] = [
     logo: <VercelWordmark className="h-5 w-auto" />,
     mark: <VercelMark className="h-3.5 w-4" />,
     merged: 6,
+    months: 7,
     org: "Vercel",
     prs: [
       {
@@ -184,6 +189,7 @@ const contributions: Contribution[] = [
     logo: <AperisolveLogo size={44} />,
     mark: <AperisolveLogo size={22} />,
     merged: 12,
+    months: 12,
     org: "Zeecka",
     prs: [
       {
@@ -244,22 +250,6 @@ const prLink = (contrib: Contribution, pr: PullRequest) =>
 const allPrsLink = (contrib: Contribution) =>
   `${contrib.url}/pulls?q=is%3Apr+author%3Aaradhyacp`;
 
-interface StatProps {
-  icon: ReactNode;
-  label: string;
-  value: ReactNode;
-}
-
-const Stat = ({ icon, label, value }: StatProps) => (
-  <div className="rounded-xl bg-black/15 px-4 py-3">
-    <div className="flex items-center gap-2 font-medium text-2xl tabular-nums tracking-tight">
-      <span className="text-white/80 [&>svg]:h-5 [&>svg]:w-5">{icon}</span>
-      {value}
-    </div>
-    <div className="mt-1 text-sm text-white/75">{label}</div>
-  </div>
-);
-
 const PrRow = ({
   contrib,
   pr,
@@ -283,10 +273,10 @@ const PrRow = ({
           aria-hidden="true"
           className="mt-0.5 h-5 w-5 shrink-0 text-[#4ade80]"
         />
-        <span className="flex-1 text-[15px] text-white leading-snug">
+        <span className="flex-1 text-[16px] text-white leading-snug">
           {pr.title}
         </span>
-        <span className="shrink-0 font-mono text-sm text-white/70">
+        <span className="shrink-0 font-mono text-sm text-white/75">
           #{pr.number}
           {pr.state === "open" ? " · open" : ""}
         </span>
@@ -295,6 +285,47 @@ const PrRow = ({
   );
 };
 
+function Kpis({ active, contrib }: { active: boolean; contrib: Contribution }) {
+  return (
+    <div className="grid gap-3 sm:grid-cols-3">
+      <KpiTile
+        chart={
+          <TickBar
+            filled={Math.max(1, Math.round((contrib.stars / 10_000) * 24))}
+            total={24}
+          />
+        }
+        icon={<Star />}
+        label="Stars"
+        on={active}
+        range={["0", "10k"]}
+        subtitle="on GitHub"
+        value={compact.format(contrib.stars).toLowerCase()}
+      />
+      <KpiTile
+        chart={<PrDots merged={contrib.merged} total={contrib.total} />}
+        icon={<GitMerge />}
+        label="Merged"
+        on={active}
+        range={[contrib.since, "now"]}
+        subtitle="pull requests"
+        unit={`of ${contrib.total}`}
+        value={String(contrib.merged)}
+      />
+      <KpiTile
+        chart={<TickBar filled={contrib.months} total={12} />}
+        icon={<CalendarDays />}
+        label="Active"
+        on={active}
+        range={[contrib.since, "+12 mo"]}
+        subtitle="contributing"
+        unit="mo"
+        value={String(contrib.months)}
+      />
+    </div>
+  );
+}
+
 interface PanelProps {
   active: boolean;
   contrib: Contribution;
@@ -302,21 +333,33 @@ interface PanelProps {
   onActivate: (event: { currentTarget: HTMLElement }) => void;
 }
 
-/** Closed: a narrow card with a vertical name. Open: the full story in band blue. */
+/**
+ * Closed: a narrow card with a vertical name. Open: a band-blue folder
+ * with its bottom-right corner cut away, holding the repository link.
+ */
 function Panel({ active, contrib, index, onActivate }: PanelProps) {
   const tab = active ? 0 : -1;
   return (
     <article
       className={cn(
-        "relative overflow-hidden rounded-2xl transition-[flex-grow,background-color,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:basis-24",
-        active
-          ? "border border-transparent bg-divider text-white md:grow"
-          : "border border-onsheet/15 bg-onsheet/[0.03] text-onsheet max-md:h-16 md:grow-0"
+        "relative overflow-hidden rounded-2xl transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:basis-24",
+        active ? "text-white md:grow" : "text-onsheet max-md:h-16 md:grow-0"
       )}
       data-index={index}
       onFocusCapture={onActivate}
       onPointerEnter={onActivate}
     >
+      {/* Surface: outlined card when closed, notched blue folder when open */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "absolute inset-0 transition-colors duration-500",
+          active
+            ? "folder-shape bg-divider"
+            : "rounded-2xl border border-onsheet/15 bg-onsheet/[0.03]"
+        )}
+      />
+
       {/* Closed state */}
       <button
         aria-expanded={active}
@@ -327,7 +370,7 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
         )}
         data-index={index}
         onClick={onActivate}
-        tabIndex={tab === 0 ? -1 : 0}
+        tabIndex={active ? -1 : 0}
         type="button"
       >
         <span className="flex w-full items-center justify-between gap-3 font-mono text-onsheet/50 text-xs">
@@ -339,77 +382,44 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
         </span>
       </button>
 
-      {/* Open state: fixed min width on wide screens so text never reflows while the panel grows */}
+      {/* Open state; a fixed min width on wide screens stops reflow while it grows */}
       <div
         aria-hidden={!active}
         className={cn(
-          "flex h-full flex-col p-6 transition-opacity md:p-9 xl:min-w-[960px]",
+          "relative flex h-full flex-col p-6 pb-28 transition-opacity md:p-9 md:pb-28 2xl:min-w-[1100px]",
           active
             ? "opacity-100 delay-200 duration-500"
             : "pointer-events-none opacity-0 duration-150 max-md:hidden"
         )}
       >
-        {/* Top: meta on the left, logo in the corner */}
         <div className="flex items-start justify-between gap-6">
           <div>
-            <p className="font-mono text-sm text-white/80">
-              {number(index)} · {contrib.org} · {contrib.role} · since{" "}
-              {contrib.since}
+            <p className="font-mono text-sm text-white/85">
+              {number(index)} · {contrib.org} · {contrib.role} ·{" "}
+              {contrib.language} · {contrib.forks} forks
             </p>
             <h3 className="mt-3 font-medium text-4xl tracking-[-0.03em] md:text-5xl">
               <TextMorph as="span" duration={500}>
                 {active ? contrib.repo : ""}
               </TextMorph>
             </h3>
+            <p className="mt-4 max-w-2xl text-lg text-white leading-relaxed">
+              {contrib.description}
+            </p>
           </div>
           <div className="shrink-0 pt-1 text-white">{contrib.logo}</div>
         </div>
 
-        <div className="mt-8 grid flex-1 gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-10">
-          {/* Left: what the repo is, what I did, numbers */}
-          <div className="flex flex-col">
-            <p className="text-lg text-white leading-relaxed">
-              {contrib.description}
-            </p>
-            <div className="mt-6 rounded-xl border border-white/20 p-4">
-              <p className="font-mono text-white/75 text-xs uppercase tracking-[0.12em]">
-                My contributions
-              </p>
-              <p className="mt-2 text-[17px] text-white leading-relaxed">
-                {contrib.summary}
-              </p>
-            </div>
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <Stat
-                icon={<Star />}
-                label="Stars"
-                value={
-                  <TextMorph as="span" duration={700}>
-                    {active ? compact.format(contrib.stars) : "0"}
-                  </TextMorph>
-                }
-              />
-              <Stat icon={<GitFork />} label="Forks" value={contrib.forks} />
-              <Stat
-                icon={<GitMerge />}
-                label={`PRs merged of ${contrib.total}`}
-                value={
-                  <TextMorph as="span" duration={700}>
-                    {active ? contrib.merged : 0}
-                  </TextMorph>
-                }
-              />
-              <Stat
-                icon={<Code2 />}
-                label="Language"
-                value={<span className="text-lg">{contrib.language}</span>}
-              />
-            </div>
+        <div className="mt-8 grid gap-8 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] xl:gap-10">
+          <div className="flex flex-col gap-4">
+            <ContributionCard title="My contributions">
+              {contrib.summary}
+            </ContributionCard>
+            <Kpis active={active} contrib={contrib} />
           </div>
 
-          {/* Right: selected pull requests */}
           <div className="flex flex-col">
-            <p className="px-3 font-mono text-white/75 text-xs uppercase tracking-[0.12em]">
+            <p className="px-3 font-mono text-sm text-white/80 uppercase tracking-[0.12em]">
               Selected pull requests
             </p>
             <ul className="mt-2 space-y-0.5">
@@ -422,35 +432,39 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
                 />
               ))}
             </ul>
-            <div className="mt-auto flex flex-wrap items-center gap-3 px-3 pt-6">
-              <a
-                className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-medium text-[#0b0e0c] text-[15px] transition-transform hover:-translate-y-0.5"
-                href={contrib.url}
-                rel="noopener noreferrer"
-                tabIndex={tab}
-                target="_blank"
-              >
-                <IconBrandGithub
-                  aria-hidden="true"
-                  className="h-[18px] w-[18px]"
-                />
-                Repository
-                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-              </a>
-              <a
-                className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-2.5 text-[15px] text-white transition-colors hover:border-white hover:bg-white/10"
-                href={allPrsLink(contrib)}
-                rel="noopener noreferrer"
-                tabIndex={tab}
-                target="_blank"
-              >
-                All {contrib.total} pull requests
-                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-              </a>
-            </div>
+            <a
+              className="mt-4 ml-3 inline-flex w-fit items-center gap-2 rounded-full border border-white/40 px-5 py-2.5 text-[15px] text-white transition-colors hover:border-white hover:bg-white/10"
+              href={allPrsLink(contrib)}
+              rel="noopener noreferrer"
+              tabIndex={tab}
+              target="_blank"
+            >
+              All {contrib.total} pull requests
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            </a>
           </div>
         </div>
       </div>
+
+      {/* Sits in the cut-away corner, on the page background */}
+      <a
+        className={cn(
+          "group absolute right-0 bottom-0 flex h-[var(--notch-h)] w-[calc(var(--notch-w)-56px)] items-center justify-end gap-3 pr-1 text-onsheet transition-opacity duration-500",
+          active ? "opacity-100 delay-300" : "pointer-events-none opacity-0"
+        )}
+        href={contrib.url}
+        rel="noopener noreferrer"
+        tabIndex={tab}
+        target="_blank"
+      >
+        <span className="flex items-center gap-1.5 font-medium text-[15px]">
+          <IconBrandGithub aria-hidden="true" className="h-[18px] w-[18px]" />
+          Repository
+        </span>
+        <span className="grid h-12 w-12 place-items-center rounded-full border border-onsheet/20 transition-colors group-hover:bg-onsheet group-hover:text-sheet">
+          <ArrowUpRight aria-hidden="true" className="h-5 w-5" />
+        </span>
+      </a>
     </article>
   );
 }
@@ -480,7 +494,7 @@ export default function OpenSource() {
 
       <motion.div
         {...fadeUp}
-        className="flex flex-col gap-3 md:min-h-[640px] md:flex-row"
+        className="flex flex-col gap-3 md:min-h-[720px] md:flex-row"
       >
         {contributions.map((contrib, index) => (
           <Panel

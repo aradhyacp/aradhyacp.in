@@ -727,3 +727,38 @@
     opacity: 0;
   }
 }
+
+/* ---- Folder panel: bottom-right corner cut away on a slope ---- */
+:root {
+  --notch-w: 260px;
+  --notch-h: 76px;
+}
+.folder-shape {
+  border-radius: 1rem;
+}
+@supports (clip-path: shape(from 0 0, line to 1px 1px)) {
+  .folder-shape {
+    --r: 18px;
+    --run: 44px;
+    border-radius: 0;
+    clip-path: shape(
+      from 0 var(--r),
+      curve to var(--r) 0 with 0 0,
+      hline to calc(100% - var(--r)),
+      curve to 100% var(--r) with 100% 0,
+      vline to calc(100% - var(--notch-h) - var(--r)),
+      curve to calc(100% - var(--r)) calc(100% - var(--notch-h)) with 100%
+        calc(100% - var(--notch-h)),
+      hline to calc(100% - var(--notch-w) + var(--run) + var(--r)),
+      curve to calc(100% - var(--notch-w) + var(--run) - 8px)
+        calc(100% - var(--notch-h) + 14px) with
+        calc(100% - var(--notch-w) + var(--run)) calc(100% - var(--notch-h)),
+      line to calc(100% - var(--notch-w) + 8px) calc(100% - 14px),
+      curve to calc(100% - var(--notch-w) - var(--r)) 100% with
+        calc(100% - var(--notch-w)) 100%,
+      hline to var(--r),
+      curve to 0 calc(100% - var(--r)) with 0 100%,
+      close
+    );
+  }
+}
