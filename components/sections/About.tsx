@@ -13,18 +13,19 @@ const stats = [
 ];
 
 const interests = [
-  "Web applications",
-  "AI integrations",
-  "Agents and LLM workflows",
+  "AI agents and tool calling",
+  "Backend systems and job pipelines",
+  "Infrastructure and observability",
   "Developer tools",
   "Open source",
 ];
 
 const workingStyle = [
   "Read the existing code before changing it",
-  "Ship small, reviewable pull requests",
-  "Write docs and tests alongside features",
-  "Work across frontend, backend, and deployment",
+  "Put deterministic checks around model output",
+  "Design for failure: retries, idempotency, timeouts",
+  "Ship with CI, docs, and monitoring in place",
+  "Keep pull requests small and reviewable",
 ];
 
 const fadeUp = {
@@ -76,7 +77,7 @@ export default function About() {
               <strong className="highlight font-semibold">
                 Tejpal Aradhya CP
               </strong>
-              , a full-stack developer studying Computer Science at{" "}
+              , a software engineer studying Computer Science at{" "}
               <strong className="font-semibold text-onsheet">
                 Dayananda Sagar College of Engineering
               </strong>
@@ -84,9 +85,11 @@ export default function About() {
             </p>
 
             <p className="text-lg text-onsheet/75 leading-relaxed">
-              I work on web apps and AI systems: building with TypeScript,
-              Next.js, and Node.js, and integrating LLMs and agents into real
-              products. I also contribute to open-source projects I use.
+              I work across the whole stack, and most of my time goes into AI
+              systems: agents that call tools and query databases safely, the
+              APIs and background jobs behind them, and the CI, deployment, and
+              monitoring that keep them running. I also contribute to the
+              open-source projects I depend on.
             </p>
 
             <p className="text-lg text-onsheet/75 leading-relaxed">

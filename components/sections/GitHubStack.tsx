@@ -16,19 +16,55 @@ interface TechCategory {
 
 const techCategories: TechCategory[] = [
   {
-    id: "langs",
-    items: ["TypeScript", "JavaScript", "Python", "C++", "C", "Bash"],
-    label: "Languages",
-  },
-  {
-    id: "frontend",
-    items: ["React", "Next.js", "Tailwind CSS", "HTML", "CSS"],
-    label: "Frontend",
+    id: "ai",
+    items: [
+      "Agents and tool calling",
+      "LLM integration",
+      "LangGraph.js",
+      "eve",
+      "Vercel Chat SDK",
+      "OpenRouter",
+    ],
+    label: "AI",
   },
   {
     id: "backend",
-    items: ["Node.js", "Express", "Flask", "Payload CMS", "REST APIs"],
+    items: [
+      "Node.js",
+      "Express",
+      "Flask",
+      "Trigger.dev",
+      "Webhooks and REST APIs",
+      "Payload CMS",
+    ],
     label: "Backend",
+  },
+  {
+    id: "infra",
+    items: [
+      "Docker",
+      "Docker Compose",
+      "GitHub Actions",
+      "Cloudflare Workers",
+      "Vercel",
+      "AWS",
+      "Azure",
+      "Linux",
+    ],
+    label: "Infra",
+  },
+  {
+    id: "observability",
+    items: [
+      "Grafana",
+      "Loki",
+      "Tempo",
+      "Mimir",
+      "Prometheus",
+      "Sentry",
+      "PostHog",
+    ],
+    label: "Observability",
   },
   {
     id: "data",
@@ -36,44 +72,30 @@ const techCategories: TechCategory[] = [
     label: "Data",
   },
   {
-    id: "ai",
-    items: [
-      "LLM integration",
-      "Agent workflows",
-      "LangGraph.js",
-      "Vercel Chat SDK",
-      "Trigger.dev",
-    ],
-    label: "AI",
+    id: "frontend",
+    items: ["React", "Next.js", "Tailwind CSS"],
+    label: "Frontend",
   },
   {
-    id: "infra",
-    items: [
-      "Docker",
-      "Cloudflare Workers",
-      "Vercel",
-      "AWS",
-      "Azure",
-      "GitHub Actions",
-      "Linux",
-    ],
-    label: "Infra & Tools",
+    id: "langs",
+    items: ["TypeScript", "JavaScript", "Python", "Swift", "C++", "Bash"],
+    label: "Languages",
   },
 ];
 
 const iconGrid = [
-  { name: "React", slug: "react/react-original" },
-  { name: "Next.js", slug: "nextjs/nextjs-original" },
   { name: "TypeScript", slug: "typescript/typescript-original" },
-  { name: "Node.js", slug: "nodejs/nodejs-original" },
-  { name: "Tailwind", slug: "tailwindcss/tailwindcss-original" },
-  { name: "Docker", slug: "docker/docker-original" },
-  { name: "Git", slug: "git/git-original" },
-  { name: "GitHub", slug: "github/github-original" },
   { name: "Python", slug: "python/python-original" },
+  { name: "Node.js", slug: "nodejs/nodejs-original" },
+  { name: "Next.js", slug: "nextjs/nextjs-original" },
   { name: "PostgreSQL", slug: "postgresql/postgresql-original" },
+  { name: "Docker", slug: "docker/docker-original" },
+  { name: "Actions", slug: "githubactions/githubactions-original" },
   { name: "Cloudflare", slug: "cloudflare/cloudflare-original" },
-  { name: "VS Code", slug: "vscode/vscode-original" },
+  { name: "Prometheus", slug: "prometheus/prometheus-original" },
+  { name: "Grafana", slug: "grafana/grafana-original" },
+  { name: "Linux", slug: "linux/linux-original" },
+  { name: "React", slug: "react/react-original" },
 ];
 
 const commitFacts = [
@@ -95,7 +117,7 @@ const fadeUp = {
 };
 
 export default function GitHubStack() {
-  const [activeTab, setActiveTab] = useState("langs");
+  const [activeTab, setActiveTab] = useState("ai");
   const handleTabClick = (event: MouseEvent<HTMLButtonElement>) => {
     const id = event.currentTarget.dataset.tabId;
     if (id) {
@@ -182,7 +204,8 @@ export default function GitHubStack() {
         {/* Left: statement + icon grid */}
         <motion.div {...fadeUp} className="space-y-8">
           <h3 className="type-statement text-2xl md:text-3xl">
-            Tools I use day to day, from the frontend to deployment.
+            What I use to build, ship, and run software, from the model call to
+            the dashboards that monitor it.
           </h3>
 
           <div className="grid grid-cols-3 border-onsheet/15 border-t border-l sm:grid-cols-4">

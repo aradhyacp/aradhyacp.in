@@ -6,6 +6,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 
 interface Project {
   description: string;
+  docs?: string;
   github: string;
   live?: string;
   name: string;
@@ -18,41 +19,50 @@ interface Project {
 const projects: Project[] = [
   {
     description:
+      "An AI agent that researches companies on the web and qualifies them against an ideal customer profile. A Python scraper feeds Trigger.dev jobs with bounded concurrency, retries, and idempotent runs. Teams query the results in plain English through a SQL layer that is validated and executed in read-only transactions.",
+    github: "https://github.com/aradhyacp/scoutly",
+    live: "https://scoutly-web-fawn.vercel.app",
+    name: "Scoutly",
+    stats: ["Agent + job pipeline", "Read-only text-to-SQL"],
+    tagline: "AI prospecting agent",
+    tech: [
+      "TypeScript",
+      "eve",
+      "Trigger.dev",
+      "Python",
+      "PostgreSQL",
+      "Next.js",
+    ],
+  },
+  {
+    description:
+      "An LLM orchestrator built with LangGraph.js that routes files, URLs, domains, and images through Dockerized analyzer services, decides each next step from the previous results, and compiles everything into a single report.",
+    github: "https://github.com/aradhyacp/SecFlow",
+    name: "SecFlow",
+    stats: ["6 services", "20+ GitHub stars"],
+    tagline: "Multi-service analysis pipeline",
+    tech: ["TypeScript", "LangGraph.js", "Python", "Flask", "Docker Compose"],
+  },
+  {
+    description:
+      "Brings Zoom Team Chat to Vercel's Chat SDK. Verifies signed webhooks, converts Markdown to Zoom's format, and handles channels, DMs, and mentions. Released with Changesets and npm trusted publishing, with CI checks and a documentation site.",
+    docs: "https://zoom-chat-adapter.vercel.app",
+    github: "https://github.com/aradhyacp/zoom-chat-adapter",
+    name: "zoom-chat-adapter",
+    npm: "https://www.npmjs.com/package/zoom-chat-adapter",
+    stats: ["Published on npm", "Listed in Chat SDK docs"],
+    tagline: "Chat SDK adapter",
+    tech: ["TypeScript", "Node.js", "GitHub Actions", "Changesets"],
+  },
+  {
+    description:
       "Generates phone and desktop wallpapers that show your life, year, or goal progress. SVGs are rendered to PNG on Cloudflare Workers with resvg-wasm, and inputs are validated with Zod.",
     github: "https://github.com/aradhyacp/LifeGrid",
     live: "https://lifegrid-wallpapers.pages.dev",
     name: "LifeGrid",
     stats: ["500+ daily users", "65+ GitHub stars"],
-    tagline: "Progress wallpaper generator",
+    tagline: "Wallpapers rendered at the edge",
     tech: ["JavaScript", "Cloudflare Workers", "resvg-wasm", "Zod"],
-  },
-  {
-    description:
-      "An LLM orchestrator built with LangGraph.js that routes files, URLs, domains, and images through specialized analyzer services, decides each next step from the previous results, and compiles everything into a single report.",
-    github: "https://github.com/aradhyacp/SecFlow",
-    name: "SecFlow",
-    stats: ["6 services", "20+ GitHub stars"],
-    tagline: "LLM-orchestrated analysis pipeline",
-    tech: ["TypeScript", "LangGraph.js", "Python", "Flask", "Docker Compose"],
-  },
-  {
-    description:
-      "Validates and parses environment variables when a Node.js app starts. Types are inferred automatically, with built-in validators for ports, URLs, booleans, and enums.",
-    github: "https://github.com/aradhyacp/ts-enverify",
-    name: "ts-enverify",
-    npm: "https://www.npmjs.com/package/ts-enverify",
-    stats: ["Published on npm", "Zero dependencies"],
-    tagline: "Type-safe environment variables",
-    tech: ["TypeScript", "Node.js"],
-  },
-  {
-    description:
-      "Full-stack SaaS that checks whether your email or data appears in known breaches, with search, scheduled monitoring, email alerts, auth, and subscriptions.",
-    github: "https://github.com/aradhyacp/Leak-Disclosure",
-    name: "Leak Disclosure",
-    stats: ["Auth, payments & monitoring"],
-    tagline: "Full-stack SaaS",
-    tech: ["Next.js", "Supabase", "Clerk", "Stripe"],
   },
 ];
 
@@ -135,9 +145,12 @@ export default function Projects() {
                 <div className="mt-6 flex flex-wrap gap-3">
                   <ArrowPill href={project.github} label="GitHub" />
                   {project.live && (
-                    <ArrowPill href={project.live} label="Live demo" />
+                    <ArrowPill href={project.live} label="Live" />
                   )}
                   {project.npm && <ArrowPill href={project.npm} label="npm" />}
+                  {project.docs && (
+                    <ArrowPill href={project.docs} label="Docs" />
+                  )}
                 </div>
               </div>
             </div>

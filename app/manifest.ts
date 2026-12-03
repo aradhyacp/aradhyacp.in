@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     background_color: "#f1f2ec",
     description:
-      "Portfolio of Tejpal Aradhya CP, a full-stack developer working on web apps and applied AI.",
+      "Portfolio of Tejpal Aradhya CP, a software engineer building AI products end to end.",
     display: "standalone",
     icons: [
       {
@@ -15,7 +15,7 @@ export default function manifest(): MetadataRoute.Manifest {
         type: "image/webp",
       },
     ],
-    name: "Tejpal Aradhya CP — Full-Stack Developer",
+    name: "Tejpal Aradhya CP — Software Engineer",
     short_name: "Aradhya CP",
     start_url: "/",
     theme_color: "#1a7f37",

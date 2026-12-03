@@ -7,9 +7,10 @@ import ArrowPill from "@/components/ui/ArrowPill";
 import { Marquee } from "@/components/ui/Marquee";
 
 const ROLES = [
-  "WEB DEVELOPMENT",
-  "AI INTEGRATIONS",
-  "APPLIED AI",
+  "AI SYSTEMS",
+  "BACKEND & PIPELINES",
+  "FULL-STACK PRODUCT",
+  "INFRA & OBSERVABILITY",
   "OPEN SOURCE",
 ];
 
@@ -93,9 +94,9 @@ export default function Hero() {
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
-              Full-stack developer in Bengaluru working on web apps and applied
-              AI. I build products, integrate LLMs into them, and contribute to
-              open source.
+              Software engineer in Bengaluru. I build AI products end to end:
+              the agents, the backends and pipelines behind them, and the
+              infrastructure they run on.
             </motion.p>
           </div>
 
