@@ -24,6 +24,7 @@ import {
 import { createPortal } from "react-dom";
 
 import { search } from "@/lib/command-filter";
+import { lockScroll } from "@/lib/smooth-scroll";
 import { cn } from "@/lib/utils";
 
 export interface CommandMenuAction extends Omit<CommandOptionType, "children"> {
@@ -390,6 +391,12 @@ export function CommandMenu({
   }, [open]);
 
   useEffect(() => {
+    if (open) {
+      return lockScroll();
+    }
+  }, [open]);
+
+  useEffect(() => {
     if (!open) {
       setReady(false);
       return;
@@ -539,7 +546,11 @@ export function CommandMenu({
               options={options}
               scope={scoped?.crumb}
             />
-            <CommandList className="command-list" indicatorOffsetY={-8}>
+            <CommandList
+              className="command-list"
+              data-lenis-prevent
+              indicatorOffsetY={-8}
+            >
               <CommandEmpty className="command-empty">
                 No results found.
               </CommandEmpty>

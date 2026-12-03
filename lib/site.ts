@@ -1,3 +1,5 @@
+import { scrollToElement } from "@/lib/smooth-scroll";
+
 export const LINKS = {
   email: "boss@aradhyacp.in",
   github: "https://github.com/aradhyacp",
@@ -52,12 +54,10 @@ export function goToSection(id: string): void {
     window.location.assign(`/#${id}`);
     return;
   }
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-  document
-    .getElementById(id)
-    ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  const target = document.getElementById(id);
+  if (target) {
+    scrollToElement(target);
+  }
   window.history.replaceState(null, "", `#${id}`);
 }
 

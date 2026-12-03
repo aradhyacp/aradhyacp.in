@@ -34,6 +34,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import StampArt from "@/components/stamps/StampArt";
+import { lockScroll } from "@/lib/smooth-scroll";
 
 export interface StampProject {
   description: string;
@@ -174,12 +175,7 @@ function StampModal({
 
   useEffect(() => {
     closeRef.current?.focus({ preventScroll: true });
-    const root = document.documentElement;
-    const previous = root.style.overflow;
-    root.style.overflow = "hidden";
-    return () => {
-      root.style.overflow = previous;
-    };
+    return lockScroll();
   }, []);
 
   useEffect(() => {
@@ -237,6 +233,7 @@ function StampModal({
 
       <motion.div
         className="stamp-paper relative max-h-[92vh] w-full max-w-[1120px] overflow-y-auto overscroll-contain"
+        data-lenis-prevent
         layoutId={`stamp-${project.name}`}
         transition={{ duration: 0.5, ease: EASE }}
       >

@@ -145,7 +145,7 @@
   }
   html {
     overflow-x: hidden;
-    @apply font-sans scroll-smooth;
+    @apply font-sans;
   }
   ::selection {
     color: #0b0e0c;

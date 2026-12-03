@@ -9,6 +9,7 @@ import {
 import "./globals.css";
 import SiteCommandMenu from "@/components/SiteCommandMenu";
 import SiteHeader from "@/components/SiteHeader";
+import SmoothScroll from "@/components/SmoothScroll";
 import { cn } from "@/lib/utils";
 
 const archivo = Archivo({
@@ -189,9 +190,11 @@ export default function RootLayout({
         />
       </head>
       <body className="flex min-h-full flex-col overflow-x-hidden bg-sheet font-sans text-onsheet">
-        <SiteHeader />
-        <SiteCommandMenu />
-        {children}
+        <SmoothScroll>
+          <SiteHeader />
+          <SiteCommandMenu />
+          {children}
+        </SmoothScroll>
       </body>
     </html>
   );
