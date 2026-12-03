@@ -61,7 +61,7 @@ interface ContributionCardProps {
 
 /**
  * Framed illustration beside a short summary. Hovering pushes the frame's
- * corner marks outward and sweeps a highlight across the text.
+ * corner marks outward and sweeps a highlight across the title.
  */
 export default function ContributionCard({
   children,
@@ -85,11 +85,13 @@ export default function ContributionCard({
         <LayeredBlocks />
       </div>
       <div className="min-w-0">
-        <p className="font-semibold text-xl tracking-tight">{title}</p>
-        <p className="mt-2 text-[17px] text-black/70 leading-relaxed">
-          <span className="bg-[length:0%_100%] bg-[linear-gradient(#3fb950,#3fb950)] bg-no-repeat transition-[background-size,color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [box-decoration-break:clone] group-hover:bg-[length:100%_100%] group-hover:text-[#0b0e0c]">
-            {children}
+        <p className="font-semibold text-xl tracking-tight">
+          <span className="-mx-1 bg-[length:0%_100%] bg-[linear-gradient(#3fb950,#3fb950)] bg-no-repeat px-1 transition-[background-size] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[length:100%_100%]">
+            {title}
           </span>
+        </p>
+        <p className="mt-2 text-[17px] text-black/70 leading-relaxed">
+          {children}
         </p>
       </div>
     </div>
