@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
-import { type MouseEvent, useEffect, useState } from "react";
+import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { GitHubCalendar } from "react-github-calendar";
 import { TextMorph } from "torph/react";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -123,6 +123,39 @@ const fadeUp = {
   whileInView: { opacity: 1, y: 0 },
 };
 
+/** Weeks in a contribution year, plus one for a partial week at either end. */
+const CALENDAR_WEEKS = 53;
+const BLOCK_MARGIN = 4;
+const MIN_BLOCK = 8;
+const MAX_BLOCK = 20;
+
+/**
+ * Picks the largest block size that fits a full year of weeks in the
+ * container, so the calendar never needs to scroll sideways: about 20px on
+ * a large monitor, smaller on a laptop, and the minimum on phones (where
+ * the strip may still scroll).
+ */
+const useFittedBlockSize = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [blockSize, setBlockSize] = useState(14);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) {
+      return;
+    }
+    const observer = new ResizeObserver(([entry]) => {
+      const width = entry?.contentRect.width ?? 0;
+      const fitted = Math.floor(width / CALENDAR_WEEKS - BLOCK_MARGIN);
+      setBlockSize(Math.min(MAX_BLOCK, Math.max(MIN_BLOCK, fitted)));
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return { blockSize, ref };
+};
+
 export default function GitHubStack() {
   const [activeTab, setActiveTab] = useState("ai");
   const handleTabClick = (event: MouseEvent<HTMLButtonElement>) => {
@@ -134,6 +167,7 @@ export default function GitHubStack() {
   const activeCategory = techCategories.find((cat) => cat.id === activeTab);
   const themeMode = useThemeMode();
   const [mounted, setMounted] = useState(false);
+  const { blockSize, ref: calendarRef } = useFittedBlockSize();
 
   // Only render the calendar on the client to avoid SSR/client markup mismatch
   useEffect(() => {
@@ -168,11 +202,14 @@ export default function GitHubStack() {
           </a>
         </div>
         <div className="grid lg:grid-cols-[minmax(0,1fr)_220px]">
-          <div className="no-scrollbar ml-6 overflow-x-auto p-5 md:p-8">
+          <div
+            className="no-scrollbar ml-6 overflow-x-auto p-5 md:p-8"
+            ref={calendarRef}
+          >
             {mounted ? (
               <GitHubCalendar
-                blockMargin={4}
-                blockSize={14}
+                blockMargin={BLOCK_MARGIN}
+                blockSize={blockSize}
                 colorScheme={themeMode}
                 fontSize={14}
                 style={{
