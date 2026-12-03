@@ -42,7 +42,7 @@ export default function About() {
       data-zone="sheet"
       id="about"
     >
-      <SectionHeader eyebrow="About" index="01" wordmark="About" />
+      <SectionHeader wordmark="About" />
 
       <div className="grid gap-12 lg:grid-cols-[auto_1fr] lg:gap-16">
         {/* Folio rail */}

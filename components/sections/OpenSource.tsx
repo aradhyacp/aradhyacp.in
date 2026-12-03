@@ -103,7 +103,7 @@ export default function OpenSource() {
       data-zone="sheet"
       id="oss"
     >
-      <SectionHeader eyebrow="Open Source" index="04" wordmark="Open Source" />
+      <SectionHeader wordmark="Open Source" />
 
       <motion.p
         {...fadeUp}

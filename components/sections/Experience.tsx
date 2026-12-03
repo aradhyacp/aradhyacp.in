@@ -117,7 +117,7 @@ export default function Experience() {
       data-zone="sheet"
       id="experience"
     >
-      <SectionHeader eyebrow="Experience" index="02" wordmark="Experience" />
+      <SectionHeader wordmark="Experience" />
 
       <div className="grid gap-12 lg:grid-cols-[auto_1fr] lg:gap-16">
         <div className="hidden flex-col items-center justify-between border-onsheet/15 border-r pr-6 lg:flex">

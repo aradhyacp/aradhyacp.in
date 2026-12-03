@@ -16,10 +16,10 @@ export default function Page() {
         <PatternDivider />
         <About />
         <Experience />
-        <Interstitial statement="Still shipping." subLabel="02 / Next up" />
+        <Interstitial statement="Still shipping." />
         <GitHubStack />
         <OpenSource />
-        <Interstitial statement="Curiosity > resume." subLabel="04 / Next up" />
+        <Interstitial statement="Curiosity > resume." />
         <Projects />
         <PatternDivider />
         <Contact />

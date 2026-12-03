@@ -4,7 +4,6 @@ import { motion } from "motion/react";
 
 interface InterstitialProps {
   statement: string;
-  subLabel: string;
 }
 
 const CurvedArrow = () => (
@@ -34,17 +33,13 @@ const CurvedArrow = () => (
  * hand-drawn arrow top-right, per the reference "Branding." slide.
  * Renders dark on the light theme and light on the dark theme.
  */
-export default function Interstitial({
-  statement,
-  subLabel,
-}: InterstitialProps) {
+export default function Interstitial({ statement }: InterstitialProps) {
   return (
     <section
       className="relative flex min-h-[60vh] flex-col justify-between overflow-hidden bg-beat px-6 py-14 text-onbeat md:min-h-[75vh] md:px-16 lg:px-24"
       data-zone="beat"
     >
-      <div className="flex items-start justify-between">
-        <span className="type-label text-onbeat/50">{subLabel}</span>
+      <div className="flex justify-end">
         <CurvedArrow />
       </div>
       <motion.h2

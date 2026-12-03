@@ -146,7 +146,7 @@ export default function GitHubStack() {
       data-zone="sheet"
       id="stack"
     >
-      <SectionHeader eyebrow="GitHub & Stack" index="03" wordmark="GitHub" />
+      <SectionHeader wordmark="GitHub" />
 
       {/* Contribution graph + commit facts filling the right side */}
       <motion.div {...fadeUp} className="mb-20 border border-onsheet/15">

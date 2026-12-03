@@ -81,7 +81,7 @@ export default function Projects() {
       data-zone="sheet"
       id="projects"
     >
-      <SectionHeader eyebrow="Projects" index="05" wordmark="Projects" />
+      <SectionHeader wordmark="Projects" />
 
       <motion.p
         {...fadeUp}
