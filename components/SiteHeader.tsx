@@ -11,7 +11,11 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { openCommandMenu } from "@/components/ui/command-menu";
 import { HEADER_SECTION_IDS, LINKS, SECTIONS } from "@/lib/site";
-import { toggleThemeMode, useThemeMode } from "@/lib/use-theme-mode";
+import {
+  toggleThemeMode,
+  useSystemThemeSync,
+  useThemeMode,
+} from "@/lib/use-theme-mode";
 
 /** Always show the header within this distance of the top of the page. */
 const TOP_ZONE = 80;
@@ -70,6 +74,7 @@ export default function SiteHeader() {
   const reducedMotion = useReducedMotion();
   const [hidden, setHidden] = useState(false);
   const themeMode = useThemeMode();
+  useSystemThemeSync();
   const modifierKey = useModifierKey();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
