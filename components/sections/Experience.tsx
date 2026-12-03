@@ -14,7 +14,7 @@ export default function Experience() {
   const RaisonLogo = () => (
     <svg
       aria-label="Raison"
-      className="inline-block h-auto w-full shrink-0 align-middle text-[#000526] dark:text-[#4b97d1]"
+      className="inline-block h-auto w-full shrink-0 align-middle text-[#004f9e] dark:text-[#4b97d1]"
       data-slot="logo"
       fill="currentColor"
       role="img"
