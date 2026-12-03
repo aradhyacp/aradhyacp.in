@@ -56,7 +56,8 @@ function DotNumber({ on, value }: { on: boolean; value: string }) {
   return (
     <svg
       aria-label={value}
-      className="h-14 w-auto md:h-16"
+      className="block h-12 w-auto max-w-full xl:h-14"
+      preserveAspectRatio="xMinYMid meet"
       role="img"
       viewBox={`0 0 ${width} ${ROWS * PITCH}`}
     >
@@ -90,7 +91,7 @@ interface KpiTileProps {
 /** A single figure: what it is, the number in dots, and one line of context. */
 export default function KpiTile({ caption, label, on, value }: KpiTileProps) {
   return (
-    <div className="rounded-2xl bg-[#0b0e0c] px-5 py-4 text-white">
+    <div className="min-w-0 overflow-hidden rounded-2xl bg-[#0b0e0c] px-4 py-4 text-white">
       <p className="text-sm text-white/60">{label}</p>
       <div className="mt-3 mb-2">
         <DotNumber on={on} value={value} />

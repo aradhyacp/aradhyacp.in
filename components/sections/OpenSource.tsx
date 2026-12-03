@@ -267,7 +267,7 @@ const PrRow = ({
           aria-hidden="true"
           className="mt-0.5 h-5 w-5 shrink-0 text-[#4ade80]"
         />
-        <span className="flex-1 text-[16px] text-white leading-snug">
+        <span className="min-w-0 flex-1 text-[16px] text-white leading-snug">
           {pr.title}
         </span>
         <span className="shrink-0 font-mono text-sm text-white/75">
@@ -320,7 +320,7 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
   return (
     <article
       className={cn(
-        "relative overflow-hidden rounded-2xl transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:basis-24",
+        "relative min-w-0 overflow-hidden rounded-2xl transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:basis-24",
         active ? "text-white md:grow" : "text-onsheet max-md:h-16 md:grow-0"
       )}
       data-index={index}
@@ -364,14 +364,14 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
       <div
         aria-hidden={!active}
         className={cn(
-          "relative flex h-full flex-col p-6 pb-28 transition-opacity md:p-9 md:pb-28 2xl:min-w-[1100px]",
+          "relative flex h-full min-w-0 flex-col p-6 pb-28 transition-opacity md:p-9 md:pb-28 2xl:min-w-[1100px]",
           active
             ? "opacity-100 delay-200 duration-500"
             : "pointer-events-none opacity-0 duration-150 max-md:hidden"
         )}
       >
         <div className="flex items-start justify-between gap-6">
-          <div>
+          <div className="min-w-0">
             <p className="font-mono text-sm text-white/85">
               {number(index)} · {contrib.org} · {contrib.role} ·{" "}
               {contrib.language} · {contrib.forks} forks
