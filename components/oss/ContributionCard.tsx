@@ -68,8 +68,8 @@ export default function ContributionCard({
   title,
 }: ContributionCardProps) {
   return (
-    <div className="group flex flex-col gap-5 rounded-2xl border border-black/10 bg-white p-5 text-[#0b0e0c] sm:flex-row sm:items-center sm:gap-7">
-      <div className="relative h-28 w-28 shrink-0 border border-black/15 p-2">
+    <div className="group flex flex-col gap-5 rounded-2xl border border-black/10 bg-white p-4 text-[#0b0e0c] sm:flex-row sm:items-center sm:gap-5">
+      <div className="relative h-20 w-20 shrink-0 border border-black/15 p-1.5 xl:h-24 xl:w-24">
         <span
           className={`${corner} top-1 left-1 border-t-2 border-l-2 group-hover:-translate-x-2 group-hover:-translate-y-2`}
         />
@@ -85,12 +85,12 @@ export default function ContributionCard({
         <LayeredBlocks />
       </div>
       <div className="min-w-0">
-        <p className="font-semibold text-xl tracking-tight">
+        <p className="font-semibold text-lg tracking-tight">
           <span className="-mx-1 bg-[length:0%_100%] bg-[linear-gradient(#3fb950,#3fb950)] bg-no-repeat px-1 transition-[background-size] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[length:100%_100%]">
             {title}
           </span>
         </p>
-        <p className="mt-2 text-[17px] text-black/70 leading-relaxed">
+        <p className="mt-1.5 text-[15px] text-black/70 leading-relaxed">
           {children}
         </p>
       </div>

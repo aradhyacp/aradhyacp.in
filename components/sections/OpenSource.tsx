@@ -257,7 +257,7 @@ const PrRow = ({
   return (
     <li>
       <a
-        className="group flex items-start gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-black/15"
+        className="group flex items-start gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-black/15"
         href={prLink(contrib, pr)}
         rel="noopener noreferrer"
         tabIndex={tabIndex}
@@ -320,8 +320,8 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
   return (
     <article
       className={cn(
-        "relative min-w-0 overflow-hidden rounded-2xl transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:basis-24",
-        active ? "text-white md:grow" : "text-onsheet max-md:h-16 md:grow-0"
+        "relative min-w-0 overflow-hidden rounded-2xl transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:basis-24",
+        active ? "text-white lg:grow" : "text-onsheet max-lg:h-16 lg:grow-0"
       )}
       data-index={index}
       onFocusCapture={onActivate}
@@ -343,7 +343,7 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
         aria-expanded={active}
         aria-label={`Show ${contrib.repo}`}
         className={cn(
-          "absolute inset-0 flex items-center justify-between p-5 text-left transition-opacity duration-300 md:flex-col md:items-start",
+          "absolute inset-0 flex items-center justify-between p-5 text-left transition-opacity duration-300 lg:flex-col lg:items-start",
           active ? "pointer-events-none opacity-0" : "opacity-100 delay-200"
         )}
         data-index={index}
@@ -355,7 +355,7 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
           {number(index)}
           <span className="text-onsheet/70">{contrib.mark}</span>
         </span>
-        <span className="font-medium text-xl tracking-tight max-md:order-first md:rotate-180 md:text-2xl md:[writing-mode:vertical-rl]">
+        <span className="font-medium text-xl tracking-tight max-lg:order-first lg:rotate-180 lg:text-2xl lg:[writing-mode:vertical-rl]">
           {contrib.repo}
         </span>
       </button>
@@ -364,10 +364,10 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
       <div
         aria-hidden={!active}
         className={cn(
-          "relative flex h-full min-w-0 flex-col p-6 pb-28 transition-opacity md:p-9 md:pb-28 2xl:min-w-[1100px]",
+          "relative flex h-full min-w-0 flex-col p-6 transition-opacity md:p-8 2xl:min-w-[1100px]",
           active
             ? "opacity-100 delay-200 duration-500"
-            : "pointer-events-none opacity-0 duration-150 max-md:hidden"
+            : "pointer-events-none opacity-0 duration-150 max-lg:hidden"
         )}
       >
         <div className="flex items-start justify-between gap-6">
@@ -376,19 +376,19 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
               {number(index)} · {contrib.org} · {contrib.role} ·{" "}
               {contrib.language} · {contrib.forks} forks
             </p>
-            <h3 className="mt-3 font-medium text-4xl tracking-[-0.03em] md:text-5xl">
+            <h3 className="mt-2 font-medium text-4xl tracking-[-0.03em] xl:text-5xl">
               <TextMorph as="span" duration={500}>
                 {active ? contrib.repo : ""}
               </TextMorph>
             </h3>
-            <p className="mt-4 max-w-2xl text-lg text-white leading-relaxed">
+            <p className="mt-3 line-clamp-2 max-w-2xl text-[17px] text-white leading-relaxed">
               {contrib.description}
             </p>
           </div>
           <div className="shrink-0 pt-1 text-white">{contrib.logo}</div>
         </div>
 
-        <div className="mt-8 grid gap-8 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] xl:gap-10">
+        <div className="mt-6 grid flex-1 gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] xl:gap-10">
           <div className="flex flex-col gap-4">
             <ContributionCard title="My contributions">
               {contrib.summary}
@@ -396,7 +396,7 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
             <Kpis active={active} contrib={contrib} />
           </div>
 
-          <div className="flex flex-col">
+          <div className="flex flex-col pb-[calc(var(--notch-h)+8px)]">
             <p className="px-3 font-mono text-sm text-white/80 uppercase tracking-[0.12em]">
               Selected pull requests
             </p>
@@ -472,7 +472,7 @@ export default function OpenSource() {
 
       <motion.div
         {...fadeUp}
-        className="flex flex-col gap-3 md:min-h-[720px] md:flex-row"
+        className="flex flex-col gap-3 lg:min-h-[600px] lg:flex-row"
       >
         {contributions.map((contrib, index) => (
           <Panel
