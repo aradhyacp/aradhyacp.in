@@ -255,7 +255,7 @@ const PrRow = ({
 }) => {
   const Icon = pr.state === "merged" ? GitMerge : GitPullRequest;
   return (
-    <li>
+    <li className="[&:nth-child(n+4)]:hidden 2xl:[&:nth-child(n+4)]:block">
       <a
         className="group flex items-start gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-black/15"
         href={prLink(contrib, pr)}
@@ -376,19 +376,19 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
               {number(index)} · {contrib.org} · {contrib.role} ·{" "}
               {contrib.language} · {contrib.forks} forks
             </p>
-            <h3 className="mt-2 font-medium text-4xl tracking-[-0.03em] xl:text-5xl">
+            <h3 className="mt-2 font-medium text-3xl tracking-[-0.03em] 2xl:text-5xl">
               <TextMorph as="span" duration={500}>
                 {active ? contrib.repo : ""}
               </TextMorph>
             </h3>
-            <p className="mt-3 line-clamp-2 max-w-2xl text-[17px] text-white leading-relaxed">
+            <p className="mt-3 line-clamp-2 max-w-2xl text-[17px] text-white leading-relaxed max-2xl:hidden">
               {contrib.description}
             </p>
           </div>
           <div className="shrink-0 pt-1 text-white">{contrib.logo}</div>
         </div>
 
-        <div className="mt-6 grid flex-1 gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] xl:gap-10">
+        <div className="mt-5 grid flex-1 gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] xl:gap-10">
           <div className="flex flex-col gap-4">
             <ContributionCard title="My contributions">
               {contrib.summary}
@@ -472,7 +472,7 @@ export default function OpenSource() {
 
       <motion.div
         {...fadeUp}
-        className="flex flex-col gap-3 lg:min-h-[600px] lg:flex-row"
+        className="flex flex-col gap-3 lg:min-h-[520px] lg:flex-row"
       >
         {contributions.map((contrib, index) => (
           <Panel
