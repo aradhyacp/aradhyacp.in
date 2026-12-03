@@ -1,7 +1,14 @@
 "use client";
 
 import { IconBrandGithub } from "@tabler/icons-react";
-import { ArrowUpRight, GitPullRequest, Star } from "lucide-react";
+import {
+  ArrowUpRight,
+  Code2,
+  GitFork,
+  GitMerge,
+  GitPullRequest,
+  Star,
+} from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import { type ReactNode, useCallback, useState } from "react";
@@ -34,18 +41,31 @@ const VercelMark = ({ className }: { className?: string }) => (
   </svg>
 );
 
+type PrState = "merged" | "open";
+
+interface PullRequest {
+  number: number;
+  state: PrState;
+  title: string;
+}
+
 interface Contribution {
+  /** What the repository is. */
   description: string;
-  /** Large logo shown in the open panel. */
+  forks: string;
+  language: string;
   logo: ReactNode;
-  /** Small logo shown in the closed panel. */
   mark: ReactNode;
+  merged: number;
   org: string;
-  prs: string[];
-  prUrl: string;
+  prs: PullRequest[];
   repo: string;
   role: string;
+  since: string;
   stars: number;
+  /** Short summary of my work in the repository. */
+  summary: string;
+  total: number;
   url: string;
 }
 
@@ -67,55 +87,139 @@ const contributions: Contribution[] = [
   {
     description:
       "Markdown renderer for streaming AI responses. A drop-in replacement for react-markdown, used by Vercel's AI Elements.",
-    logo: <VercelWordmark className="w-full max-w-[300px]" />,
+    forks: "348",
+    language: "TypeScript",
+    logo: <VercelWordmark className="h-5 w-auto" />,
     mark: <VercelMark className="h-3.5 w-4" />,
+    merged: 17,
     org: "Vercel",
     prs: [
-      "Kept images and row headers when copying or downloading tables",
-      "Restored table copy and download actions in fullscreen mode",
-      "Improved accessibility of code block control buttons",
+      {
+        number: 756,
+        state: "merged",
+        title:
+          "Keep images, row headers and headerless tables when copying or downloading tables",
+      },
+      {
+        number: 717,
+        state: "open",
+        title: "Add GitHub-style admonitions (GFM alerts)",
+      },
+      {
+        number: 559,
+        state: "merged",
+        title: "Configurable download filenames through unified controls",
+      },
+      {
+        number: 524,
+        state: "merged",
+        title: "Configure the table CSV separator through controls",
+      },
+      {
+        number: 722,
+        state: "merged",
+        title: "Pass the original Mermaid error to errorComponent",
+      },
     ],
-    prUrl:
-      "https://github.com/vercel/streamdown/issues?q=is%3Apr%20author%3Aaradhyacp",
     repo: "streamdown",
     role: "Contributor",
-    stars: 5000,
+    since: "Feb 2026",
+    stars: 5799,
+    summary:
+      "Most of my work is on tables and Mermaid diagrams: copy and download that keep images, row headers and line breaks, configurable CSV separators and filenames, sticky code block actions, and accessibility fixes for the code block and diagram toolbars.",
+    total: 20,
     url: "https://github.com/vercel/streamdown",
   },
   {
     description:
       "TypeScript SDK for building chat bots that run on Slack, Teams, Google Chat, WhatsApp and other platforms from one codebase.",
-    logo: <VercelWordmark className="w-full max-w-[300px]" />,
+    forks: "369",
+    language: "TypeScript",
+    logo: <VercelWordmark className="h-5 w-auto" />,
     mark: <VercelMark className="h-3.5 w-4" />,
+    merged: 6,
     org: "Vercel",
     prs: [
-      "Added native CTA link buttons for WhatsApp messages",
-      "Fixed duplicated card titles when posting cards with files",
-      "Documented WhatsApp typing indicators and added a Zoom community adapter",
+      {
+        number: 781,
+        state: "merged",
+        title: "Native link buttons for WhatsApp CTA URL messages",
+      },
+      {
+        number: 736,
+        state: "merged",
+        title: "Stop duplicating the card title when posting a card with files",
+      },
+      {
+        number: 1080,
+        state: "merged",
+        title: "Add the Zoom Team Chat community adapter to the docs",
+      },
+      {
+        number: 772,
+        state: "merged",
+        title: "Document WhatsApp typing indicator support",
+      },
+      {
+        number: 553,
+        state: "merged",
+        title:
+          "Collapse redundant autolink formatting for emails in Google Chat",
+      },
     ],
-    prUrl:
-      "https://github.com/vercel/chat/issues?q=is%3Apr%20author%3Aaradhyacp",
     repo: "chat",
     role: "Contributor",
-    stars: 2000,
+    since: "May 2026",
+    stars: 2510,
+    summary:
+      "Work on the WhatsApp and Google Chat adapters: native call-to-action buttons, a fix for duplicated card titles and cleaner email links. I also documented typing indicators and listed my Zoom Team Chat adapter in the community docs.",
+    total: 6,
     url: "https://github.com/vercel/chat",
   },
   {
     description:
-      "Web app that runs a set of image analysis tools and shows the results in one place.",
-    logo: <AperisolveLogo size={220} />,
+      "Web app that runs a set of steganography and image analysis tools on an upload and shows the results in one place.",
+    forks: "107",
+    language: "Python",
+    logo: <AperisolveLogo size={44} />,
     mark: <AperisolveLogo size={22} />,
+    merged: 12,
     org: "Zeecka",
     prs: [
-      "Integrated Sentry for error monitoring",
-      "Fixed CI/CD pipelines and broken analyzers",
-      "Reliability fixes across the codebase",
+      {
+        number: 187,
+        state: "merged",
+        title:
+          "Add the stegoveritas analyzer with grouped output and GIF frame extraction",
+      },
+      {
+        number: 136,
+        state: "merged",
+        title: "Make the web UI responsive on small screens",
+      },
+      {
+        number: 154,
+        state: "merged",
+        title: "Fix the server CI/CD pipeline",
+      },
+      {
+        number: 123,
+        state: "merged",
+        title: "Fix a crash on upload caused by a database and disk mismatch",
+      },
+      {
+        number: 182,
+        state: "merged",
+        title: "Fix ARM build errors in the jphs and jpeg-8a tools",
+      },
     ],
-    prUrl:
-      "https://github.com/Zeecka/AperiSolve/issues?q=is%3Apr%20author%3Aaradhyacp",
     repo: "AperiSolve",
     role: "Maintainer",
-    stars: 800,
+    since: "Dec 2025",
+    stars: 879,
+    summary:
+      "Started with crash and dependency fixes, then took on larger work as a maintainer: a new stegoveritas analyzer, a mobile-friendly UI, a working CI/CD pipeline, ARM builds and release versions taken from tags.",
+    total: 15,
     url: "https://github.com/Zeecka/AperiSolve",
   },
 ];
@@ -129,6 +233,68 @@ const fadeUp = {
 
 const number = (index: number) => String(index + 1).padStart(2, "0");
 
+const compact = new Intl.NumberFormat("en", {
+  maximumFractionDigits: 1,
+  notation: "compact",
+});
+
+const prLink = (contrib: Contribution, pr: PullRequest) =>
+  `${contrib.url}/pull/${pr.number}`;
+
+const allPrsLink = (contrib: Contribution) =>
+  `${contrib.url}/pulls?q=is%3Apr+author%3Aaradhyacp`;
+
+interface StatProps {
+  icon: ReactNode;
+  label: string;
+  value: ReactNode;
+}
+
+const Stat = ({ icon, label, value }: StatProps) => (
+  <div className="rounded-xl bg-black/15 px-4 py-3">
+    <div className="flex items-center gap-2 font-medium text-2xl tabular-nums tracking-tight">
+      <span className="text-white/80 [&>svg]:h-5 [&>svg]:w-5">{icon}</span>
+      {value}
+    </div>
+    <div className="mt-1 text-sm text-white/75">{label}</div>
+  </div>
+);
+
+const PrRow = ({
+  contrib,
+  pr,
+  tabIndex,
+}: {
+  contrib: Contribution;
+  pr: PullRequest;
+  tabIndex: number;
+}) => {
+  const Icon = pr.state === "merged" ? GitMerge : GitPullRequest;
+  return (
+    <li>
+      <a
+        className="group flex items-start gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-black/15"
+        href={prLink(contrib, pr)}
+        rel="noopener noreferrer"
+        tabIndex={tabIndex}
+        target="_blank"
+      >
+        <Icon
+          aria-hidden="true"
+          className="mt-0.5 h-5 w-5 shrink-0 text-[#4ade80]"
+        />
+        <span className="flex-1 text-[15px] text-white leading-snug">
+          {pr.title}
+        </span>
+        <span className="shrink-0 font-mono text-sm text-white/70">
+          #{pr.number}
+          {pr.state === "open" ? " · open" : ""}
+        </span>
+      </a>
+    </li>
+  );
+};
+
 interface PanelProps {
   active: boolean;
   contrib: Contribution;
@@ -138,6 +304,7 @@ interface PanelProps {
 
 /** Closed: a narrow card with a vertical name. Open: the full story in band blue. */
 function Panel({ active, contrib, index, onActivate }: PanelProps) {
+  const tab = active ? 0 : -1;
   return (
     <article
       className={cn(
@@ -160,7 +327,7 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
         )}
         data-index={index}
         onClick={onActivate}
-        tabIndex={active ? -1 : 0}
+        tabIndex={tab === 0 ? -1 : 0}
         type="button"
       >
         <span className="flex w-full items-center justify-between gap-3 font-mono text-onsheet/50 text-xs">
@@ -172,89 +339,115 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
         </span>
       </button>
 
-      {/* Open state: fixed min width so text never reflows while the panel grows */}
+      {/* Open state: fixed min width on wide screens so text never reflows while the panel grows */}
       <div
         aria-hidden={!active}
         className={cn(
-          "grid h-full gap-8 p-6 transition-opacity md:min-w-[680px] md:p-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]",
+          "flex h-full flex-col p-6 transition-opacity md:p-9 xl:min-w-[960px]",
           active
             ? "opacity-100 delay-200 duration-500"
             : "pointer-events-none opacity-0 duration-150 max-md:hidden"
         )}
       >
-        <div className="flex min-h-0 flex-col">
-          <div className="flex items-center justify-between font-mono text-white/70 text-xs">
-            <span>
-              {contrib.org} · {contrib.role}
-            </span>
-            <span className="lg:hidden">{number(index)}</span>
-          </div>
-
-          <h3 className="mt-4 font-medium text-4xl tracking-[-0.03em] md:text-5xl">
-            <TextMorph as="span" duration={500}>
-              {active ? contrib.repo : ""}
-            </TextMorph>
-          </h3>
-
-          <p className="mt-4 max-w-md text-[17px] text-white/85 leading-relaxed">
-            {contrib.description}
-          </p>
-
-          <ul className="mt-6 space-y-2.5 text-sm text-white/80">
-            {contrib.prs.map((pr) => (
-              <li className="flex items-start gap-2.5" key={pr}>
-                <GitPullRequest
-                  aria-hidden="true"
-                  className="mt-0.5 h-4 w-4 shrink-0 text-white/60"
-                />
-                <span className="leading-snug">{pr}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-auto flex flex-wrap items-center gap-3 pt-8">
-            <a
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-medium text-[#0b0e0c] text-sm transition-transform hover:-translate-y-0.5"
-              href={contrib.url}
-              rel="noopener noreferrer"
-              tabIndex={active ? 0 : -1}
-              target="_blank"
-            >
-              <IconBrandGithub aria-hidden="true" className="h-4 w-4" />
-              Repository
-              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-            </a>
-            <a
-              className="inline-flex items-center gap-2 rounded-full border border-white/35 px-4 py-2 text-sm text-white transition-colors hover:border-white hover:bg-white/10"
-              href={contrib.prUrl}
-              rel="noopener noreferrer"
-              tabIndex={active ? 0 : -1}
-              target="_blank"
-            >
-              My pull requests
-              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-            </a>
-            <span className="ml-1 inline-flex items-center gap-1.5 text-sm text-white/80 tabular-nums">
-              <Star aria-hidden="true" className="h-4 w-4" />
-              <TextMorph as="span" duration={700}>
-                {active ? contrib.stars : 0}
+        {/* Top: meta on the left, logo in the corner */}
+        <div className="flex items-start justify-between gap-6">
+          <div>
+            <p className="font-mono text-sm text-white/80">
+              {number(index)} · {contrib.org} · {contrib.role} · since{" "}
+              {contrib.since}
+            </p>
+            <h3 className="mt-3 font-medium text-4xl tracking-[-0.03em] md:text-5xl">
+              <TextMorph as="span" duration={500}>
+                {active ? contrib.repo : ""}
               </TextMorph>
-              +
-            </span>
+            </h3>
           </div>
+          <div className="shrink-0 pt-1 text-white">{contrib.logo}</div>
         </div>
 
-        <div className="relative hidden items-center justify-center lg:flex">
-          <span className="absolute top-0 right-0 font-mono text-white/70 text-xs">
-            {number(index)}
-          </span>
-          <div
-            className={cn(
-              "flex w-full items-center justify-center text-white transition-[opacity,transform] duration-700",
-              active ? "scale-100 opacity-100" : "scale-90 opacity-0"
-            )}
-          >
-            {contrib.logo}
+        <div className="mt-8 grid flex-1 gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-10">
+          {/* Left: what the repo is, what I did, numbers */}
+          <div className="flex flex-col">
+            <p className="text-lg text-white leading-relaxed">
+              {contrib.description}
+            </p>
+            <div className="mt-6 rounded-xl border border-white/20 p-4">
+              <p className="font-mono text-white/75 text-xs uppercase tracking-[0.12em]">
+                My contributions
+              </p>
+              <p className="mt-2 text-[17px] text-white leading-relaxed">
+                {contrib.summary}
+              </p>
+            </div>
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <Stat
+                icon={<Star />}
+                label="Stars"
+                value={
+                  <TextMorph as="span" duration={700}>
+                    {active ? compact.format(contrib.stars) : "0"}
+                  </TextMorph>
+                }
+              />
+              <Stat icon={<GitFork />} label="Forks" value={contrib.forks} />
+              <Stat
+                icon={<GitMerge />}
+                label={`PRs merged of ${contrib.total}`}
+                value={
+                  <TextMorph as="span" duration={700}>
+                    {active ? contrib.merged : 0}
+                  </TextMorph>
+                }
+              />
+              <Stat
+                icon={<Code2 />}
+                label="Language"
+                value={<span className="text-lg">{contrib.language}</span>}
+              />
+            </div>
+          </div>
+
+          {/* Right: selected pull requests */}
+          <div className="flex flex-col">
+            <p className="px-3 font-mono text-white/75 text-xs uppercase tracking-[0.12em]">
+              Selected pull requests
+            </p>
+            <ul className="mt-2 space-y-0.5">
+              {contrib.prs.map((pr) => (
+                <PrRow
+                  contrib={contrib}
+                  key={pr.number}
+                  pr={pr}
+                  tabIndex={tab}
+                />
+              ))}
+            </ul>
+            <div className="mt-auto flex flex-wrap items-center gap-3 px-3 pt-6">
+              <a
+                className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-medium text-[#0b0e0c] text-[15px] transition-transform hover:-translate-y-0.5"
+                href={contrib.url}
+                rel="noopener noreferrer"
+                tabIndex={tab}
+                target="_blank"
+              >
+                <IconBrandGithub
+                  aria-hidden="true"
+                  className="h-[18px] w-[18px]"
+                />
+                Repository
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+              <a
+                className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-2.5 text-[15px] text-white transition-colors hover:border-white hover:bg-white/10"
+                href={allPrsLink(contrib)}
+                rel="noopener noreferrer"
+                tabIndex={tab}
+                target="_blank"
+              >
+                All {contrib.total} pull requests
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -287,7 +480,7 @@ export default function OpenSource() {
 
       <motion.div
         {...fadeUp}
-        className="flex flex-col gap-3 md:h-[560px] md:flex-row"
+        className="flex flex-col gap-3 md:min-h-[640px] md:flex-row"
       >
         {contributions.map((contrib, index) => (
           <Panel
