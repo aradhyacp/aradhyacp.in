@@ -99,40 +99,60 @@ const CROSS = [
   [2, 2],
 ] as const;
 
+/** Snaps a grid line to a whole device pixel so every block has crisp edges. */
+const snap = (value: number) => Math.round(value);
+
 const paint = (canvas: HTMLCanvasElement, seed: number, ink: string) => {
   const context = canvas.getContext("2d");
   if (!context) {
     return;
   }
-  context.clearRect(0, 0, canvas.width, canvas.height);
-  const levels = buildScene(seed);
+  // Draw at the element's real size in device pixels: no scaling, no blur.
+  const ratio = window.devicePixelRatio || 1;
+  const size = Math.max(1, Math.round(canvas.clientWidth * ratio));
+  if (canvas.width !== size || canvas.height !== size) {
+    canvas.width = size;
+    canvas.height = size;
+  }
+  context.clearRect(0, 0, size, size);
+  const unit = size / (COLS * SUB);
+  const dot = (px: number, py: number, w = 1, h = 1) => {
+    const x0 = snap(px * unit);
+    const y0 = snap(py * unit);
+    context.fillRect(
+      x0,
+      y0,
+      snap((px + w) * unit) - x0,
+      snap((py + h) * unit) - y0
+    );
+  };
 
-  levels.forEach((level, index) => {
+  context.fillStyle = ink;
+  buildScene(seed).forEach((level, index) => {
     const x = (index % COLS) * SUB;
     const y = Math.floor(index / COLS) * SUB;
     if (level === 0) {
       return;
     }
-    context.fillStyle = ink;
     if (level === 4) {
       context.globalAlpha = 1;
-      context.fillRect(x, y, SUB, SUB);
+      dot(x, y, SUB, SUB);
       return;
     }
     if (level === 1) {
       context.globalAlpha = 0.4;
       for (const [px, py] of CROSS) {
-        context.fillRect(x + px, y + py, 1, 1);
+        dot(x + px, y + py);
       }
       return;
     }
     context.globalAlpha = 0.3;
-    context.fillRect(x, y, SUB, SUB);
+    dot(x, y, SUB, SUB);
     if (level === 3) {
       context.globalAlpha = 0.85;
       for (let py = 0; py < SUB; py += 1) {
         for (let px = (py + index) % 2; px < SUB; px += 2) {
-          context.fillRect(x + px, y + py, 1, 1);
+          dot(x + px, y + py);
         }
       }
     }
@@ -146,25 +166,36 @@ interface StampArtProps {
   seed: number;
 }
 
-/** Pixel-halftone vignette, scaled up with nearest-neighbour sampling. */
+/** Pixel-halftone vignette, redrawn at device resolution whenever it resizes. */
 export default function StampArt({ className, ink, seed }: StampArtProps) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    if (ref.current) {
-      paint(ref.current, seed, ink);
+    const canvas = ref.current;
+    if (!canvas) {
+      return;
     }
+    let frame = 0;
+    const redraw = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => paint(canvas, seed, ink));
+    };
+    redraw();
+    const observer = new ResizeObserver(redraw);
+    observer.observe(canvas);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, [seed, ink]);
 
   return (
     <canvas
       className={cn(
-        "block aspect-square h-auto w-full bg-stamp-ground [image-rendering:pixelated]",
+        "block aspect-square h-auto w-full bg-[color-mix(in_srgb,var(--ink)_7%,var(--stamp-ground))]",
         className
       )}
-      height={ROWS * SUB}
       ref={ref}
-      width={COLS * SUB}
     />
   );
 }

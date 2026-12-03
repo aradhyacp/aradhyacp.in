@@ -1,6 +1,20 @@
 "use client";
 
-import { IconArrowUpRight, IconX } from "@tabler/icons-react";
+import { IconBrandGithub } from "@tabler/icons-react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  Boxes,
+  Database,
+  Globe,
+  type LucideIcon,
+  Package,
+  Sparkles,
+  Star,
+  Users,
+  Workflow,
+  X,
+} from "lucide-react";
 import {
   AnimatePresence,
   LayoutGroup,
@@ -9,6 +23,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 import {
+  type ComponentType,
   type CSSProperties,
   type KeyboardEvent,
   type MouseEvent,
@@ -24,18 +39,15 @@ export interface StampProject {
   description: string;
   docs?: string;
   github: string;
-  /** Stamp colour: drives the art, the title and the number. */
+  /** Stamp colour: drives the art, the name and the number. */
   ink: string;
-  /** Year and month the project started, e.g. "2026-09". */
-  issued: string;
   live?: string;
   name: string;
   npm?: string;
   /** Seed for the generated halftone art. */
   seed: number;
-  /** Two short lines printed on the stub. */
-  stampTitle: readonly [string, string];
   stats: string[];
+  /** One-line description, printed on the stub and under the name. */
   tagline: string;
   tech: string[];
 }
@@ -46,45 +58,71 @@ const TEAR_MS = 420;
 const RETURN_MS = 450;
 /** Max vertical drop (px) and tilt (deg) at the ends of the arc. */
 const ARC_DROP = 26;
-const ARC_TILT = 5;
+const ARC_TILT = 4;
 /** Small hand-placed tilts so the stamps don't look machine-aligned. */
-const TURNS = [-1.9, 1.2, -0.8, 1.6, -1.3, 0.9];
+const TURNS = [-1.4, 0.9, -0.6, 1.2, -1, 0.7];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
-const arcStyle = (index: number, count: number): CSSProperties => {
+/** Arc position and tilt, applied with plain CSS so text stays crisp. */
+const slotStyle = (index: number, count: number, ink: string) => {
   const middle = (count - 1) / 2;
   const t = middle === 0 ? 0 : (index - middle) / middle;
+  const turn = TURNS[index % TURNS.length];
   return {
-    "--arc-r": `${(t * ARC_TILT).toFixed(2)}deg`,
+    "--arc-r": `${(t * ARC_TILT + turn).toFixed(2)}deg`,
     "--arc-y": `${(t * t * ARC_DROP).toFixed(1)}px`,
+    "--ink": ink,
+    "--turn": `${turn}deg`,
   } as CSSProperties;
 };
 
-const inkStyle = (ink: string) => ({ "--ink": ink }) as CSSProperties;
+/** Picks an icon for a fact from its wording. */
+const FACT_ICONS: [RegExp, LucideIcon][] = [
+  [/star/i, Star],
+  [/user/i, Users],
+  [/npm/i, Package],
+  [/docs/i, BookOpen],
+  [/service/i, Boxes],
+  [/sql|database/i, Database],
+  [/pipeline|job|agent/i, Workflow],
+];
+const factIcon = (fact: string): LucideIcon =>
+  FACT_ICONS.find(([pattern]) => pattern.test(fact))?.[1] ?? Sparkles;
 
-function StubText({
-  project,
-  number,
-}: {
-  number: number;
-  project: StampProject;
-}) {
+interface StampLink {
+  href: string;
+  icon: ComponentType<{ "aria-hidden"?: boolean; className?: string }>;
+  label: string;
+}
+
+const projectLinks = (project: StampProject): StampLink[] => {
+  const candidates: [string | undefined, StampLink["icon"], string][] = [
+    [project.github, IconBrandGithub, "GitHub"],
+    [project.live, Globe, "Live"],
+    [project.npm, Package, "npm"],
+    [project.docs, BookOpen, "Docs"],
+  ];
+  return candidates.flatMap(([href, icon, label]) =>
+    href ? [{ href, icon, label }] : []
+  );
+};
+
+function Stub({ number, project }: { number: number; project: StampProject }) {
   return (
-    <span className="flex h-full items-end justify-between gap-2 px-[9%] pt-[7%] pb-[9%] text-[var(--ink)]">
-      <span className="flex min-w-0 flex-col items-start text-left">
-        <span className="font-medium text-[4.2cqi] tabular-nums tracking-wide">
-          {project.issued}
-        </span>
-        <span className="mt-[2cqi] font-serif text-[9cqi] italic leading-[0.95]">
-          <span className="block">{project.stampTitle[0]}</span>
-          <span className="block">{project.stampTitle[1]}</span>
-        </span>
+    <span className="flex h-full flex-col justify-between px-[8%] pt-[7%] pb-[8%] text-[var(--ink)]">
+      <span className="text-[4.6cqi] text-onsheet/70 leading-snug">
+        {project.tagline}
       </span>
-      <span className="text-[13cqi] tabular-nums leading-none">
-        {pad(number)}
+      <span className="flex items-end justify-between gap-3">
+        <span className="min-w-0 font-serif text-[10.5cqi] italic leading-[0.95]">
+          {project.name}
+        </span>
+        <span className="text-[11cqi] tabular-nums leading-none">
+          {pad(number)}
+        </span>
       </span>
     </span>
   );
@@ -145,24 +183,16 @@ function StampModal({
     }
   }, []);
 
-  const links = [
-    { href: project.github, label: "GitHub" },
-    { href: project.live, label: "Live" },
-    { href: project.npm, label: "npm" },
-    { href: project.docs, label: "Docs" },
-  ].filter((link): link is { href: string; label: string } =>
-    Boolean(link.href)
-  );
-
   return createPortal(
     <div
       aria-labelledby="stamp-modal-title"
       aria-modal="true"
-      className="fixed inset-0 z-[70] flex items-center justify-center p-4 md:p-8"
+      className="fixed inset-0 z-[70] flex items-center justify-center p-3 md:p-8"
       data-open=""
       onKeyDown={trapFocus}
       ref={dialogRef}
       role="dialog"
+      style={{ "--ink": project.ink } as CSSProperties}
     >
       {/* Liquid-glass backdrop: blurs and lightly tints the page behind. */}
       <motion.button
@@ -176,95 +206,103 @@ function StampModal({
         type="button"
       />
 
-      <div className="stamp-shadow relative w-full max-w-[880px]">
-        <motion.div
-          className="stamp-paper max-h-[86vh] overflow-y-auto overscroll-contain"
-          layoutId={`stamp-${project.name}`}
-          style={inkStyle(project.ink)}
-          transition={{ duration: 0.5, ease: EASE }}
-        >
-          <div className="grid gap-6 p-[6%] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 md:p-10">
-            <motion.div
-              className="-rotate-[0.8deg] self-start"
-              layoutId={`art-${project.name}`}
-              transition={{ duration: 0.5, ease: EASE }}
-            >
-              <StampArt ink={project.ink} seed={project.seed} />
-            </motion.div>
+      <motion.div
+        className="stamp-paper relative max-h-[92vh] w-full max-w-[1120px] overflow-y-auto overscroll-contain"
+        layoutId={`stamp-${project.name}`}
+        transition={{ duration: 0.5, ease: EASE }}
+      >
+        <div className="grid gap-8 p-6 sm:p-10 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-12 md:p-14">
+          <motion.div
+            className="self-start"
+            layoutId={`art-${project.name}`}
+            transition={{ duration: 0.5, ease: EASE }}
+          >
+            <StampArt ink={project.ink} seed={project.seed} />
+          </motion.div>
 
-            <motion.div
-              animate={{ opacity: 1, y: 0 }}
-              className="flex min-w-0 flex-col text-onsheet"
-              exit={{ opacity: 0, transition: { duration: 0.12 } }}
-              initial={{ opacity: 0, y: 10 }}
-              transition={{ delay: 0.28, duration: 0.4, ease: EASE }}
-            >
-              <div className="flex items-start justify-between gap-4 text-[var(--ink)]">
-                <span className="font-medium text-xs tabular-nums tracking-wide">
-                  {project.issued} · No. {pad(number)}
-                </span>
-                <button
-                  className="-mt-1 -mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-onsheet/60 transition-colors hover:bg-onsheet/5 hover:text-onsheet"
-                  onClick={onClose}
-                  ref={closeRef}
-                  type="button"
-                >
-                  <IconX aria-hidden="true" className="h-4 w-4" />
-                  <span className="sr-only">Close</span>
-                </button>
-              </div>
-
+          <motion.div
+            animate={{ opacity: 1, y: 0 }}
+            className="flex min-w-0 flex-col text-onsheet"
+            exit={{ opacity: 0, transition: { duration: 0.12 } }}
+            initial={{ opacity: 0, y: 10 }}
+            transition={{ delay: 0.28, duration: 0.4, ease: EASE }}
+          >
+            <div className="flex items-start justify-between gap-4">
               <h3
-                className="mt-2 break-words font-serif text-[clamp(2.5rem,6vw,4rem)] text-[var(--ink)] italic leading-none"
+                className="min-w-0 break-words font-serif text-[clamp(2.75rem,6vw,4.5rem)] text-[var(--ink)] italic leading-[0.95]"
                 id="stamp-modal-title"
               >
                 {project.name}
               </h3>
-              <p className="type-label mt-3 text-onsheet/60">
-                {project.tagline}
-              </p>
+              <div className="flex shrink-0 items-center gap-3">
+                <span className="text-3xl text-[var(--ink)] tabular-nums leading-none">
+                  {pad(number)}
+                </span>
+                <button
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-onsheet/60 transition-colors hover:bg-onsheet/5 hover:text-onsheet"
+                  onClick={onClose}
+                  ref={closeRef}
+                  type="button"
+                >
+                  <X aria-hidden="true" className="h-5 w-5" />
+                  <span className="sr-only">Close</span>
+                </button>
+              </div>
+            </div>
 
-              <p className="mt-6 text-onsheet/80 leading-relaxed">
-                {project.description}
-              </p>
+            <p className="mt-3 text-lg text-onsheet/70">{project.tagline}</p>
 
-              <ul className="mt-6 grid grid-cols-1 gap-x-6 border-onsheet/10 border-t sm:grid-cols-2">
-                {project.stats.map((stat) => (
+            <p className="mt-6 text-[17px] text-onsheet/85 leading-relaxed">
+              {project.description}
+            </p>
+
+            <ul className="mt-7 grid grid-cols-1 gap-x-8 border-onsheet/10 border-t sm:grid-cols-2">
+              {project.stats.map((stat) => {
+                const Icon = factIcon(stat);
+                return (
                   <li
-                    className="flex items-center gap-2.5 border-onsheet/10 border-b py-3 text-sm"
+                    className="flex items-center gap-3 border-onsheet/10 border-b py-3.5"
                     key={stat}
                   >
-                    <span
+                    <Icon
                       aria-hidden="true"
-                      className="h-2 w-2 shrink-0 bg-[var(--ink)]"
+                      className="h-4 w-4 shrink-0 text-[var(--ink)]"
                     />
                     {stat}
                   </li>
-                ))}
-              </ul>
+                );
+              })}
+            </ul>
 
-              <p className="type-label mt-5 text-onsheet/50">
-                [{project.tech.join(" · ")}]
-              </p>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {project.tech.map((tech) => (
+                <li
+                  className="rounded-full border border-onsheet/15 px-3 py-1 text-onsheet/70 text-sm"
+                  key={tech}
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
 
-              <div className="mt-7 flex flex-wrap gap-2">
-                {links.map((link) => (
-                  <a
-                    className="flex h-10 items-center gap-1.5 rounded-full bg-onsheet px-4 font-medium text-sheet text-sm transition-opacity hover:opacity-85"
-                    href={link.href}
-                    key={link.label}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    {link.label}
-                    <IconArrowUpRight aria-hidden="true" className="h-4 w-4" />
-                  </a>
-                ))}
-              </div>
-            </motion.div>
-          </div>
-        </motion.div>
-      </div>
+            <div className="mt-8 flex flex-wrap gap-2.5">
+              {projectLinks(project).map(({ href, icon: Icon, label }) => (
+                <a
+                  className="flex h-11 items-center gap-2 rounded-full bg-onsheet px-5 font-medium text-sheet text-sm transition-opacity hover:opacity-85"
+                  href={href}
+                  key={label}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <Icon aria-hidden className="h-4 w-4" />
+                  {label}
+                  <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </motion.div>
     </div>,
     document.body
   );
@@ -321,29 +359,23 @@ export default function ProjectStamps({
   return (
     <MotionConfig reducedMotion="user">
       <LayoutGroup>
-        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-5 gap-y-10 md:flex md:justify-center md:gap-7 md:pb-8">
+        <ul className="mx-auto grid max-w-7xl grid-cols-1 justify-items-center gap-y-12 sm:grid-cols-2 sm:gap-x-8 lg:flex lg:justify-center lg:gap-8 lg:pb-8">
           {projects.map((project, index) => {
             const isTearing = tearing === project.name;
             const isOpen = open === project.name;
             return (
               <li
-                className="md:w-[min(240px,22vw)] md:[transform:translateY(var(--arc-y))_rotate(var(--arc-r))]"
+                className="w-full max-w-[320px] [transform:rotate(var(--turn))] lg:w-[min(300px,21vw)] lg:[transform:translateY(var(--arc-y))_rotate(var(--arc-r))]"
                 key={project.name}
-                style={arcStyle(index, projects.length)}
+                style={slotStyle(index, projects.length, project.ink)}
               >
-                <motion.button
+                <button
                   aria-haspopup="dialog"
-                  aria-label={`Open project: ${project.name}`}
-                  className="stamp-shadow @container block w-full cursor-pointer rounded-sm text-left focus-visible:outline-2 focus-visible:outline-signal focus-visible:outline-offset-4"
+                  aria-label={`Open project: ${project.name}, ${project.tagline}`}
+                  className="@container block w-full cursor-pointer text-left transition-transform duration-300 ease-out hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-signal focus-visible:outline-offset-4"
                   data-project={project.name}
                   onClick={handleOpen}
-                  style={{
-                    ...inkStyle(project.ink),
-                    rotate: TURNS[index % TURNS.length],
-                  }}
-                  transition={{ duration: 0.3, ease: EASE }}
                   type="button"
-                  whileHover={tearing ? undefined : { rotate: 0, y: -6 }}
                 >
                   {isOpen ? (
                     // Keeps the slot's size while the stamp is in the dialog.
@@ -355,7 +387,7 @@ export default function ProjectStamps({
                       transition={{ duration: 0.5, ease: EASE }}
                     >
                       <motion.span
-                        className="block -rotate-[0.8deg]"
+                        className="block"
                         layoutId={`art-${project.name}`}
                         transition={{ duration: 0.5, ease: EASE }}
                       >
@@ -376,7 +408,7 @@ export default function ProjectStamps({
                           }
                         : { opacity: 1, rotate: 0, x: 0, y: 0 }
                     }
-                    className="stamp-paper block aspect-[100/38] origin-top-left"
+                    className="stamp-paper block aspect-[100/46] origin-top-left"
                     initial={false}
                     transition={
                       isTearing
@@ -388,9 +420,9 @@ export default function ProjectStamps({
                         : { delay: 0.1, duration: 0.3, ease: EASE }
                     }
                   >
-                    <StubText number={index + 1} project={project} />
+                    <Stub number={index + 1} project={project} />
                   </motion.span>
-                </motion.button>
+                </button>
               </li>
             );
           })}
