@@ -119,25 +119,8 @@ export default function Experience() {
     >
       <SectionHeader wordmark="Experience" />
 
-      <div className="grid gap-12 lg:grid-cols-[auto_1fr] lg:gap-16">
-        <div className="hidden flex-col items-center justify-between border-onsheet/15 border-r pr-6 lg:flex">
-          <span aria-hidden="true" className="type-display text-2xl text-mark">
-            *
-          </span>
-          <span
-            className="type-label text-onsheet/60"
-            style={{ writingMode: "vertical-rl" }}
-          >
-            Experience
-          </span>
-          <span
-            className="type-label text-onsheet/40"
-            style={{ writingMode: "vertical-rl" }}
-          >
-            [02-1]
-          </span>
-        </div>
-
+      {/* Indented to where the content sat beside the old folio rail */}
+      <div className="lg:pl-[106px]">
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-20">
           <motion.div {...fadeUp} className="space-y-6">
             <div className="flex items-center gap-4">
