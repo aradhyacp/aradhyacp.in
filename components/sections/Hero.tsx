@@ -49,8 +49,8 @@ export default function Hero() {
       data-zone="sheet"
       id="hero"
     >
-      {/* Top meta bar (right-padded to clear the theme toggle) */}
-      <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-6 pt-6 pr-20 md:px-12 md:pr-20 lg:px-20 lg:pr-24">
+      {/* Top meta bar (top-padded to clear the fixed site header) */}
+      <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-6 pt-24 md:px-12 lg:px-20">
         <span className="type-label">Tejpal Aradhya CP</span>
         <span className="type-label flex gap-6 text-onsheet/60">
           <span className="hidden sm:inline">Bengaluru, IN</span>

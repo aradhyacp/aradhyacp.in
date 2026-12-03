@@ -67,7 +67,7 @@ export default function ProjectsPage() {
 
   return (
     <div
-      className="relative min-h-screen bg-sheet px-6 py-16 text-onsheet md:px-12 lg:px-20"
+      className="relative min-h-screen bg-sheet px-6 pt-28 pb-16 text-onsheet md:px-12 lg:px-20"
       data-zone="sheet"
     >
       {/* Header */}

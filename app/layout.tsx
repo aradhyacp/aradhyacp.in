@@ -6,7 +6,8 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import "./globals.css";
-import ThemeToggle from "@/components/ThemeToggle";
+import SiteCommandMenu from "@/components/SiteCommandMenu";
+import SiteHeader from "@/components/SiteHeader";
 import { cn } from "@/lib/utils";
 
 const archivo = Archivo({
@@ -179,7 +180,8 @@ export default function RootLayout({
         />
       </head>
       <body className="flex min-h-full flex-col overflow-x-hidden bg-sheet font-sans text-onsheet">
-        <ThemeToggle />
+        <SiteHeader />
+        <SiteCommandMenu />
         {children}
       </body>
     </html>

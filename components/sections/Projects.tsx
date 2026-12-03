@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import ArrowPill from "@/components/ui/ArrowPill";
 import SectionHeader from "@/components/ui/SectionHeader";
 
-interface Project {
+export interface Project {
   description: string;
   docs?: string;
   github: string;
@@ -16,7 +16,7 @@ interface Project {
   tech: string[];
 }
 
-const projects: Project[] = [
+export const projects: Project[] = [
   {
     description:
       "An AI agent that researches companies on the web and qualifies them against an ideal customer profile. A Python scraper feeds Trigger.dev jobs with bounded concurrency, retries, and idempotent runs. Teams query the results in plain English through a SQL layer that is validated and executed in read-only transactions.",
