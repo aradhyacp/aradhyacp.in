@@ -13,20 +13,18 @@ const stats = [
 ];
 
 const interests = [
-  "Web Dev",
-  "AI Applications",
-  "Developer Tools",
-  "Security / CTF",
-  "Open Source",
-  "SaaS Products",
+  "Web applications",
+  "AI agents and LLM tooling",
+  "Developer tools",
+  "Security and CTFs",
+  "Open source",
 ];
 
 const workingStyle = [
-  "Builds from genuine curiosity, not to pad a resume",
-  "Contributes to OSS tools he actually uses",
-  "Thinks in product + engineering, not just code",
-  "Prefers small, fast-moving teams with ownership",
-  "Cares deeply about what gets shipped",
+  "Read the existing code before changing it",
+  "Ship small, reviewable pull requests",
+  "Write docs and tests alongside features",
+  "Work across frontend, backend, and deployment",
 ];
 
 const fadeUp = {
@@ -69,36 +67,27 @@ export default function About() {
           {/* Bio */}
           <motion.div {...fadeUp} className="space-y-6">
             <div className="flex items-center gap-4">
-              <span className="type-label text-signal">[+] A bit about me</span>
+              <span className="type-label text-signal">[+] Background</span>
               <div className="hairline flex-1" />
             </div>
 
             <p className="text-lg text-onsheet/75 leading-relaxed">
-              Hey, I&apos;m{" "}
+              I&apos;m{" "}
               <strong className="highlight font-semibold">
-                Tejpal Aradhya CP, a full-stack developer
-              </strong>{" "}
-              and Computer Science student at{" "}
+                Tejpal Aradhya CP
+              </strong>
+              , a full-stack developer studying Computer Science at{" "}
               <strong className="font-semibold text-onsheet">
                 Dayananda Sagar College of Engineering
               </strong>
-              , Bengaluru. Most of my learning has come from building real
-              projects, contributing to open source, and competing in CTF
-              security competitions.
+              , Bengaluru.
             </p>
 
             <p className="text-lg text-onsheet/75 leading-relaxed">
-              I got into coding out of curiosity, then moved into security
-              through CTFs — which trained me to read unfamiliar codebases fast
-              and think in failure modes. From there, I moved into full-stack
-              development and open source.
-            </p>
-
-            <p className="text-lg text-onsheet/75 leading-relaxed">
-              I don&apos;t wait for permission to start building. My work is
-              driven by curiosity about how real systems function end-to-end —
-              building products from scratch, experimenting with APIs, and
-              understanding how components interact in production.
+              I started with security through CTF competitions, which taught me
+              to read unfamiliar codebases and think about how things break.
+              Today I mostly work with TypeScript, Next.js, and Node.js, build
+              AI-powered tools, and contribute to open-source projects I use.
             </p>
 
             {/* Stats: numeral-forward, hairline-ruled grid */}
@@ -126,9 +115,7 @@ export default function About() {
           <motion.div {...fadeUp} className="space-y-12">
             <div>
               <div className="mb-4 flex items-center gap-4">
-                <span className="type-label text-signal">
-                  [+] What I&apos;m into
-                </span>
+                <span className="type-label text-signal">[+] Interests</span>
                 <div className="hairline flex-1" />
               </div>
               <IndexList items={interests} />

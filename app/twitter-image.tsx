@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const dynamic = "force-static";
-export const alt = "Tejpal Aradhya CP — Full Stack Developer & Builder";
+export const alt = "Tejpal Aradhya CP — Full-Stack Developer";
 export const size = {
   height: 630,
   width: 1200,
@@ -79,7 +79,7 @@ export default function Image() {
           justifyContent: "space-between",
         }}
       >
-        <div style={{ display: "flex" }}>Full Stack Developer & Builder</div>
+        <div style={{ display: "flex" }}>Full-Stack Developer</div>
         <div style={{ display: "flex", opacity: 0.6 }}>aradhyacp.in</div>
       </div>
     </div>,

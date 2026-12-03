@@ -4,26 +4,13 @@ import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import ArrowPill from "@/components/ui/ArrowPill";
-import { GhostMarquee, Marquee } from "@/components/ui/Marquee";
+import { Marquee } from "@/components/ui/Marquee";
 
-const ROLES = ["FULL STACK DEVELOPER", "BUILDER", "OPEN SOURCE", "CTF PLAYER"];
-
-const GHOST_WORDS = ["BUILD", "SHIP", "BREAK", "REPEAT"];
+const ROLES = ["FULL-STACK DEVELOPMENT", "OPEN SOURCE", "AI TOOLING", "CTF"];
 
 const NAME_LINES = [
   { size: "text-[clamp(3.25rem,12.5vw,12.5rem)]", text: "TEJPAL" },
   { size: "text-[clamp(2rem,8vw,8rem)]", text: "ARADHYA CP" },
-];
-
-const STATUS_LABELS = [
-  "DEBUGGING",
-  "SHIPPING CODE",
-  "CONTRIBUTING TO OSS",
-  "LISTENING MUSIC",
-  "BUILDING STUFF",
-  "LEARNING STUFF",
-  "MAKING STUFF",
-  "OPEN TO WORK",
 ];
 
 const useIstClock = () => {
@@ -49,17 +36,6 @@ export default function Hero() {
   const time = useIstClock();
   const reducedMotion = useReducedMotion();
   const age = new Date().getFullYear() - 2005;
-  const [statusIndex, setStatusIndex] = useState(0);
-
-  useEffect(() => {
-    if (reducedMotion) {
-      return;
-    }
-    const id = setInterval(() => {
-      setStatusIndex((i) => (i + 1) % STATUS_LABELS.length);
-    }, 1500);
-    return () => clearInterval(id);
-  }, [reducedMotion]);
 
   return (
     <section
@@ -69,7 +45,7 @@ export default function Hero() {
     >
       {/* Top meta bar (right-padded to clear the theme toggle) */}
       <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-6 pt-6 pr-20 md:px-12 md:pr-20 lg:px-20 lg:pr-24">
-        <span className="type-label">Tejpal Aradhya CP — Portfolio</span>
+        <span className="type-label">Tejpal Aradhya CP</span>
         <span className="type-label flex gap-6 text-onsheet/60">
           <span className="hidden sm:inline">Bengaluru, IN</span>
           <span className="tabular-nums">{time} IST</span>
@@ -78,11 +54,6 @@ export default function Hero() {
 
       {/* Wordmark + photo */}
       <div className="relative flex flex-1 flex-col justify-center py-14">
-        <GhostMarquee
-          className="top-1/2 -translate-y-1/2"
-          words={GHOST_WORDS}
-        />
-
         <div className="relative grid items-center gap-10 px-6 md:px-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 lg:px-16">
           <div>
             <h1>
@@ -117,9 +88,8 @@ export default function Hero() {
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
-              Self-taught engineer who builds things that bother him{" "}
-              <span className="highlight">until they don&apos;t.</span> Building
-              AI-integrated apps and contributing to open source.
+              Full-stack developer and computer science student in Bengaluru. I
+              build web apps and AI tools, and contribute to open source.
             </motion.p>
           </div>
 
@@ -173,17 +143,7 @@ export default function Hero() {
             aria-hidden="true"
             className="h-1.5 w-1.5 animate-pulse rounded-full bg-mark"
           />
-          Status:{" "}
-          {STATUS_LABELS.length > 0 && (
-            <motion.span
-              animate={{ opacity: 1, y: 0 }}
-              initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
-              key={STATUS_LABELS[statusIndex]}
-              transition={{ duration: 0.25 }}
-            >
-              {STATUS_LABELS[statusIndex]}
-            </motion.span>
-          )}
+          Open to full-time roles and internships
         </span>
         <div className="flex flex-wrap gap-3">
           <ArrowPill href="https://github.com/aradhyacp" label="GitHub" />

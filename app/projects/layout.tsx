@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 const TITLE = "Projects & Repositories";
 const DESCRIPTION =
-  "Browse every public GitHub repository from Tejpal Aradhya CP — full stack apps, developer tools, AI experiments, and open source contributions, searchable by name, language, and stars.";
+  "All public GitHub repositories by Tejpal Aradhya CP, searchable by name, description, and language.";
 
 export const metadata: Metadata = {
   alternates: {

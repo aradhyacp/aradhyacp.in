@@ -18,40 +18,40 @@ interface Project {
 const projects: Project[] = [
   {
     description:
-      "Generates SVG/PNG wallpapers based on life progress, year progress, and goal tracking. Built with Cloudflare Workers and WebAssembly for high-performance image generation at the edge.",
+      "Generates phone and desktop wallpapers that show your life, year, or goal progress. SVGs are rendered to PNG on Cloudflare Workers with resvg-wasm, and inputs are validated with Zod.",
     github: "https://github.com/aradhyacp/LifeGrid",
     live: "https://lifegrid-wallpapers.pages.dev",
     name: "LifeGrid",
     stats: ["500+ daily users", "65+ GitHub stars"],
-    tagline: "Dynamic wallpaper engine",
-    tech: ["Cloudflare Workers", "WebAssembly", "resvg-wasm", "TypeScript"],
+    tagline: "Progress wallpaper generator",
+    tech: ["JavaScript", "Cloudflare Workers", "resvg-wasm", "Zod"],
   },
   {
     description:
-      "Full-stack platform for detecting compromised data in breaches. Features search engine for breach data, real-time monitoring with cron jobs, and automated email alerts.",
+      "Checks whether your data appears in known breaches. Includes breach search, scheduled monitoring, and email alerts, with auth and subscriptions.",
     github: "https://github.com/aradhyacp/Leak-Disclosure",
     name: "Leak Disclosure",
-    stats: ["Payments, auth & monitoring"],
-    tagline: "Security SaaS platform",
+    stats: ["Auth, payments & monitoring"],
+    tagline: "Data breach monitoring",
     tech: ["Next.js", "Supabase", "Clerk", "Stripe"],
   },
   {
     description:
-      "AI-assisted security pipeline that analyzes files, URLs, IPs, domains, and images through specialized microservices. Chains analysis across multiple passes and generates full DFIR-style reports with YARA rules, SIGMA rules, and MITRE ATT&CK mappings.",
+      "Runs files, URLs, IPs, domains, and images through a set of security analyzers, using an LLM to decide the next step. Produces incident reports with YARA and Sigma rules and MITRE ATT&CK mappings.",
     github: "https://github.com/aradhyacp/SecFlow",
     name: "SecFlow",
-    stats: ["6 microservices, multi-pass", "24+ GitHub stars"],
-    tagline: "Automated multi-pass threat analysis pipeline",
-    tech: ["Python", "Flask", "Docker Compose", "React", "Groq"],
+    stats: ["6 services", "20+ GitHub stars"],
+    tagline: "Threat analysis pipeline",
+    tech: ["TypeScript", "LangGraph.js", "Python", "Flask", "Docker Compose"],
   },
   {
     description:
-      "Zero-dependency TypeScript library for validating and parsing environment variables at startup. Automatic type inference, built-in validators for ports, URLs, booleans, enums, and clear startup error reporting.",
+      "Validates and parses environment variables when a Node.js app starts. Types are inferred automatically, with built-in validators for ports, URLs, booleans, and enums.",
     github: "https://github.com/aradhyacp/ts-enverify",
     name: "ts-enverify",
     npm: "https://www.npmjs.com/package/ts-enverify",
-    stats: ["350+ weekly downloads", "Zero dependencies"],
-    tagline: "Type-safe environment validation",
+    stats: ["Published on npm", "Zero dependencies"],
+    tagline: "Type-safe environment variables",
     tech: ["TypeScript", "Node.js"],
   },
 ];
@@ -70,13 +70,13 @@ export default function Projects() {
       data-zone="sheet"
       id="projects"
     >
-      <SectionHeader eyebrow="Projects" index="04" wordmark="Work" />
+      <SectionHeader eyebrow="Projects" index="05" wordmark="Projects" />
 
       <motion.p
         {...fadeUp}
         className="type-statement -mt-8 mb-16 max-w-2xl text-xl md:mb-20 md:text-2xl"
       >
-        Real projects with real users. Built from curiosity, not for a resume.
+        Selected projects. The full list is on the projects page.
       </motion.p>
 
       <div className="flex flex-col">

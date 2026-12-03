@@ -16,78 +16,48 @@ interface TechCategory {
 
 const techCategories: TechCategory[] = [
   {
+    id: "langs",
+    items: ["TypeScript", "JavaScript", "Python", "C++", "C", "Bash"],
+    label: "Languages",
+  },
+  {
     id: "frontend",
-    items: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "JavaScript",
-      "HTML5",
-      "CSS3",
-      "Tailwind CSS",
-    ],
+    items: ["React", "Next.js", "Tailwind CSS", "HTML", "CSS"],
     label: "Frontend",
   },
   {
     id: "backend",
-    items: [
-      "Node.js",
-      "Python",
-      "Express",
-      "FastAPI",
-      "Django",
-      "Flask",
-      "PostgreSQL",
-      "MongoDB",
-      "Redis",
-    ],
+    items: ["Node.js", "Express", "Flask", "Payload CMS", "REST APIs"],
     label: "Backend",
   },
   {
-    id: "aiml",
-    items: [
-      "TensorFlow",
-      "PyTorch",
-      "scikit-learn",
-      "Pandas",
-      "NumPy",
-      "OpenCV",
-      "Keras",
-      "Hugging Face",
-    ],
-    label: "AI / ML",
+    id: "data",
+    items: ["PostgreSQL", "Supabase", "MongoDB"],
+    label: "Data",
   },
   {
-    id: "devops",
+    id: "ai",
+    items: [
+      "LLM integration",
+      "Agent workflows",
+      "LangGraph.js",
+      "Vercel Chat SDK",
+      "Trigger.dev",
+    ],
+    label: "AI",
+  },
+  {
+    id: "infra",
     items: [
       "Docker",
-      "Kubernetes",
-      "Git",
-      "GitHub Actions",
-      "AWS",
-      "Cloudflare",
+      "Cloudflare Workers",
       "Vercel",
-      "Railway",
+      "AWS",
+      "Azure",
+      "GitHub Actions",
+      "Linux",
     ],
-    label: "DevOps",
-  },
-  {
-    id: "langs",
-    items: ["TypeScript", "JavaScript", "Python", "Rust", "C++", "SQL"],
-    label: "Langs",
-  },
-  {
-    id: "data",
-    items: [
-      "PostgreSQL",
-      "MongoDB",
-      "Redis",
-      "MySQL",
-      "Prisma",
-      "GraphQL",
-      "REST APIs",
-    ],
-    label: "Data",
+    label: "Infra & Tools",
   },
 ];
 
@@ -107,9 +77,9 @@ const iconGrid = [
 ];
 
 const commitFacts = [
-  { label: "PRs merged upstream", value: "50+" },
-  { label: "OSS repos contributed", value: "03" },
-  { label: "Repo maintained", value: "01" },
+  { label: "Merged pull requests", value: "50+" },
+  { label: "Open-source projects", value: "04" },
+  { label: "Maintainer of", value: "01" },
 ];
 
 const calendarTheme = {
@@ -125,7 +95,7 @@ const fadeUp = {
 };
 
 export default function GitHubStack() {
-  const [activeTab, setActiveTab] = useState("frontend");
+  const [activeTab, setActiveTab] = useState("langs");
   const handleTabClick = (event: MouseEvent<HTMLButtonElement>) => {
     const id = event.currentTarget.dataset.tabId;
     if (id) {
@@ -147,7 +117,7 @@ export default function GitHubStack() {
       data-zone="sheet"
       id="stack"
     >
-      <SectionHeader eyebrow="GitHub & Stack" index="02" wordmark="Commits" />
+      <SectionHeader eyebrow="GitHub & Stack" index="03" wordmark="GitHub" />
 
       {/* Contribution graph + commit facts filling the right side */}
       <motion.div {...fadeUp} className="mb-20 border border-onsheet/15">
@@ -212,9 +182,7 @@ export default function GitHubStack() {
         {/* Left: statement + icon grid */}
         <motion.div {...fadeUp} className="space-y-8">
           <h3 className="type-statement text-2xl md:text-3xl">
-            I constantly explore new technologies to find the best tools for
-            solving real problems — scalable web architecture, security tooling,
-            and ML pipelines.
+            Tools I use day to day, from the frontend to deployment.
           </h3>
 
           <div className="grid grid-cols-3 border-onsheet/15 border-t border-l sm:grid-cols-4">

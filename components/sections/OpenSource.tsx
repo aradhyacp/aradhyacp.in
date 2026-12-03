@@ -22,30 +22,47 @@ interface Contribution {
 const contributions: Contribution[] = [
   {
     description:
-      "Drop-in replacement for react-markdown designed for AI-powered streaming. Powers Vercel's AI Elements.",
+      "Markdown renderer for streaming AI responses. A drop-in replacement for react-markdown, used by Vercel's AI Elements.",
     ghostWords: ["REACT", "TYPESCRIPT", "MARKDOWN", "STREAMING"],
     org: "Vercel",
     prs: [
-      "Fixed streaming of custom markdown input in PlaygroundEditor",
-      "Fixed wide Mermaid diagrams rendering with extremely small text",
-      "Enhanced CSV export with configurable separator support and tests",
+      "Kept images and row headers when copying or downloading tables",
+      "Restored table copy and download actions in fullscreen mode",
+      "Improved accessibility of code block control buttons",
     ],
     prUrl:
       "https://github.com/vercel/streamdown/issues?q=is%3Apr%20author%3Aaradhyacp",
     repo: "streamdown",
     role: "Contributor",
-    stars: 5200,
+    stars: 5000,
     url: "https://github.com/vercel/streamdown",
   },
   {
     description:
-      "Steganalysis web platform used in CTF competitions and security research for analyzing steganography in images.",
+      "TypeScript SDK for building chat bots that run on Slack, Teams, Google Chat, WhatsApp, and other platforms from one codebase.",
+    ghostWords: ["TYPESCRIPT", "CHAT", "WHATSAPP", "BOTS"],
+    org: "Vercel",
+    prs: [
+      "Added native CTA link buttons for WhatsApp messages",
+      "Fixed duplicated card titles when posting cards with files",
+      "Documented WhatsApp typing indicators and added a Zoom community adapter",
+    ],
+    prUrl:
+      "https://github.com/vercel/chat/issues?q=is%3Apr%20author%3Aaradhyacp",
+    repo: "chat",
+    role: "Contributor",
+    stars: 2000,
+    url: "https://github.com/vercel/chat",
+  },
+  {
+    description:
+      "Web platform for finding hidden data in images. Widely used in CTFs and security research.",
     ghostWords: ["PYTHON", "STEGANOGRAPHY", "CTF", "SECURITY"],
     org: "Zeecka",
     prs: [
-      "Integrated Sentry for real-time error monitoring",
-      "Fixed CI/CD pipelines",
-      "Multiple functionality and reliability improvements",
+      "Integrated Sentry for error monitoring",
+      "Fixed CI/CD pipelines and broken analyzers",
+      "Reliability fixes across the codebase",
     ],
     prUrl:
       "http://github.com/Zeecka/AperiSolve/issues?q=is%3Apr%20author%3Aaradhyacp",
@@ -56,12 +73,12 @@ const contributions: Contribution[] = [
   },
   {
     description:
-      "Extracts PyInstaller-packaged Python executables. Used in security research and CTF challenges.",
+      "Extracts the contents of PyInstaller-built Python executables. Used in reverse engineering and CTFs.",
     ghostWords: ["PYTHON", "REVERSING", "BINARIES", "CTF"],
     org: "pyinstxtractor",
     prs: [
-      "Added --info flag for metadata inspection",
-      "Improved zlib decompression handling for complex binaries",
+      "Added an --info flag to inspect archive metadata",
+      "Improved zlib decompression for unusual binaries",
     ],
     prUrl:
       "https://github.com/pyinstxtractor/pyinstxtractor-ng/issues?q=is%3Apr+author%3Aaradhyacp",
@@ -86,14 +103,13 @@ export default function OpenSource() {
       data-zone="sheet"
       id="oss"
     >
-      <SectionHeader eyebrow="Open Source" index="03" wordmark="Open Source" />
+      <SectionHeader eyebrow="Open Source" index="04" wordmark="Open Source" />
 
       <motion.p
         {...fadeUp}
         className="type-statement -mt-8 mb-16 max-w-2xl text-xl md:mb-24 md:text-2xl"
       >
-        I contribute to tools I actually use. When I notice rough edges,{" "}
-        <span className="highlight">I fix them.</span>
+        Projects I use and contribute to.
       </motion.p>
 
       <div className="flex flex-col">
@@ -113,7 +129,7 @@ export default function OpenSource() {
             <div className="relative grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
               <div>
                 <div className="type-label mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-onsheet/50">
-                  <span>[03-{index + 1}]</span>
+                  <span>[04-{index + 1}]</span>
                   <span>{contrib.org}</span>
                   <span
                     className={

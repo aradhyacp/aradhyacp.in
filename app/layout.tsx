@@ -32,9 +32,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 const SITE_URL = "https://aradhyacp.in";
 const SITE_NAME = "Tejpal Aradhya CP — Portfolio";
-const TITLE = "Aradhya CP | Full Stack Developer & Builder";
+const TITLE = "Tejpal Aradhya CP — Full-Stack Developer";
 const DESCRIPTION =
-  "Tejpal Aradhya CP is a full stack developer and builder based in Bengaluru, India, shipping AI-integrated applications, developer tools, and open source contributions. Explore his projects, GitHub activity, and open source work.";
+  "Tejpal Aradhya CP is a full-stack developer and computer science student in Bengaluru, India. Projects, work experience, and open-source contributions.";
 
 export const metadata: Metadata = {
   alternates: {
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     "Aradhya CP",
     "Tejpal Aradhya",
     "Tejpal Aradhya CP",
-    "full stack developer",
+    "full-stack developer",
     "software engineer Bengaluru",
     "React developer",
     "Next.js developer",
@@ -105,9 +105,9 @@ const personJsonLd = {
   alternateName: "Aradhya CP",
   description: DESCRIPTION,
   image: `${SITE_URL}/pfp.webp`,
-  jobTitle: "Full Stack Developer",
+  jobTitle: "Full-Stack Developer",
   knowsAbout: [
-    "Full Stack Development",
+    "Full-Stack Development",
     "React",
     "Next.js",
     "TypeScript",

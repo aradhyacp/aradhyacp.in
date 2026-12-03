@@ -19,7 +19,7 @@ export default function Contact() {
       id="contact"
     >
       <div className="mb-10 flex items-center gap-4">
-        <span className="type-label text-signal-beat">[05] / Contact</span>
+        <span className="type-label text-signal-beat">[06] / Contact</span>
         <div className="hairline flex-1" />
       </div>
 
@@ -29,16 +29,16 @@ export default function Contact() {
             {...fadeUp}
             className="type-display text-[clamp(4rem,15vw,15rem)]"
           >
-            Say hi.
+            Get in touch.
           </motion.h2>
 
           <motion.div {...fadeUp} className="mt-12">
             <div className="hairline mb-8" />
             <p className="type-statement max-w-xl text-onbeat/60 text-xl md:text-2xl">
-              And that&apos;s all, folks ツ{" "}
+              Open to full-time roles, internships, and open-source
+              collaboration.{" "}
               <span className="text-onbeat">
-                Open to opportunities, collaborations, or just talking tech —{" "}
-                <span className="highlight-beat">hit me up.</span>
+                Email is the fastest way to reach me.
               </span>
             </p>
 
@@ -78,18 +78,22 @@ export default function Contact() {
               width={256}
             />
           </div>
-          <p className="font-mono text-onbeat/40 text-xs">
-            Built this myself. Probably still fixing a bug somewhere.
-          </p>
         </motion.div>
       </div>
 
       {/* Footer */}
       <div className="mt-16 flex flex-wrap items-baseline justify-between gap-4 border-onbeat/15 border-t pt-6">
         <span className="type-label text-onbeat/40">
-          © {new Date().getFullYear()} Aradhya CP — all rights reserved
+          © {new Date().getFullYear()} Tejpal Aradhya CP
         </span>
-        <span className="type-label text-onbeat/40">[EOF]</span>
+        <a
+          className="type-label text-onbeat/40 transition-colors hover:text-onbeat"
+          href="https://github.com/aradhyacp/aradhyacp.in"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          Source on GitHub
+        </a>
       </div>
     </section>
   );

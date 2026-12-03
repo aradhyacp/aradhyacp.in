@@ -90,15 +90,17 @@ export default function ProjectsPage() {
         </a>
 
         <div className="mt-8 mb-5 flex items-center gap-4">
-          <span className="type-label text-signal">[A] / All repositories</span>
+          <span className="type-label text-signal">All repositories</span>
           <div className="hairline flex-1" />
         </div>
 
-        <h1 className="type-display text-[clamp(2.75rem,10vw,9rem)]">Index</h1>
+        <h1 className="type-display text-[clamp(2.75rem,10vw,9rem)]">
+          Projects
+        </h1>
 
         <p className="type-statement mt-6 max-w-xl text-onsheet/70 text-xl">
-          Every public repository on GitHub —{" "}
-          <span className="highlight">{repos.length} and counting.</span>
+          All {repos.length} public repositories on my GitHub. Search by name,
+          description, or language.
         </p>
       </motion.header>
 
@@ -163,8 +165,7 @@ export default function ProjectsPage() {
         <div className="border-onsheet/15 border-b py-20 text-center">
           <p className="type-statement text-2xl">Nothing matches.</p>
           <p className="mt-2 text-onsheet/60">
-            Try a different search — repository names, descriptions, and
-            languages are all searchable.
+            Try another name, description, or language.
           </p>
         </div>
       ) : (
