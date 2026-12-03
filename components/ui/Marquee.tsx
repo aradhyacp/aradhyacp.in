@@ -3,6 +3,8 @@ import { cn } from "@/lib/utils";
 interface MarqueeProps {
   className?: string;
   itemClassName?: string;
+  /** Copies of `words` in each half. Raise it until one half is wider than the screen. */
+  repeat?: number;
   reverse?: boolean;
   seed?: string;
   speed?: string;
@@ -10,18 +12,23 @@ interface MarqueeProps {
 }
 
 /**
- * Seamless looping text band. Content is duplicated once so the
- * -50% translate loops without a visible seam.
+ * Seamless looping text band. The track holds two identical halves and
+ * slides by -50%, so each half must be at least as wide as the viewport,
+ * or a gap shows before the loop restarts. `repeat` pads each half.
  */
 export function Marquee({
   words,
   className,
   itemClassName,
+  repeat = 2,
   reverse = false,
   speed = "40s",
   seed = "",
 }: MarqueeProps) {
   const halves = ["a", "b"];
+  const run = Array.from({ length: repeat }, (_, copy) =>
+    words.map((word) => ({ key: `${copy}-${word}`, word }))
+  ).flat();
 
   return (
     <div aria-hidden="true" className={cn("overflow-hidden", className)}>
@@ -34,13 +41,13 @@ export function Marquee({
       >
         {halves.map((half) => (
           <div className="flex w-max items-center" key={`${seed}-${half}`}>
-            {words.map((word) => (
+            {run.map(({ key, word }) => (
               <span
                 className={cn(
                   "flex items-center whitespace-nowrap",
                   itemClassName
                 )}
-                key={`${seed}-${half}-${word}`}
+                key={`${seed}-${half}-${key}`}
               >
                 {word}
                 <span className="mx-4 opacity-40 md:mx-8">·</span>
