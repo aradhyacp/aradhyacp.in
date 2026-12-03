@@ -1,19 +1,13 @@
 "use client";
 
 import { IconBrandGithub } from "@tabler/icons-react";
-import {
-  ArrowUpRight,
-  CalendarDays,
-  GitMerge,
-  GitPullRequest,
-  Star,
-} from "lucide-react";
+import { ArrowUpRight, GitMerge, GitPullRequest } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import { type ReactNode, useCallback, useState } from "react";
 import { TextMorph } from "torph/react";
 import ContributionCard from "@/components/oss/ContributionCard";
-import KpiTile, { PrDots, TickBar } from "@/components/oss/KpiTile";
+import KpiTile from "@/components/oss/KpiTile";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { cn } from "@/lib/utils";
 
@@ -287,39 +281,23 @@ const PrRow = ({
 
 function Kpis({ active, contrib }: { active: boolean; contrib: Contribution }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-3">
+    <div className="grid grid-cols-3 gap-3">
       <KpiTile
-        chart={
-          <TickBar
-            filled={Math.max(1, Math.round((contrib.stars / 10_000) * 24))}
-            total={24}
-          />
-        }
-        icon={<Star />}
+        caption="on GitHub"
         label="Stars"
         on={active}
-        range={["0", "10k"]}
-        subtitle="on GitHub"
         value={compact.format(contrib.stars).toLowerCase()}
       />
       <KpiTile
-        chart={<PrDots merged={contrib.merged} total={contrib.total} />}
-        icon={<GitMerge />}
-        label="Merged"
+        caption={`of ${contrib.total} opened`}
+        label="PRs merged"
         on={active}
-        range={[contrib.since, "now"]}
-        subtitle="pull requests"
-        unit={`of ${contrib.total}`}
         value={String(contrib.merged)}
       />
       <KpiTile
-        chart={<TickBar filled={contrib.months} total={12} />}
-        icon={<CalendarDays />}
-        label="Active"
+        caption={`since ${contrib.since}`}
+        label="Months active"
         on={active}
-        range={[contrib.since, "+12 mo"]}
-        subtitle="contributing"
-        unit="mo"
         value={String(contrib.months)}
       />
     </div>
