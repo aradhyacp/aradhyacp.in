@@ -3,6 +3,7 @@ import {
   Archivo,
   Bricolage_Grotesque,
   Instrument_Sans,
+  Instrument_Serif,
   JetBrains_Mono,
 } from "next/font/google";
 import "./globals.css";
@@ -24,6 +25,13 @@ const bricolage = Bricolage_Grotesque({
 const instrument = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-instrument",
+});
+
+const instrumentSerif = Instrument_Serif({
+  style: ["italic"],
+  subsets: ["latin"],
+  variable: "--font-instrument-serif",
+  weight: "400",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -156,6 +164,7 @@ export default function RootLayout({
         archivo.variable,
         bricolage.variable,
         instrument.variable,
+        instrumentSerif.variable,
         jetbrainsMono.variable
       )}
       lang="en"
