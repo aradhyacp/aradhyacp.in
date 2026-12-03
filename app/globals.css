@@ -63,6 +63,9 @@
   --color-signal: var(--signal-tone);
   --color-signal-beat: var(--signal-beat-tone);
   --color-mark: var(--mark-tone);
+  --color-divider: var(--divider-bg);
+  --color-divider-weave: var(--divider-weave);
+  --color-divider-motif: var(--divider-motif);
 }
 
 :root {
@@ -73,6 +76,9 @@
   --signal-tone: #1a7f37;
   --signal-beat-tone: #3fb950;
   --mark-tone: #c93838;
+  --divider-bg: #2d66e6;
+  --divider-weave: #4a80f2;
+  --divider-motif: #ffffff;
 
   --background: var(--sheet);
   --foreground: var(--on-sheet);
@@ -116,6 +122,9 @@
   --signal-tone: #3fb950;
   --signal-beat-tone: #1a7f37;
   --mark-tone: #e5534b;
+  --divider-bg: #0f1834;
+  --divider-weave: #222c44;
+  --divider-motif: #f1f2ec;
 }
 
 @layer base {
