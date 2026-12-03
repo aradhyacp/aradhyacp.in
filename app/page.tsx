@@ -1,4 +1,3 @@
-import Interstitial from "@/components/Interstitial";
 import About from "@/components/sections/About";
 import Contact from "@/components/sections/Contact";
 import Experience from "@/components/sections/Experience";
@@ -16,10 +15,10 @@ export default function Page() {
         <PatternDivider />
         <About />
         <Experience />
-        <Interstitial statement="Still shipping." />
+        {/* <Interstitial statement="Still shipping." /> */}
         <GitHubStack />
         <OpenSource />
-        <Interstitial statement="Curiosity > resume." />
+        {/* <Interstitial statement="Curiosity > resume." /> */}
         <Projects />
         <PatternDivider />
         <Contact />
