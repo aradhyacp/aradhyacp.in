@@ -14,7 +14,7 @@ export default function Experience() {
   const RaisonLogo = () => (
     <svg
       aria-label="Raison"
-      className="inline-block h-auto w-full shrink-0 align-middle text-[#000526] dark:text-[#4b97d1]"
+      className="inline-block h-auto w-full shrink-0 align-middle text-[#004f9e] dark:text-[#4b97d1]"
       data-slot="logo"
       fill="currentColor"
       role="img"
@@ -117,27 +117,10 @@ export default function Experience() {
       data-zone="sheet"
       id="experience"
     >
-      <SectionHeader eyebrow="Experience" index="02" wordmark="Experience" />
+      <SectionHeader wordmark="Experience" />
 
-      <div className="grid gap-12 lg:grid-cols-[auto_1fr] lg:gap-16">
-        <div className="hidden flex-col items-center justify-between border-onsheet/15 border-r pr-6 lg:flex">
-          <span aria-hidden="true" className="type-display text-2xl text-mark">
-            *
-          </span>
-          <span
-            className="type-label text-onsheet/60"
-            style={{ writingMode: "vertical-rl" }}
-          >
-            Experience
-          </span>
-          <span
-            className="type-label text-onsheet/40"
-            style={{ writingMode: "vertical-rl" }}
-          >
-            [02-1]
-          </span>
-        </div>
-
+      {/* Indented to where the content sat beside the old folio rail */}
+      <div className="lg:pl-[106px]">
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-20">
           <motion.div {...fadeUp} className="space-y-6">
             <div className="flex items-center gap-4">
@@ -155,21 +138,16 @@ export default function Experience() {
               <RaisonLogo />
             </a>
             <h3 className="mb-2 font-semibold text-onsheet text-xl">
-              Software Engineer
+              Software Engineer Intern
             </h3>
-            <div className="type-label mb-4 text-onsheet/60">
-              Research &amp; Development — Intern
-            </div>
             <div className="type-label text-onsheet/60">
-              May — August 2026 • Remote — Paris, France
+              May — Aug 2026 · Remote (Paris, France)
             </div>
 
             <p className="text-lg text-onsheet/75 leading-relaxed">
-              Raison is an AI tutoring platform embedded inside learning
-              management systems used by schools, universities, and training
-              organisations. During this internship I worked as a hands-on
-              software engineer on product-facing work that adapted and extended
-              core tutoring experiences for public and messaging surfaces.
+              Raison is an AI tutor that runs inside the learning platforms used
+              by schools, universities, and training teams. I worked on the
+              public website and on bringing the tutor to WhatsApp.
             </p>
           </motion.div>
 
@@ -177,7 +155,7 @@ export default function Experience() {
             <div>
               <div className="mb-4 flex items-center gap-4">
                 <span className="type-label text-signal">
-                  [+] What I have did
+                  [+] What I worked on
                 </span>
                 <div className="hairline flex-1" />
               </div>
@@ -185,45 +163,25 @@ export default function Experience() {
               <div className="space-y-6">
                 <div>
                   <h4 className="font-semibold text-onsheet">
-                    1. Public website & interactive product experience
+                    Marketing site and product demo
                   </h4>
                   <p className="text-onsheet/75 leading-relaxed">
-                    Designed and developed Raison's public website and an
-                    interactive demonstration of the tutoring product. This
-                    involved separating the tutoring experience from its
-                    authentication layer, preloading teaching content for
-                    immediate interaction, and building the flow from the public
-                    site into the interactive demo. I also implemented a
-                    lead-capture flow tied to the commercial pipeline so
-                    prospective users could interact with the product and
-                    convert.
+                    Built the bilingual (English/French) website with Next.js,
+                    Payload CMS, PostgreSQL, and PostHog. It includes an
+                    interactive demo of the tutor that works without signing in,
+                    a survey-based lead form, and SEO.
                   </p>
                 </div>
 
                 <div>
                   <h4 className="font-semibold text-onsheet">
-                    2. AI tutor on WhatsApp
+                    AI tutor on WhatsApp
                   </h4>
                   <p className="text-onsheet/75 leading-relaxed">
-                    Built a working WhatsApp integration for the AI tutor using
-                    a Chat-SDK, connecting messaging to Raison's tutoring
-                    engine. Work included integrating an unfamiliar third-party
-                    SDK, handling conversational state across messages, adapting
-                    LMS-designed tutoring interactions to a messaging interface,
-                    and delivering an end-to-end tutoring conversation inside
-                    WhatsApp.
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold text-onsheet">
-                    3. Product codebase contributions
-                  </h4>
-                  <p className="text-onsheet/75 leading-relaxed">
-                    Contributed changes across the product codebase alongside
-                    the engineering team: understanding existing systems,
-                    implementing product-driven changes, and shipping features
-                    that supported the public demo and messaging integrations.
+                    Built a standalone Node.js service with the Vercel Chat SDK
+                    that connects WhatsApp to the existing tutor through
+                    authenticated APIs. Learners can take courses, answer
+                    quizzes, and read teacher messages from WhatsApp.
                   </p>
                 </div>
               </div>
@@ -231,24 +189,14 @@ export default function Experience() {
 
             <div>
               <div className="mb-4 flex items-center gap-4">
-                <span className="type-label text-signal">
-                  [+] Technical scope
-                </span>
+                <span className="type-label text-signal">[+] Stack</span>
                 <div className="hairline flex-1" />
               </div>
 
-              <ul className="list-inside list-disc text-onsheet/75 leading-relaxed">
-                <li>Full-stack web and product development</li>
-                <li>AI tutoring systems and authentication boundaries</li>
-                <li>Anonymous product experiences and lead-capture flows</li>
-                <li>
-                  WhatsApp integrations, Chat-SDKs, and conversational state
-                </li>
-                <li>
-                  Working within an existing production codebase and product
-                  experimentation
-                </li>
-              </ul>
+              <p className="type-label text-onsheet/60">
+                [Next.js · Node.js · TypeScript · Payload CMS · PostgreSQL ·
+                PostHog · Vercel Chat SDK]
+              </p>
             </div>
           </motion.div>
         </div>

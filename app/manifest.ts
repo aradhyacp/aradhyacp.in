@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     background_color: "#f1f2ec",
     description:
-      "Full Stack Developer & Builder shipping AI-integrated applications, developer tools, and open source.",
+      "Portfolio of Tejpal Aradhya CP, a software engineer building AI products end to end.",
     display: "standalone",
     icons: [
       {
@@ -15,7 +15,7 @@ export default function manifest(): MetadataRoute.Manifest {
         type: "image/webp",
       },
     ],
-    name: "Tejpal Aradhya CP | Full Stack Developer",
+    name: "Tejpal Aradhya CP — Software Engineer",
     short_name: "Aradhya CP",
     start_url: "/",
     theme_color: "#1a7f37",

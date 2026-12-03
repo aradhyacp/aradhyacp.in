@@ -9,24 +9,23 @@ const stats = [
   { decimals: 2, label: "CGPA", suffix: "", value: 9.12 },
   { decimals: 0, label: "PRs Merged", suffix: "+", value: 50 },
   { decimals: 0, label: "Daily Users", suffix: "+", value: 500 },
-  { decimals: 0, label: "CTF Wins", suffix: "+", value: 3 },
+  { decimals: 0, label: "OSS Projects", suffix: "", value: 4 },
 ];
 
 const interests = [
-  "Web Dev",
-  "AI Applications",
-  "Developer Tools",
-  "Security / CTF",
-  "Open Source",
-  "SaaS Products",
+  "AI agents and tool calling",
+  "Backend systems and job pipelines",
+  "Infrastructure and observability",
+  "Developer tools",
+  "Open source",
 ];
 
 const workingStyle = [
-  "Builds from genuine curiosity, not to pad a resume",
-  "Contributes to OSS tools he actually uses",
-  "Thinks in product + engineering, not just code",
-  "Prefers small, fast-moving teams with ownership",
-  "Cares deeply about what gets shipped",
+  "Read the existing code before changing it",
+  "Put deterministic checks around model output",
+  "Design for failure: retries, idempotency, timeouts",
+  "Ship with CI, docs, and monitoring in place",
+  "Keep pull requests small and reviewable",
 ];
 
 const fadeUp = {
@@ -43,62 +42,41 @@ export default function About() {
       data-zone="sheet"
       id="about"
     >
-      <SectionHeader eyebrow="About" index="01" wordmark="About" />
+      <SectionHeader wordmark="About" />
 
-      <div className="grid gap-12 lg:grid-cols-[auto_1fr] lg:gap-16">
-        {/* Folio rail */}
-        <div className="hidden flex-col items-center justify-between border-onsheet/15 border-r pr-6 lg:flex">
-          <span aria-hidden="true" className="type-display text-2xl text-mark">
-            *
-          </span>
-          <span
-            className="type-label text-onsheet/60"
-            style={{ writingMode: "vertical-rl" }}
-          >
-            About
-          </span>
-          <span
-            className="type-label text-onsheet/40"
-            style={{ writingMode: "vertical-rl" }}
-          >
-            [01-1]
-          </span>
-        </div>
-
+      {/* Indented to where the content sat beside the old folio rail */}
+      <div className="lg:pl-[106px]">
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-20">
           {/* Bio */}
           <motion.div {...fadeUp} className="space-y-6">
             <div className="flex items-center gap-4">
-              <span className="type-label text-signal">[+] A bit about me</span>
+              <span className="type-label text-signal">[+] Background</span>
               <div className="hairline flex-1" />
             </div>
 
             <p className="text-lg text-onsheet/75 leading-relaxed">
-              Hey, I&apos;m{" "}
+              I&apos;m{" "}
               <strong className="highlight font-semibold">
-                Tejpal Aradhya CP, a full-stack developer
-              </strong>{" "}
-              and Computer Science student at{" "}
+                Tejpal Aradhya CP
+              </strong>
+              , a software engineer studying Computer Science at{" "}
               <strong className="font-semibold text-onsheet">
                 Dayananda Sagar College of Engineering
               </strong>
-              , Bengaluru. Most of my learning has come from building real
-              projects, contributing to open source, and competing in CTF
-              security competitions.
+              , Bengaluru.
             </p>
 
             <p className="text-lg text-onsheet/75 leading-relaxed">
-              I got into coding out of curiosity, then moved into security
-              through CTFs — which trained me to read unfamiliar codebases fast
-              and think in failure modes. From there, I moved into full-stack
-              development and open source.
+              I work across the whole stack, and most of my time goes into AI
+              systems: agents that call tools and query databases safely, the
+              APIs and background jobs behind them, and the CI, deployment, and
+              monitoring that keep them running. I also contribute to the
+              open-source projects I depend on.
             </p>
 
             <p className="text-lg text-onsheet/75 leading-relaxed">
-              I don&apos;t wait for permission to start building. My work is
-              driven by curiosity about how real systems function end-to-end —
-              building products from scratch, experimenting with APIs, and
-              understanding how components interact in production.
+              I got into programming through CTF competitions, which is where I
+              learned to read unfamiliar code quickly.
             </p>
 
             {/* Stats: numeral-forward, hairline-ruled grid */}
@@ -126,9 +104,7 @@ export default function About() {
           <motion.div {...fadeUp} className="space-y-12">
             <div>
               <div className="mb-4 flex items-center gap-4">
-                <span className="type-label text-signal">
-                  [+] What I&apos;m into
-                </span>
+                <span className="type-label text-signal">[+] Interests</span>
                 <div className="hairline flex-1" />
               </div>
               <IndexList items={interests} />

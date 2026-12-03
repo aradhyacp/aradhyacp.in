@@ -3,10 +3,14 @@ import {
   Archivo,
   Bricolage_Grotesque,
   Instrument_Sans,
+  Instrument_Serif,
   JetBrains_Mono,
 } from "next/font/google";
 import "./globals.css";
-import ThemeToggle from "@/components/ThemeToggle";
+import SiteFooter from "@/components/footer/SiteFooter";
+import SiteCommandMenu from "@/components/SiteCommandMenu";
+import SiteHeader from "@/components/SiteHeader";
+import SmoothScroll from "@/components/SmoothScroll";
 import { cn } from "@/lib/utils";
 
 const archivo = Archivo({
@@ -25,6 +29,13 @@ const instrument = Instrument_Sans({
   variable: "--font-instrument",
 });
 
+const instrumentSerif = Instrument_Serif({
+  style: ["italic"],
+  subsets: ["latin"],
+  variable: "--font-instrument-serif",
+  weight: "400",
+});
+
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains",
@@ -32,9 +43,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 const SITE_URL = "https://aradhyacp.in";
 const SITE_NAME = "Tejpal Aradhya CP — Portfolio";
-const TITLE = "Aradhya CP | Full Stack Developer & Builder";
+const TITLE = "Tejpal Aradhya CP — Software Engineer";
 const DESCRIPTION =
-  "Tejpal Aradhya CP is a full stack developer and builder based in Bengaluru, India, shipping AI-integrated applications, developer tools, and open source contributions. Explore his projects, GitHub activity, and open source work.";
+  "Tejpal Aradhya CP is a software engineer in Bengaluru, India, building AI products end to end: agents, backends, data pipelines, and the infrastructure they run on.";
 
 export const metadata: Metadata = {
   alternates: {
@@ -52,15 +63,20 @@ export const metadata: Metadata = {
     "Aradhya CP",
     "Tejpal Aradhya",
     "Tejpal Aradhya CP",
-    "full stack developer",
+    "full-stack developer",
     "software engineer Bengaluru",
     "React developer",
     "Next.js developer",
     "TypeScript developer",
     "open source contributor",
     "AI application developer",
+    "AI engineer",
+    "AI agents",
+    "backend engineer",
+    "DevOps",
+    "observability",
+    "applied AI",
     "developer portfolio",
-    "CTF player",
   ],
   metadataBase: new URL(SITE_URL),
   openGraph: {
@@ -105,15 +121,19 @@ const personJsonLd = {
   alternateName: "Aradhya CP",
   description: DESCRIPTION,
   image: `${SITE_URL}/pfp.webp`,
-  jobTitle: "Full Stack Developer",
+  jobTitle: "Software Engineer",
   knowsAbout: [
-    "Full Stack Development",
+    "Full-Stack Development",
     "React",
     "Next.js",
     "TypeScript",
-    "Artificial Intelligence",
+    "Applied AI",
+    "LLM Integration",
+    "AI Agents",
+    "Backend Development",
+    "DevOps",
+    "Observability",
     "Open Source Software",
-    "Capture the Flag (CTF)",
   ],
   name: "Tejpal Aradhya CP",
   sameAs: [
@@ -146,6 +166,7 @@ export default function RootLayout({
         archivo.variable,
         bricolage.variable,
         instrument.variable,
+        instrumentSerif.variable,
         jetbrainsMono.variable
       )}
       lang="en"
@@ -155,7 +176,7 @@ export default function RootLayout({
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: static theme-init snippet, runs before paint to avoid a theme flash
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d){document.documentElement.classList.add("dark")}}catch(e){}})();`,
+            __html: `(function(){try{localStorage.removeItem("theme");var t=sessionStorage.getItem("theme-override");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d){document.documentElement.classList.add("dark")}}catch(e){}})();`,
           }}
         />
         <script
@@ -170,8 +191,12 @@ export default function RootLayout({
         />
       </head>
       <body className="flex min-h-full flex-col overflow-x-hidden bg-sheet font-sans text-onsheet">
-        <ThemeToggle />
-        {children}
+        <SmoothScroll>
+          <SiteHeader />
+          <SiteCommandMenu />
+          {children}
+          <SiteFooter />
+        </SmoothScroll>
       </body>
     </html>
   );

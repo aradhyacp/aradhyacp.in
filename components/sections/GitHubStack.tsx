@@ -2,8 +2,9 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
-import { type MouseEvent, useEffect, useState } from "react";
+import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { GitHubCalendar } from "react-github-calendar";
+import { TextMorph } from "torph/react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { useThemeMode } from "@/lib/use-theme-mode";
 import { cn } from "@/lib/utils";
@@ -16,106 +17,104 @@ interface TechCategory {
 
 const techCategories: TechCategory[] = [
   {
-    id: "frontend",
+    id: "ai",
     items: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "JavaScript",
-      "HTML5",
-      "CSS3",
-      "Tailwind CSS",
+      "Agents and tool calling",
+      "LLM integration",
+      "LangGraph.js",
+      "eve",
+      "Vercel Chat SDK",
+      "OpenRouter",
     ],
-    label: "Frontend",
+    label: "AI",
   },
   {
     id: "backend",
     items: [
       "Node.js",
-      "Python",
       "Express",
-      "FastAPI",
-      "Django",
       "Flask",
-      "PostgreSQL",
-      "MongoDB",
-      "Redis",
+      "Trigger.dev",
+      "Webhooks and REST APIs",
+      "Payload CMS",
     ],
     label: "Backend",
   },
   {
-    id: "aiml",
-    items: [
-      "TensorFlow",
-      "PyTorch",
-      "scikit-learn",
-      "Pandas",
-      "NumPy",
-      "OpenCV",
-      "Keras",
-      "Hugging Face",
-    ],
-    label: "AI / ML",
-  },
-  {
-    id: "devops",
+    id: "infra",
     items: [
       "Docker",
-      "Kubernetes",
-      "Git",
+      "Docker Compose",
       "GitHub Actions",
-      "AWS",
-      "Cloudflare",
+      "Cloudflare Workers",
       "Vercel",
-      "Railway",
+      "AWS",
+      "Azure",
+      "Linux",
     ],
-    label: "DevOps",
+    label: "Infra",
   },
   {
-    id: "langs",
-    items: ["TypeScript", "JavaScript", "Python", "Rust", "C++", "SQL"],
-    label: "Langs",
+    id: "observability",
+    items: [
+      "Grafana",
+      "Loki",
+      "Tempo",
+      "Mimir",
+      "Prometheus",
+      "Sentry",
+      "PostHog",
+    ],
+    label: "Observability",
   },
   {
     id: "data",
-    items: [
-      "PostgreSQL",
-      "MongoDB",
-      "Redis",
-      "MySQL",
-      "Prisma",
-      "GraphQL",
-      "REST APIs",
-    ],
+    items: ["PostgreSQL", "Supabase", "MongoDB"],
     label: "Data",
+  },
+  {
+    id: "frontend",
+    items: ["React", "Next.js", "Tailwind CSS"],
+    label: "Frontend",
+  },
+  {
+    id: "langs",
+    items: ["TypeScript", "JavaScript", "Python", "Swift", "C++", "Bash"],
+    label: "Languages",
   },
 ];
 
 const iconGrid = [
-  { name: "React", slug: "react/react-original" },
-  { name: "Next.js", slug: "nextjs/nextjs-original" },
   { name: "TypeScript", slug: "typescript/typescript-original" },
-  { name: "Node.js", slug: "nodejs/nodejs-original" },
-  { name: "Tailwind", slug: "tailwindcss/tailwindcss-original" },
-  { name: "Docker", slug: "docker/docker-original" },
-  { name: "Git", slug: "git/git-original" },
-  { name: "GitHub", slug: "github/github-original" },
   { name: "Python", slug: "python/python-original" },
+  { name: "Node.js", slug: "nodejs/nodejs-original" },
+  { name: "Next.js", slug: "nextjs/nextjs-original" },
   { name: "PostgreSQL", slug: "postgresql/postgresql-original" },
+  { name: "Docker", slug: "docker/docker-original" },
+  { name: "Actions", slug: "githubactions/githubactions-original" },
   { name: "Cloudflare", slug: "cloudflare/cloudflare-original" },
-  { name: "VS Code", slug: "vscode/vscode-original" },
+  { name: "Prometheus", slug: "prometheus/prometheus-original" },
+  { name: "Grafana", slug: "grafana/grafana-original" },
+  { name: "Linux", slug: "linux/linux-original" },
+  { name: "React", slug: "react/react-original" },
 ];
 
 const commitFacts = [
-  { label: "PRs merged upstream", value: "50+" },
-  { label: "OSS repos contributed", value: "03" },
-  { label: "Repo maintained", value: "01" },
+  { label: "Merged pull requests", value: "50+" },
+  { label: "Open-source projects", value: "04" },
+  { label: "Maintainer of", value: "01" },
 ];
 
 const calendarTheme = {
   dark: ["#1b241e", "#0e4429", "#006d32", "#26a641", "#39d353"],
   light: ["#e3e6da", "#b7dcba", "#7cc487", "#3fa05a", "#1a7f37"],
 };
+
+/** Stable keys per row position, so switching tabs morphs text in place. */
+const STACK_ROW_KEYS = Array.from(
+  { length: Math.max(...techCategories.map((cat) => cat.items.length)) },
+  (_, index) => `row-${index}`
+);
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -124,8 +123,41 @@ const fadeUp = {
   whileInView: { opacity: 1, y: 0 },
 };
 
+/** Weeks in a contribution year, plus one for a partial week at either end. */
+const CALENDAR_WEEKS = 53;
+const BLOCK_MARGIN = 4;
+const MIN_BLOCK = 8;
+const MAX_BLOCK = 20;
+
+/**
+ * Picks the largest block size that fits a full year of weeks in the
+ * container, so the calendar never needs to scroll sideways: about 20px on
+ * a large monitor, smaller on a laptop, and the minimum on phones (where
+ * the strip may still scroll).
+ */
+const useFittedBlockSize = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [blockSize, setBlockSize] = useState(14);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) {
+      return;
+    }
+    const observer = new ResizeObserver(([entry]) => {
+      const width = entry?.contentRect.width ?? 0;
+      const fitted = Math.floor(width / CALENDAR_WEEKS - BLOCK_MARGIN);
+      setBlockSize(Math.min(MAX_BLOCK, Math.max(MIN_BLOCK, fitted)));
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return { blockSize, ref };
+};
+
 export default function GitHubStack() {
-  const [activeTab, setActiveTab] = useState("frontend");
+  const [activeTab, setActiveTab] = useState("ai");
   const handleTabClick = (event: MouseEvent<HTMLButtonElement>) => {
     const id = event.currentTarget.dataset.tabId;
     if (id) {
@@ -135,6 +167,7 @@ export default function GitHubStack() {
   const activeCategory = techCategories.find((cat) => cat.id === activeTab);
   const themeMode = useThemeMode();
   const [mounted, setMounted] = useState(false);
+  const { blockSize, ref: calendarRef } = useFittedBlockSize();
 
   // Only render the calendar on the client to avoid SSR/client markup mismatch
   useEffect(() => {
@@ -147,7 +180,7 @@ export default function GitHubStack() {
       data-zone="sheet"
       id="stack"
     >
-      <SectionHeader eyebrow="GitHub & Stack" index="02" wordmark="Commits" />
+      <SectionHeader wordmark="GitHub" />
 
       {/* Contribution graph + commit facts filling the right side */}
       <motion.div {...fadeUp} className="mb-20 border border-onsheet/15">
@@ -169,11 +202,14 @@ export default function GitHubStack() {
           </a>
         </div>
         <div className="grid lg:grid-cols-[minmax(0,1fr)_220px]">
-          <div className="no-scrollbar ml-6 overflow-x-auto p-5 md:p-8">
+          <div
+            className="no-scrollbar ml-6 overflow-x-auto p-5 md:p-8"
+            ref={calendarRef}
+          >
             {mounted ? (
               <GitHubCalendar
-                blockMargin={4}
-                blockSize={14}
+                blockMargin={BLOCK_MARGIN}
+                blockSize={blockSize}
                 colorScheme={themeMode}
                 fontSize={14}
                 style={{
@@ -212,9 +248,8 @@ export default function GitHubStack() {
         {/* Left: statement + icon grid */}
         <motion.div {...fadeUp} className="space-y-8">
           <h3 className="type-statement text-2xl md:text-3xl">
-            I constantly explore new technologies to find the best tools for
-            solving real problems — scalable web architecture, security tooling,
-            and ML pipelines.
+            What I use to build, ship, and run software, from the model call to
+            the dashboards that monitor it.
           </h3>
 
           <div className="grid grid-cols-3 border-onsheet/15 border-t border-l sm:grid-cols-4">
@@ -266,29 +301,33 @@ export default function GitHubStack() {
             ))}
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.ol
-              animate={{ opacity: 1, y: 0 }}
-              className="grid grid-cols-1 gap-x-10 sm:grid-cols-2"
-              exit={{ opacity: 0, y: -8 }}
-              initial={{ opacity: 0, y: 8 }}
-              key={activeTab}
-              transition={{ duration: 0.25 }}
-            >
+          {/* Rows stay put across tabs; only the names morph. */}
+          <ol className="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
+            <AnimatePresence initial={false}>
               {activeCategory?.items.map((tech, index) => (
-                <li
+                <motion.li
+                  animate={{ opacity: 1 }}
                   className="flex items-baseline gap-4 border-onsheet/15 border-b py-3.5"
-                  key={tech}
+                  exit={{ opacity: 0 }}
+                  initial={{ opacity: 0 }}
+                  key={STACK_ROW_KEYS[index]}
+                  transition={{ duration: 0.2 }}
                 >
                   <span className="w-7 font-mono font-semibold text-signal text-sm tabular-nums">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="flex-1" />
-                  <span className="text-right font-medium">{tech}</span>
-                </li>
+                  <TextMorph
+                    as="span"
+                    className="text-right font-medium"
+                    duration={450}
+                  >
+                    {tech}
+                  </TextMorph>
+                </motion.li>
               ))}
-            </motion.ol>
-          </AnimatePresence>
+            </AnimatePresence>
+          </ol>
         </motion.div>
       </div>
     </section>

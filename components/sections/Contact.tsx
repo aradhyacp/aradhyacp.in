@@ -1,95 +1,98 @@
 "use client";
 
+import { ArrowUpRight, Mail } from "lucide-react";
 import { motion } from "motion/react";
-import Image from "next/image";
-import ArrowPill from "@/components/ui/ArrowPill";
+import TileShader from "@/components/contact/TileShader";
+import { LINKS } from "@/lib/site";
 
-const fadeUp = {
-  initial: { opacity: 0, y: 24 },
-  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
-  viewport: { margin: "-100px", once: true },
-  whileInView: { opacity: 1, y: 0 },
-};
+const EASE = [0.22, 1, 0.36, 1] as const;
 
+const reveal = (delay: number) => ({
+  initial: { filter: "blur(6px)", opacity: 0, y: 16 },
+  transition: { delay, duration: 0.9, ease: EASE },
+  viewport: { margin: "-80px", once: true },
+  whileInView: { filter: "blur(0px)", opacity: 1, y: 0 },
+});
+
+const LINK_ROW = [
+  { href: LINKS.github, label: "GitHub" },
+  { href: LINKS.linkedin, label: "LinkedIn" },
+  { href: LINKS.resume, label: "Resume" },
+];
+
+/**
+ * Minimal contact block over a softly lit tile wall. The wall is dark in
+ * both themes, so the type on it is always light.
+ */
 export default function Contact() {
   return (
     <section
-      className="relative flex min-h-screen flex-col bg-beat px-6 py-16 text-onbeat md:px-12 lg:px-20"
-      data-zone="beat"
+      className="relative isolate flex min-h-[86vh] flex-col overflow-hidden bg-[#111214] text-[#f1f2ec]"
       id="contact"
     >
-      <div className="mb-10 flex items-center gap-4">
-        <span className="type-label text-signal-beat">[05] / Contact</span>
-        <div className="hairline flex-1" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10">
+        <TileShader />
       </div>
 
-      <div className="grid flex-1 gap-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
-        <div className="flex flex-col justify-between">
-          <motion.h2
-            {...fadeUp}
-            className="type-display text-[clamp(4rem,15vw,15rem)]"
-          >
-            Say hi.
-          </motion.h2>
+      {/* Soft scrim so the text reads over the brightest glare */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_75%_55%_at_50%_50%,rgba(0,0,0,0.5),transparent)]"
+      />
 
-          <motion.div {...fadeUp} className="mt-12">
-            <div className="hairline mb-8" />
-            <p className="type-statement max-w-xl text-onbeat/60 text-xl md:text-2xl">
-              And that&apos;s all, folks ツ{" "}
-              <span className="text-onbeat">
-                Open to opportunities, collaborations, or just talking tech —{" "}
-                <span className="highlight-beat">hit me up.</span>
-              </span>
-            </p>
-
-            <div className="mt-10 flex flex-wrap gap-3">
-              <ArrowPill href="mailto:boss@aradhyacp.in" label="Email" onDark />
-              <ArrowPill
-                href="https://github.com/aradhyacp"
-                label="GitHub"
-                onDark
-              />
-              <ArrowPill
-                href="https://linkedin.com/in/tejpal-aradhya-c-p"
-                label="LinkedIn"
-                onDark
-              />
-              <ArrowPill
-                download
-                href="https://github.com/aradhyacp/resume-archives/raw/refs/heads/main/Tejpal_Aradhya_CP.pdf"
-                label="Resume"
-                onDark
-              />
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Photo card */}
-        <motion.div
-          {...fadeUp}
-          className="flex flex-col items-start gap-4 lg:items-end"
+      <div className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 px-6 py-24 md:grid-cols-2 md:gap-16 md:px-12 lg:px-20">
+        <motion.h2
+          {...reveal(0)}
+          className="font-normal font-sans text-[clamp(3.25rem,9vw,8rem)] leading-[0.95] tracking-[-0.045em]"
         >
-          <div className="border border-onbeat/20 p-2">
-            <Image
-              alt="Tejpal Aradhya CP"
-              className="h-56 w-56 object-cover md:h-64 md:w-64"
-              height={256}
-              src="https://avatars.githubusercontent.com/u/135510032?v=4"
-              width={256}
-            />
-          </div>
-          <p className="font-mono text-onbeat/40 text-xs">
-            Built this myself. Probably still fixing a bug somewhere.
-          </p>
-        </motion.div>
-      </div>
+          Get in touch
+        </motion.h2>
 
-      {/* Footer */}
-      <div className="mt-16 flex flex-wrap items-baseline justify-between gap-4 border-onbeat/15 border-t pt-6">
-        <span className="type-label text-onbeat/40">
-          © {new Date().getFullYear()} Aradhya CP — all rights reserved
-        </span>
-        <span className="type-label text-onbeat/40">[EOF]</span>
+        <div className="flex flex-col items-start">
+          <motion.p
+            {...reveal(0.1)}
+            className="max-w-xl text-pretty text-white/85 text-xl leading-snug md:text-2xl"
+          >
+            Open to full-time roles, internships and open-source collaboration.
+            Email is the fastest way to reach me.
+          </motion.p>
+
+          <motion.a
+            {...reveal(0.2)}
+            className="group mt-10 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 font-medium text-[#0b0e0c] text-lg shadow-[0_8px_30px_rgba(0,0,0,0.35)] transition-transform hover:-translate-y-0.5 md:text-xl"
+            href={`mailto:${LINKS.email}`}
+          >
+            <Mail aria-hidden="true" className="h-5 w-5" />
+            {LINKS.email}
+            <ArrowUpRight
+              aria-hidden="true"
+              className="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </motion.a>
+
+          <motion.ul {...reveal(0.3)} className="mt-5 flex flex-wrap gap-3">
+            {LINK_ROW.map((link) => (
+              <li key={link.label}>
+                <a
+                  className="group inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-base text-white backdrop-blur-md transition-colors hover:border-white/50 hover:bg-white/15"
+                  href={link.href}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {link.label}
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="h-4 w-4 opacity-70 transition-opacity group-hover:opacity-100"
+                  />
+                </a>
+              </li>
+            ))}
+          </motion.ul>
+
+          <motion.p {...reveal(0.4)} className="type-label mt-8 text-white/65">
+            Bengaluru, IN · IST
+          </motion.p>
+        </div>
       </div>
     </section>
   );

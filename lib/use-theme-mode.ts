@@ -25,11 +25,43 @@ export function useThemeMode(): ThemeMode {
   return mode;
 }
 
+/** sessionStorage key for a manual toggle; it lasts for this visit only. */
+export const THEME_OVERRIDE_KEY = "theme-override";
+const DARK_QUERY = "(prefers-color-scheme: dark)";
+
+const setDark = (dark: boolean) =>
+  document.documentElement.classList.toggle("dark", dark);
+
+/**
+ * Flips the theme for this visit. The next visit follows the system again,
+ * and so does this one if the system theme changes.
+ */
 export function toggleThemeMode() {
   const isDark = document.documentElement.classList.toggle("dark");
   try {
-    localStorage.setItem("theme", isDark ? "dark" : "light");
+    sessionStorage.setItem(THEME_OVERRIDE_KEY, isDark ? "dark" : "light");
   } catch {
-    // Private browsing or blocked storage — the toggle still works for the session.
+    // Storage blocked: the toggle still applies until the page reloads.
   }
+}
+
+/**
+ * Keeps the page in step with the system theme while it is open. A change
+ * in system settings wins over a manual toggle made earlier in the visit.
+ * Light is the default when the system states no preference.
+ */
+export function useSystemThemeSync() {
+  useEffect(() => {
+    const query = window.matchMedia(DARK_QUERY);
+    const onChange = (event: MediaQueryListEvent) => {
+      try {
+        sessionStorage.removeItem(THEME_OVERRIDE_KEY);
+      } catch {
+        // Nothing stored to clear.
+      }
+      setDark(event.matches);
+    };
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
 }
