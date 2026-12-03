@@ -7,6 +7,7 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import "./globals.css";
+import SiteFooter from "@/components/footer/SiteFooter";
 import SiteCommandMenu from "@/components/SiteCommandMenu";
 import SiteHeader from "@/components/SiteHeader";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -194,6 +195,7 @@ export default function RootLayout({
           <SiteHeader />
           <SiteCommandMenu />
           {children}
+          <SiteFooter />
         </SmoothScroll>
       </body>
     </html>

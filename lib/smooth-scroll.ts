@@ -51,3 +51,15 @@ export function lockScroll(): () => void {
     }
   };
 }
+
+/** Scrolls back to the top of the page, smoothly when Lenis is running. */
+export function scrollToTop(): void {
+  if (instance) {
+    instance.scrollTo(0);
+    return;
+  }
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  window.scrollTo({ behavior: reduceMotion ? "auto" : "smooth", top: 0 });
+}
