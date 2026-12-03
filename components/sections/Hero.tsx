@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { TextMorph } from "torph/react";
 import ArrowPill from "@/components/ui/ArrowPill";
 import { Marquee } from "@/components/ui/Marquee";
 
@@ -45,16 +46,20 @@ export default function Hero() {
 
   return (
     <section
-      className="column-guides relative flex min-h-screen flex-col overflow-hidden bg-sheet text-onsheet"
+      className="relative flex min-h-screen flex-col overflow-hidden bg-sheet text-onsheet"
       data-zone="sheet"
       id="hero"
     >
       {/* Top meta bar (top-padded to clear the fixed site header) */}
-      <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-6 pt-24 md:px-12 lg:px-20">
-        <span className="type-label">Tejpal Aradhya CP</span>
+      <header className="flex justify-end px-6 pt-24 md:px-12 lg:px-20">
         <span className="type-label flex gap-6 text-onsheet/60">
           <span className="hidden sm:inline">Bengaluru, IN</span>
-          <span className="tabular-nums">{time} IST</span>
+          <span className="flex gap-[0.5ch] tabular-nums">
+            <TextMorph as="span" duration={350}>
+              {time}
+            </TextMorph>
+            IST
+          </span>
         </span>
       </header>
 
@@ -134,24 +139,19 @@ export default function Hero() {
         <Marquee
           className="py-3"
           itemClassName="type-label !text-xs text-onsheet/70"
+          repeat={4}
+          speed="90s"
           words={ROLES}
         />
       </div>
 
-      {/* Bottom cluster: status + pill links */}
+      {/* Bottom cluster: pill links, with room before the divider below */}
       <motion.div
         animate={{ opacity: 1 }}
-        className="flex flex-col flex-wrap justify-between gap-x-8 gap-y-5 px-6 py-6 md:px-12 lg:px-20"
+        className="px-6 pt-8 pb-20 md:px-12 md:pb-28 lg:px-20"
         initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
         transition={{ delay: 0.7, duration: 0.7 }}
       >
-        <span className="type-label flex items-center gap-2 text-onsheet/60">
-          <span
-            aria-hidden="true"
-            className="h-1.5 w-1.5 animate-pulse rounded-full bg-mark"
-          />
-          Open to full-time roles and internships
-        </span>
         <div className="flex flex-wrap gap-3">
           <ArrowPill href="https://github.com/aradhyacp" label="GitHub" />
           <ArrowPill

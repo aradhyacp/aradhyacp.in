@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { type MouseEvent, useEffect, useState } from "react";
 import { GitHubCalendar } from "react-github-calendar";
+import { TextMorph } from "torph/react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { useThemeMode } from "@/lib/use-theme-mode";
 import { cn } from "@/lib/utils";
@@ -108,6 +109,12 @@ const calendarTheme = {
   dark: ["#1b241e", "#0e4429", "#006d32", "#26a641", "#39d353"],
   light: ["#e3e6da", "#b7dcba", "#7cc487", "#3fa05a", "#1a7f37"],
 };
+
+/** Stable keys per row position, so switching tabs morphs text in place. */
+const STACK_ROW_KEYS = Array.from(
+  { length: Math.max(...techCategories.map((cat) => cat.items.length)) },
+  (_, index) => `row-${index}`
+);
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -257,29 +264,33 @@ export default function GitHubStack() {
             ))}
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.ol
-              animate={{ opacity: 1, y: 0 }}
-              className="grid grid-cols-1 gap-x-10 sm:grid-cols-2"
-              exit={{ opacity: 0, y: -8 }}
-              initial={{ opacity: 0, y: 8 }}
-              key={activeTab}
-              transition={{ duration: 0.25 }}
-            >
+          {/* Rows stay put across tabs; only the names morph. */}
+          <ol className="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
+            <AnimatePresence initial={false}>
               {activeCategory?.items.map((tech, index) => (
-                <li
+                <motion.li
+                  animate={{ opacity: 1 }}
                   className="flex items-baseline gap-4 border-onsheet/15 border-b py-3.5"
-                  key={tech}
+                  exit={{ opacity: 0 }}
+                  initial={{ opacity: 0 }}
+                  key={STACK_ROW_KEYS[index]}
+                  transition={{ duration: 0.2 }}
                 >
                   <span className="w-7 font-mono font-semibold text-signal text-sm tabular-nums">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="flex-1" />
-                  <span className="text-right font-medium">{tech}</span>
-                </li>
+                  <TextMorph
+                    as="span"
+                    className="text-right font-medium"
+                    duration={450}
+                  >
+                    {tech}
+                  </TextMorph>
+                </motion.li>
               ))}
-            </motion.ol>
-          </AnimatePresence>
+            </AnimatePresence>
+          </ol>
         </motion.div>
       </div>
     </section>
