@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { motion } from "motion/react";
 import TileShader from "@/components/contact/TileShader";
 import { LINKS } from "@/lib/site";
@@ -34,73 +34,66 @@ export default function Contact() {
         <TileShader />
       </div>
 
-      <motion.p
-        {...reveal(0)}
-        className="type-label absolute top-10 left-6 text-white/55 md:left-12 lg:left-20"
-      >
-        [06] / Contact
-      </motion.p>
+      {/* Soft scrim so the text reads over the brightest glare */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_55%_50%_at_50%_50%,rgba(0,0,0,0.5),transparent)]"
+      />
 
-      <div className="grid flex-1 grid-rows-[1fr_auto] md:grid-rows-2">
-        {/* Upper half: a single vertical hairline down to the horizon */}
-        <div aria-hidden="true" className="relative min-h-40">
-          <span className="absolute top-0 bottom-0 left-1/2 hidden w-px bg-white/10 md:block" />
-        </div>
+      <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-6 py-24 text-center">
+        <motion.h2
+          {...reveal(0)}
+          className="font-normal font-sans text-[clamp(3.25rem,9vw,8rem)] leading-[0.95] tracking-[-0.045em]"
+        >
+          Get in touch
+        </motion.h2>
 
-        {/* Lower half starts on the horizon line */}
-        <div className="grid content-start gap-8 border-white/15 border-t px-6 pt-6 pb-16 md:grid-cols-2 md:gap-12 md:px-12 lg:px-20">
-          <motion.h2
-            {...reveal(0.1)}
-            className="-mt-1 font-normal font-sans text-[clamp(3.25rem,9vw,8.5rem)] leading-[0.9] tracking-[-0.045em] md:pl-[8%]"
-          >
-            Get in touch
-          </motion.h2>
+        <motion.p
+          {...reveal(0.1)}
+          className="mt-6 max-w-xl text-pretty text-white/85 text-xl leading-snug md:text-2xl"
+        >
+          Open to full-time roles, internships and open-source collaboration.
+          Email is the fastest way to reach me.
+        </motion.p>
 
-          <div className="max-w-md space-y-6 md:pt-1">
-            <motion.p
-              {...reveal(0.2)}
-              className="text-[17px] text-white/80 leading-snug"
-            >
-              Open to full-time roles, internships and open-source
-              collaboration. Email is the fastest way to reach me.
-            </motion.p>
+        <motion.a
+          {...reveal(0.2)}
+          className="group mt-10 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 font-medium text-[#0b0e0c] text-lg shadow-[0_8px_30px_rgba(0,0,0,0.35)] transition-transform hover:-translate-y-0.5 md:text-xl"
+          href={`mailto:${LINKS.email}`}
+        >
+          <Mail aria-hidden="true" className="h-5 w-5" />
+          {LINKS.email}
+          <ArrowUpRight
+            aria-hidden="true"
+            className="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
+        </motion.a>
 
-            <motion.a
-              {...reveal(0.3)}
-              className="group inline-flex items-center gap-2 border-white/30 border-b pb-1 text-lg transition-colors hover:border-white md:text-xl"
-              href={`mailto:${LINKS.email}`}
-            >
-              {LINKS.email}
-              <ArrowUpRight
-                aria-hidden="true"
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </motion.a>
+        <motion.ul
+          {...reveal(0.3)}
+          className="mt-6 flex flex-wrap justify-center gap-3"
+        >
+          {LINK_ROW.map((link) => (
+            <li key={link.label}>
+              <a
+                className="group inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-base text-white backdrop-blur-md transition-colors hover:border-white/50 hover:bg-white/15"
+                href={link.href}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {link.label}
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="h-4 w-4 opacity-70 transition-opacity group-hover:opacity-100"
+                />
+              </a>
+            </li>
+          ))}
+        </motion.ul>
 
-            <motion.ul
-              {...reveal(0.4)}
-              className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/60"
-            >
-              {LINK_ROW.map((link) => (
-                <li key={link.label}>
-                  <a
-                    className="group inline-flex items-center gap-1 transition-colors hover:text-white"
-                    href={link.href}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    {link.label}
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="h-3.5 w-3.5 opacity-60 transition-opacity group-hover:opacity-100"
-                    />
-                  </a>
-                </li>
-              ))}
-              <li className="text-white/40">Bengaluru, IN · IST</li>
-            </motion.ul>
-          </div>
-        </div>
+        <motion.p {...reveal(0.4)} className="type-label mt-8 text-white/65">
+          Bengaluru, IN · IST
+        </motion.p>
       </div>
     </section>
   );
