@@ -110,20 +110,49 @@ const projectLinks = (project: StampProject): StampLink[] => {
   );
 };
 
-function Stub({ number, project }: { number: number; project: StampProject }) {
+/** Picture with the project name and number printed underneath. */
+function StampFace({
+  number,
+  project,
+}: {
+  number: number;
+  project: StampProject;
+}) {
   return (
-    <span className="flex h-full flex-col justify-between px-[8%] pt-[7%] pb-[8%] text-[var(--ink)]">
-      <span className="text-[4.6cqi] text-onsheet/70 leading-snug">
-        {project.tagline}
-      </span>
-      <span className="flex items-end justify-between gap-3">
-        <span className="min-w-0 font-serif text-[10.5cqi] italic leading-[0.95]">
+    <>
+      <motion.span
+        className="block"
+        layoutId={`art-${project.name}`}
+        transition={{ duration: 0.5, ease: EASE }}
+      >
+        <StampArt ink={project.ink} seed={project.seed} />
+      </motion.span>
+      <span className="mt-[6%] flex items-end justify-between gap-3 text-[var(--ink)]">
+        <span className="min-w-0 font-serif text-[11cqi] italic leading-[0.95]">
           {project.name}
         </span>
-        <span className="text-[11cqi] tabular-nums leading-none">
+        <span className="text-[9cqi] tabular-nums leading-none">
           {pad(number)}
         </span>
       </span>
+    </>
+  );
+}
+
+/** Same footprint as the face, without shared-layout ids. */
+function StampFacePlaceholder() {
+  return (
+    <>
+      <span className="block aspect-square w-full" />
+      <span className="mt-[6%] block text-[11cqi] leading-[0.95]">&nbsp;</span>
+    </>
+  );
+}
+
+function Stub({ project }: { project: StampProject }) {
+  return (
+    <span className="flex h-full items-center px-[8%] py-[6%] font-medium text-[5.6cqi] text-[var(--ink)] leading-snug">
+      {project.tagline}
     </span>
   );
 }
@@ -379,20 +408,16 @@ export default function ProjectStamps({
                 >
                   {isOpen ? (
                     // Keeps the slot's size while the stamp is in the dialog.
-                    <span className="block aspect-square w-full" />
+                    <span className="block p-[8%]">
+                      <StampFacePlaceholder />
+                    </span>
                   ) : (
                     <motion.span
                       className="stamp-paper block p-[8%]"
                       layoutId={`stamp-${project.name}`}
                       transition={{ duration: 0.5, ease: EASE }}
                     >
-                      <motion.span
-                        className="block"
-                        layoutId={`art-${project.name}`}
-                        transition={{ duration: 0.5, ease: EASE }}
-                      >
-                        <StampArt ink={project.ink} seed={project.seed} />
-                      </motion.span>
+                      <StampFace number={index + 1} project={project} />
                     </motion.span>
                   )}
 
@@ -408,7 +433,7 @@ export default function ProjectStamps({
                           }
                         : { opacity: 1, rotate: 0, x: 0, y: 0 }
                     }
-                    className="stamp-paper block aspect-[100/46] origin-top-left"
+                    className="stamp-paper block aspect-[100/30] origin-top-left"
                     initial={false}
                     transition={
                       isTearing
@@ -420,7 +445,7 @@ export default function ProjectStamps({
                         : { delay: 0.1, duration: 0.3, ease: EASE }
                     }
                   >
-                    <Stub number={index + 1} project={project} />
+                    <Stub project={project} />
                   </motion.span>
                 </button>
               </li>

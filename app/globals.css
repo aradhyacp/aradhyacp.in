@@ -131,8 +131,6 @@
   --divider-bg: #0f1834;
   --divider-weave: #222c44;
   --divider-motif: #f1f2ec;
-  --stamp-paper: #1a1d1b;
-  --stamp-ground: #0f1211;
   --badge-blue-bg: oklch(0.62 0.19 258 / 0.2);
   --badge-blue-fg: oklch(0.72 0.145 258);
 }
@@ -344,6 +342,11 @@
     #000 calc(var(--hole) - 0.5px),
     #0000 var(--hole)
   );
+  /* Stamps keep their light-mode look in both themes: pin the light
+     palette here so text-onsheet / bg-onsheet inside stay dark-on-paper. */
+  --sheet: #f1f2ec;
+  --on-sheet: #0b0e0c;
+  color: var(--on-sheet);
   background: var(--stamp-paper);
   -webkit-mask:
     var(--holes) 0 calc(var(--pitch) / -2) / var(--pitch) var(--pitch) round
