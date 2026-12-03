@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     background_color: "#f1f2ec",
     description:
-      "Portfolio of Tejpal Aradhya CP, a full-stack developer in Bengaluru.",
+      "Portfolio of Tejpal Aradhya CP, a full-stack developer working on web apps and applied AI.",
     display: "standalone",
     icons: [
       {

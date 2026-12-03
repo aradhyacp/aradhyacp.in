@@ -34,7 +34,7 @@ const SITE_URL = "https://aradhyacp.in";
 const SITE_NAME = "Tejpal Aradhya CP — Portfolio";
 const TITLE = "Tejpal Aradhya CP — Full-Stack Developer";
 const DESCRIPTION =
-  "Tejpal Aradhya CP is a full-stack developer and computer science student in Bengaluru, India. Projects, work experience, and open-source contributions.";
+  "Tejpal Aradhya CP is a full-stack developer in Bengaluru, India, working on web apps, AI integrations, and applied AI. Projects, work experience, and open-source contributions.";
 
 export const metadata: Metadata = {
   alternates: {
@@ -59,8 +59,9 @@ export const metadata: Metadata = {
     "TypeScript developer",
     "open source contributor",
     "AI application developer",
+    "AI integration",
+    "applied AI",
     "developer portfolio",
-    "CTF player",
   ],
   metadataBase: new URL(SITE_URL),
   openGraph: {
@@ -111,9 +112,10 @@ const personJsonLd = {
     "React",
     "Next.js",
     "TypeScript",
-    "Artificial Intelligence",
+    "Applied AI",
+    "LLM Integration",
+    "AI Agents",
     "Open Source Software",
-    "Capture the Flag (CTF)",
   ],
   name: "Tejpal Aradhya CP",
   sameAs: [

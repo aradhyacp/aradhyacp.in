@@ -9,14 +9,14 @@ const stats = [
   { decimals: 2, label: "CGPA", suffix: "", value: 9.12 },
   { decimals: 0, label: "PRs Merged", suffix: "+", value: 50 },
   { decimals: 0, label: "Daily Users", suffix: "+", value: 500 },
-  { decimals: 0, label: "CTF Wins", suffix: "+", value: 3 },
+  { decimals: 0, label: "OSS Projects", suffix: "", value: 4 },
 ];
 
 const interests = [
   "Web applications",
-  "AI agents and LLM tooling",
+  "AI integrations",
+  "Agents and LLM workflows",
   "Developer tools",
-  "Security and CTFs",
   "Open source",
 ];
 
@@ -84,10 +84,14 @@ export default function About() {
             </p>
 
             <p className="text-lg text-onsheet/75 leading-relaxed">
-              I started with security through CTF competitions, which taught me
-              to read unfamiliar codebases and think about how things break.
-              Today I mostly work with TypeScript, Next.js, and Node.js, build
-              AI-powered tools, and contribute to open-source projects I use.
+              I work on web apps and AI systems: building with TypeScript,
+              Next.js, and Node.js, and integrating LLMs and agents into real
+              products. I also contribute to open-source projects I use.
+            </p>
+
+            <p className="text-lg text-onsheet/75 leading-relaxed">
+              I got into programming through CTF competitions, which is where I
+              learned to read unfamiliar code quickly.
             </p>
 
             {/* Stats: numeral-forward, hairline-ruled grid */}

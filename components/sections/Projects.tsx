@@ -28,20 +28,11 @@ const projects: Project[] = [
   },
   {
     description:
-      "Checks whether your data appears in known breaches. Includes breach search, scheduled monitoring, and email alerts, with auth and subscriptions.",
-    github: "https://github.com/aradhyacp/Leak-Disclosure",
-    name: "Leak Disclosure",
-    stats: ["Auth, payments & monitoring"],
-    tagline: "Data breach monitoring",
-    tech: ["Next.js", "Supabase", "Clerk", "Stripe"],
-  },
-  {
-    description:
-      "Runs files, URLs, IPs, domains, and images through a set of security analyzers, using an LLM to decide the next step. Produces incident reports with YARA and Sigma rules and MITRE ATT&CK mappings.",
+      "An LLM orchestrator built with LangGraph.js that routes files, URLs, domains, and images through specialized analyzer services, decides each next step from the previous results, and compiles everything into a single report.",
     github: "https://github.com/aradhyacp/SecFlow",
     name: "SecFlow",
     stats: ["6 services", "20+ GitHub stars"],
-    tagline: "Threat analysis pipeline",
+    tagline: "LLM-orchestrated analysis pipeline",
     tech: ["TypeScript", "LangGraph.js", "Python", "Flask", "Docker Compose"],
   },
   {
@@ -53,6 +44,15 @@ const projects: Project[] = [
     stats: ["Published on npm", "Zero dependencies"],
     tagline: "Type-safe environment variables",
     tech: ["TypeScript", "Node.js"],
+  },
+  {
+    description:
+      "Full-stack SaaS that checks whether your email or data appears in known breaches, with search, scheduled monitoring, email alerts, auth, and subscriptions.",
+    github: "https://github.com/aradhyacp/Leak-Disclosure",
+    name: "Leak Disclosure",
+    stats: ["Auth, payments & monitoring"],
+    tagline: "Full-stack SaaS",
+    tech: ["Next.js", "Supabase", "Clerk", "Stripe"],
   },
 ];
 

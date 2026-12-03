@@ -56,8 +56,8 @@ const contributions: Contribution[] = [
   },
   {
     description:
-      "Web platform for finding hidden data in images. Widely used in CTFs and security research.",
-    ghostWords: ["PYTHON", "STEGANOGRAPHY", "CTF", "SECURITY"],
+      "Web app that runs a set of image analysis tools and shows the results in one place.",
+    ghostWords: ["PYTHON", "DOCKER", "SENTRY", "CI/CD"],
     org: "Zeecka",
     prs: [
       "Integrated Sentry for error monitoring",
@@ -73,8 +73,8 @@ const contributions: Contribution[] = [
   },
   {
     description:
-      "Extracts the contents of PyInstaller-built Python executables. Used in reverse engineering and CTFs.",
-    ghostWords: ["PYTHON", "REVERSING", "BINARIES", "CTF"],
+      "Command-line tool that unpacks executables built with PyInstaller.",
+    ghostWords: ["PYTHON", "PYINSTALLER", "CLI", "ZLIB"],
     org: "pyinstxtractor",
     prs: [
       "Added an --info flag to inspect archive metadata",

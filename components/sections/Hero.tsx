@@ -6,7 +6,12 @@ import { useEffect, useState } from "react";
 import ArrowPill from "@/components/ui/ArrowPill";
 import { Marquee } from "@/components/ui/Marquee";
 
-const ROLES = ["FULL-STACK DEVELOPMENT", "OPEN SOURCE", "AI TOOLING", "CTF"];
+const ROLES = [
+  "WEB DEVELOPMENT",
+  "AI INTEGRATIONS",
+  "APPLIED AI",
+  "OPEN SOURCE",
+];
 
 const NAME_LINES = [
   { size: "text-[clamp(3.25rem,12.5vw,12.5rem)]", text: "TEJPAL" },
@@ -88,8 +93,9 @@ export default function Hero() {
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
-              Full-stack developer and computer science student in Bengaluru. I
-              build web apps and AI tools, and contribute to open source.
+              Full-stack developer in Bengaluru working on web apps and applied
+              AI. I build products, integrate LLMs into them, and contribute to
+              open source.
             </motion.p>
           </div>
 
