@@ -128,9 +128,10 @@
   --signal-tone: #3fb950;
   --signal-beat-tone: #1a7f37;
   --mark-tone: #e5534b;
-  --divider-bg: #0f1834;
-  --divider-weave: #222c44;
-  --divider-motif: #f1f2ec;
+  /* Same blue as light mode, dimmed slightly so it doesn't glare. */
+  --divider-bg: #2657c4;
+  --divider-weave: #3f6dce;
+  --divider-motif: #e6e7e1;
   --badge-blue-bg: oklch(0.62 0.19 258 / 0.2);
   --badge-blue-fg: oklch(0.72 0.145 258);
 }
