@@ -367,7 +367,7 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
           "relative flex h-full min-w-0 flex-col p-6 transition-opacity md:p-8 2xl:min-w-[1100px]",
           active
             ? "opacity-100 delay-200 duration-500"
-            : "pointer-events-none opacity-0 duration-150 max-lg:hidden"
+            : "pointer-events-none absolute inset-0 opacity-0 duration-150 max-lg:hidden"
         )}
       >
         <div className="flex items-start justify-between gap-6">
