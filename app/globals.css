@@ -79,6 +79,8 @@
   --divider-bg: #2d66e6;
   --divider-weave: #4a80f2;
   --divider-motif: #ffffff;
+  --badge-blue-bg: oklch(0.62 0.19 258 / 0.12);
+  --badge-blue-fg: oklch(0.48 0.17 258);
 
   --background: var(--sheet);
   --foreground: var(--on-sheet);
@@ -125,6 +127,8 @@
   --divider-bg: #0f1834;
   --divider-weave: #222c44;
   --divider-motif: #f1f2ec;
+  --badge-blue-bg: oklch(0.62 0.19 258 / 0.2);
+  --badge-blue-fg: oklch(0.72 0.145 258);
 }
 
 @layer base {
@@ -318,5 +322,358 @@
   }
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* ---- Command menu (kobra/command-menu). Unlayered so it outranks utilities. ---- */
+
+.command-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 18vh;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 20%), rgb(0 0 0 / 25%));
+  backdrop-filter: blur(2px);
+  animation: command-overlay-in 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.command-overlay.closing {
+  animation: command-overlay-out 150ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.command-backdrop {
+  position: fixed;
+  inset: 0;
+  cursor: default;
+  background: transparent;
+  border: 0;
+}
+
+.command-dialog {
+  --popover: var(--sheet);
+  --accent: color-mix(in srgb, var(--on-sheet) 7%, transparent);
+  --accent-foreground: var(--on-sheet);
+  --command-level-scale: 0.99;
+  position: relative;
+  width: 90%;
+  max-width: 620px;
+  overflow: hidden;
+  background: var(--popover);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-2xl, 0 25px 50px -12px rgb(0 0 0 / 0.25));
+  animation: command-dialog-in 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.command-dialog.cmd-level-shift {
+  animation: command-level-shift 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.command-dialog.closing {
+  animation: command-dialog-out 180ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.command-dialog.cmd-sized {
+  transition: height 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .command-dialog.cmd-sized {
+    transition: none;
+  }
+  .command-breadcrumbs > button {
+    transition: none;
+  }
+  .command-overlay,
+  .command-dialog,
+  .command-dialog.cmd-level-shift,
+  .command-list.cmd-level-enter {
+    animation: none !important;
+  }
+  .command-dialog.cmd-ready .command-active-indicator {
+    transition: none;
+  }
+}
+
+.command-root {
+  display: flex;
+  flex-direction: column;
+}
+
+.command-breadcrumbs {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  order: -1;
+  padding: 0.75rem 1rem 0;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.command-breadcrumbs > span,
+.command-breadcrumbs > button {
+  padding: 0.25rem 0.5rem;
+  font: inherit;
+  color: inherit;
+  background: var(--muted);
+  border: 0;
+  border-radius: 0.375rem;
+}
+
+.command-breadcrumbs > button {
+  cursor: pointer;
+  transition: color 150ms ease-out;
+}
+
+.command-breadcrumbs > button:hover,
+.command-breadcrumbs > button:focus-visible {
+  color: var(--foreground);
+}
+
+.command-breadcrumbs > button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+
+.command-header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.command-header button {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+}
+
+.command-header button:hover {
+  color: var(--accent-foreground);
+  background: var(--accent);
+}
+
+.command-input {
+  flex: 1;
+  font-size: 0.95rem;
+  color: var(--popover-foreground);
+  outline: 0;
+  background: transparent;
+  border: 0;
+}
+
+.command-input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.command-list {
+  position: relative;
+  max-height: 380px;
+  padding: 0.5rem;
+  overflow-y: auto;
+}
+
+.command-list.cmd-level-enter {
+  animation: command-level-enter 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.command-active-indicator {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--accent);
+  border-radius: 8px;
+}
+
+.command-dialog.cmd-ready .command-active-indicator {
+  transition:
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    width 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.command-group-heading {
+  position: relative;
+  z-index: 1;
+  padding: 0.5rem 0.625rem 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.command-option {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.625rem;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.command-option[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.command-option-content {
+  display: flex;
+  flex: 1;
+  gap: 0.625rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.command-option-icon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+}
+
+.command-option-icon > svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.8;
+}
+
+.command-option-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.9rem;
+  color: var(--popover-foreground);
+  white-space: nowrap;
+}
+
+.command-option-shortcut {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.25rem;
+  padding-inline-start: 0.5rem;
+}
+
+.command-shortcut-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.35rem;
+  font-family: inherit;
+  font-size: 0.7rem;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  border-radius: 0.3rem;
+}
+
+.command-option-hint {
+  flex-shrink: 0;
+  padding-inline-start: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.command-option-badge {
+  flex-shrink: 0;
+  padding: 0.125rem 0.4rem;
+  margin-inline-start: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--badge-blue-fg);
+  background: var(--badge-blue-bg);
+  border-radius: 0.375rem;
+}
+
+.command-option-more {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted-foreground);
+}
+
+.command-option-more:dir(rtl) {
+  scale: -1 1;
+}
+
+.command-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 6rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+@keyframes command-level-enter {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes command-level-shift {
+  0% {
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.32, 0, 0.24, 1);
+  }
+  40% {
+    scale: var(--command-level-scale);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes command-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes command-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes command-dialog-in {
+  from {
+    transform: scale(0.96) translateY(-4px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes command-dialog-out {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.97);
+    opacity: 0;
   }
 }
