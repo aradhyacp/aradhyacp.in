@@ -43,7 +43,7 @@ export default function Interstitial({ statement }: InterstitialProps) {
         <CurvedArrow />
       </div>
       <motion.h2
-        className="type-display text-[clamp(3rem,10vw,9.5rem)]"
+        className="type-display text-[clamp(2.5rem,6vw,5.5rem)]"
         initial={{ opacity: 0, y: 24 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         viewport={{ margin: "-100px", once: true }}

@@ -83,7 +83,7 @@ export function GhostMarquee({
         "pointer-events-none absolute inset-x-0 select-none",
         className
       )}
-      itemClassName="type-display text-[18vw] opacity-[0.05]"
+      itemClassName="type-display text-[12vw] opacity-[0.05]"
       reverse={reverse}
       seed={seed ?? className}
       speed="90s"

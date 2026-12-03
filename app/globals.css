@@ -156,14 +156,12 @@
 
 /* ---- Typography voices ---- */
 
-/* Black-weight expanded grotesque, for wordmarks & huge headlines */
+/* Headlines: regular-weight sans, tight tracking, no shouting */
 .type-display {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-stretch: 125%;
-  line-height: 0.92;
-  text-transform: uppercase;
-  letter-spacing: -0.03em;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
 }
 
 /* Thin wide cut of the same family, for large numerals / secondary statements */

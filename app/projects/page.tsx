@@ -94,9 +94,7 @@ export default function ProjectsPage() {
           <div className="hairline flex-1" />
         </div>
 
-        <h1 className="type-display text-[clamp(2.75rem,10vw,9rem)]">
-          Projects
-        </h1>
+        <h1 className="type-display text-[clamp(2.5rem,6vw,5rem)]">Projects</h1>
 
         <p className="type-statement mt-6 max-w-xl text-onsheet/70 text-xl">
           All {repos.length} public repositories on my GitHub. Search by name,

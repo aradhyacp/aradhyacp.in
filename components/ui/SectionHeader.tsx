@@ -23,7 +23,7 @@ export default function SectionHeader({
       viewport={{ margin: "-100px", once: true }}
       whileInView={{ opacity: 1, y: 0 }}
     >
-      <h2 className="type-display text-[clamp(2.75rem,8vw,7.5rem)]">
+      <h2 className="type-display text-[clamp(2.25rem,5vw,4.25rem)]">
         {wordmark}
       </h2>
     </motion.div>
