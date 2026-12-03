@@ -48,6 +48,7 @@ const enter = (delay: number, reducedMotion: boolean | null) => ({
 export default function Hero() {
   const time = useIstClock();
   const reducedMotion = useReducedMotion();
+  const age = new Date().getFullYear() - 2005;
 
   return (
     <section
@@ -68,38 +69,56 @@ export default function Hero() {
         </span>
       </header>
 
-      {/* Name, with the photo set inline, then one line on what I do */}
-      <div className="relative flex flex-1 flex-col justify-center px-6 py-16 md:px-12 lg:px-20">
-        <h1 className="font-normal text-[clamp(2.75rem,6.4vw,6rem)] leading-[1.02] tracking-[-0.045em]">
-          <motion.span {...enter(0, reducedMotion)} className="block">
-            Tejpal
-            <span className="mx-[0.18em] inline-block h-[0.78em] w-[1.5em] overflow-hidden rounded-full align-[-0.08em] ring-1 ring-onsheet/15">
-              <Image
-                alt="Tejpal Aradhya CP"
-                className="h-full w-full object-cover object-[50%_30%]"
-                height={96}
-                priority
-                src="/pfp.webp"
-                width={180}
-              />
-            </span>
-            Aradhya CP
-          </motion.span>
-          <motion.span
-            {...enter(0.12, reducedMotion)}
-            className="block font-serif text-onsheet/55 italic tracking-[-0.02em]"
-          >
-            builds AI products, end to end.
-          </motion.span>
-        </h1>
+      {/* Name and one line on what I do, with the photo card on the right */}
+      <div className="relative grid flex-1 items-center gap-12 px-6 py-16 md:px-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 lg:px-20">
+        <div>
+          <h1 className="font-normal text-[clamp(2.75rem,6.4vw,6rem)] leading-[1.02] tracking-[-0.045em]">
+            <motion.span {...enter(0, reducedMotion)} className="block">
+              Tejpal Aradhya CP
+            </motion.span>
+            <motion.span
+              {...enter(0.12, reducedMotion)}
+              className="block font-serif text-onsheet/55 italic tracking-[-0.02em]"
+            >
+              building AI products, end to end.
+            </motion.span>
+          </h1>
 
-        <motion.p
-          {...enter(0.3, reducedMotion)}
-          className="mt-8 max-w-xl text-lg text-onsheet/70 leading-relaxed md:text-xl"
+          <motion.p
+            {...enter(0.3, reducedMotion)}
+            className="mt-8 max-w-xl text-lg text-onsheet/70 leading-relaxed md:text-xl"
+          >
+            Software engineer in Bengaluru. The agents, the backends and
+            pipelines behind them, and the infrastructure they run on.
+          </motion.p>
+        </div>
+
+        {/* Photo card */}
+        <motion.div
+          animate={{ opacity: 1, rotate: 2, y: 0 }}
+          className="justify-self-center lg:justify-self-end"
+          initial={
+            reducedMotion
+              ? { opacity: 1, rotate: 2 }
+              : { opacity: 0, rotate: 4, y: 24 }
+          }
+          transition={{ delay: 0.3, duration: 0.8, ease: EASE }}
         >
-          Software engineer in Bengaluru. The agents, the backends and pipelines
-          behind them, and the infrastructure they run on.
-        </motion.p>
+          <div className="border border-onsheet/20 bg-sheet p-2 shadow-[6px_6px_0_0] shadow-onsheet/10">
+            <Image
+              alt="Tejpal Aradhya CP"
+              className="h-48 w-48 object-cover md:h-60 md:w-60"
+              height={240}
+              priority
+              src="/pfp.webp"
+              width={240}
+            />
+            <p className="type-label mt-2 flex items-center justify-between text-onsheet/60">
+              <span>[{age} y/o]</span>
+              <span>@aradhyacp</span>
+            </p>
+          </div>
+        </motion.div>
       </div>
 
       {/* Role marquee band */}
