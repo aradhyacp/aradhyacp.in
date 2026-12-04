@@ -90,7 +90,13 @@ export default function Projects() {
         Selected projects. Open a stamp for the details.
       </motion.p>
 
-      <motion.div {...fadeUp}>
+      {/* Opacity only: a transform here would break the phone pin */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        transition={{ duration: 0.7 }}
+        viewport={{ margin: "-100px", once: true }}
+        whileInView={{ opacity: 1 }}
+      >
         <ProjectStamps projects={projects} />
       </motion.div>
 

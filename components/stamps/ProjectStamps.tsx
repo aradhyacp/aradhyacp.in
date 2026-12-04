@@ -82,7 +82,6 @@ const slotStyle = (index: number, count: number, ink: string) => {
   return {
     "--arc-r": `${(t * ARC_TILT + turn).toFixed(2)}deg`,
     "--arc-y": `${(t * t * ARC_DROP).toFixed(1)}px`,
-    "--i": index,
     "--ink": ink,
     "--turn": `${turn}deg`,
   } as CSSProperties;
@@ -355,8 +354,8 @@ export default function ProjectStamps({
   const [tearing, setTearing] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
-  const listRef = useRef<HTMLUListElement>(null);
-  useStampStack(listRef);
+  const stageRef = useRef<HTMLDivElement>(null);
+  useStampStack(stageRef);
   const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -397,90 +396,95 @@ export default function ProjectStamps({
       <TooltipProvider delayDuration={250}>
         <LayoutGroup>
           {/*
-            Phones (motion allowed): each stamp is sticky a little lower
-            than the last, so scrolling stacks them into a pile.
+            Phones (motion allowed): a full-screen stage that pins while
+            the stamps stack up one at a time (see useStampStack). All
+            stamps share one grid cell; the rest wait below the screen.
           */}
-          <ul
-            className="mx-auto grid max-w-7xl grid-cols-1 justify-items-center gap-y-12 max-sm:motion-safe:gap-y-[28vh] sm:grid-cols-2 sm:gap-x-8 lg:flex lg:justify-center lg:gap-8 lg:pb-8"
-            ref={listRef}
+          <div
+            className="max-sm:motion-safe:flex max-sm:motion-safe:h-[100svh] max-sm:motion-safe:items-center max-sm:motion-safe:justify-center max-sm:motion-safe:overflow-y-clip"
+            ref={stageRef}
           >
-            {projects.map((project, index) => {
-              const isTearing = tearing === project.name;
-              const isOpen = open === project.name;
-              return (
-                <li
-                  className="w-full max-w-[320px] [transform:rotate(var(--turn))] max-sm:motion-safe:sticky max-sm:motion-safe:top-[calc(5.5rem+var(--i)*14px)] lg:w-[min(300px,21vw)] lg:[transform:translateY(var(--arc-y))_rotate(var(--arc-r))]"
-                  data-stack-item
-                  key={project.name}
-                  style={slotStyle(index, projects.length, project.ink)}
-                >
-                  <div data-stack-card>
-                    <Tooltip open={isOpen || isTearing ? false : undefined}>
-                      <TooltipTrigger asChild>
-                        <button
-                          aria-haspopup="dialog"
-                          aria-label={`Open project: ${project.name}, ${project.tagline}`}
-                          className="@container block w-full cursor-pointer text-left transition-transform duration-300 ease-out hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-signal focus-visible:outline-offset-4"
-                          data-project={project.name}
-                          onClick={handleOpen}
-                          type="button"
-                        >
-                          {isOpen ? (
-                            // Keeps the slot's size while the stamp is in the dialog.
-                            <span className="block p-[8%]">
-                              <StampFacePlaceholder />
-                            </span>
-                          ) : (
-                            <motion.span
-                              className="stamp-paper block p-[8%]"
-                              layoutId={`stamp-${project.name}`}
-                              transition={{ duration: 0.5, ease: EASE }}
-                            >
-                              <StampFace number={index + 1} project={project} />
-                            </motion.span>
-                          )}
-
-                          {/* Tear-off stub */}
-                          <motion.span
-                            animate={
-                              isTearing
-                                ? {
-                                    opacity: [1, 1, 0],
-                                    rotate: [0, -2.5, 14],
-                                    x: [0, 0, 14],
-                                    y: [0, -3, 64],
-                                  }
-                                : { opacity: 1, rotate: 0, x: 0, y: 0 }
-                            }
-                            className="stamp-paper block aspect-[100/30] origin-top-left"
-                            initial={false}
-                            transition={
-                              isTearing
-                                ? {
-                                    duration: TEAR_MS / 1000,
-                                    ease: "easeIn",
-                                    times: [0, 0.25, 1],
-                                  }
-                                : { delay: 0.1, duration: 0.3, ease: EASE }
-                            }
+            <ul className="mx-auto grid max-w-7xl grid-cols-1 justify-items-center gap-y-12 max-sm:motion-safe:w-full sm:grid-cols-2 sm:gap-x-8 lg:flex lg:justify-center lg:gap-8 lg:pb-8 max-sm:motion-safe:*:[grid-area:1/1]">
+              {projects.map((project, index) => {
+                const isTearing = tearing === project.name;
+                const isOpen = open === project.name;
+                return (
+                  <li
+                    className="w-full max-w-[320px] [transform:rotate(var(--turn))] lg:w-[min(300px,21vw)] lg:[transform:translateY(var(--arc-y))_rotate(var(--arc-r))]"
+                    key={project.name}
+                    style={slotStyle(index, projects.length, project.ink)}
+                  >
+                    <div data-stack-card>
+                      <Tooltip open={isOpen || isTearing ? false : undefined}>
+                        <TooltipTrigger asChild>
+                          <button
+                            aria-haspopup="dialog"
+                            aria-label={`Open project: ${project.name}, ${project.tagline}`}
+                            className="@container block w-full cursor-pointer text-left transition-transform duration-300 ease-out hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-signal focus-visible:outline-offset-4"
+                            data-project={project.name}
+                            onClick={handleOpen}
+                            type="button"
                           >
-                            <Stub project={project} />
-                          </motion.span>
-                        </button>
-                      </TooltipTrigger>
-                      <TooltipContent
-                        className="rounded-full bg-onsheet px-2.5 py-1 font-normal text-[11px] text-sheet tracking-wide"
-                        side="top"
-                        sideOffset={10}
-                      >
-                        Click to read more
-                      </TooltipContent>
-                    </Tooltip>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+                            {isOpen ? (
+                              // Keeps the slot's size while the stamp is in the dialog.
+                              <span className="block p-[8%]">
+                                <StampFacePlaceholder />
+                              </span>
+                            ) : (
+                              <motion.span
+                                className="stamp-paper block p-[8%]"
+                                layoutId={`stamp-${project.name}`}
+                                transition={{ duration: 0.5, ease: EASE }}
+                              >
+                                <StampFace
+                                  number={index + 1}
+                                  project={project}
+                                />
+                              </motion.span>
+                            )}
+
+                            {/* Tear-off stub */}
+                            <motion.span
+                              animate={
+                                isTearing
+                                  ? {
+                                      opacity: [1, 1, 0],
+                                      rotate: [0, -2.5, 14],
+                                      x: [0, 0, 14],
+                                      y: [0, -3, 64],
+                                    }
+                                  : { opacity: 1, rotate: 0, x: 0, y: 0 }
+                              }
+                              className="stamp-paper block aspect-[100/30] origin-top-left"
+                              initial={false}
+                              transition={
+                                isTearing
+                                  ? {
+                                      duration: TEAR_MS / 1000,
+                                      ease: "easeIn",
+                                      times: [0, 0.25, 1],
+                                    }
+                                  : { delay: 0.1, duration: 0.3, ease: EASE }
+                              }
+                            >
+                              <Stub project={project} />
+                            </motion.span>
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent
+                          className="rounded-full bg-onsheet px-2.5 py-1 font-normal text-[11px] text-sheet tracking-wide"
+                          side="top"
+                          sideOffset={10}
+                        >
+                          Click to read more
+                        </TooltipContent>
+                      </Tooltip>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
 
           <AnimatePresence>
             {open && openIndex >= 0 ? (

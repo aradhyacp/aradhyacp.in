@@ -8,54 +8,75 @@ import { type RefObject, useEffect } from "react";
 const STACK_QUERY =
   "(max-width: 639px) and (prefers-reduced-motion: no-preference)";
 
-/** How far a covered stamp shrinks and dims once the next one lands on it. */
-const COVERED_SCALE = 0.9;
-const COVERED_BRIGHTNESS = 0.82;
+/** Scroll distance per stamp, as a share of the viewport height. */
+const SCROLL_PER_STAMP = 0.9;
 
 /**
- * Phones: the stamps are sticky (see the list's classes), so each one
- * slides up over the one before. This scrubs the covered stamp back a
- * little as the next one arrives, so the pile reads as depth.
- *
- * Each `[data-stack-item]` in the list is a sticky slot; its
- * `[data-stack-card]` child is what gets scaled.
+ * Where each covered stamp settles in the pile, so the stamps underneath
+ * peek out instead of lining up exactly.
  */
-export function useStampStack(listRef: RefObject<HTMLElement | null>) {
+const PILE = [
+  { rotation: -7, x: -12 },
+  { rotation: 6, x: 10 },
+  { rotation: -4, x: -6 },
+  { rotation: 8, x: 12 },
+  { rotation: -9, x: -10 },
+] as const;
+
+/**
+ * Phones: pins the stamp stage for a stretch of scrolling. The first
+ * stamp sits in the middle of the screen; each step of scrolling brings
+ * the next stamp up from the bottom and lays it on top, and the one it
+ * covers is turned aside into a loose pile. Scrolling back up reverses it.
+ *
+ * `stageRef` is the full-screen stage; each `[data-stack-card]` inside it
+ * is one stamp, all stacked in the same grid cell by CSS.
+ */
+export function useStampStack(stageRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
-    const list = listRef.current;
-    if (!list) {
+    const stage = stageRef.current;
+    if (!stage) {
       return;
     }
     gsap.registerPlugin(ScrollTrigger);
 
     const mm = gsap.matchMedia();
     mm.add(STACK_QUERY, () => {
-      const slots = gsap.utils.toArray<HTMLElement>("[data-stack-item]", list);
-      for (const [index, slot] of slots.entries()) {
-        const next = slots[index + 1];
-        const card = slot.querySelector<HTMLElement>("[data-stack-card]");
-        if (!(next && card)) {
+      const cards = gsap.utils.toArray<HTMLElement>("[data-stack-card]", stage);
+      if (cards.length < 2) {
+        return;
+      }
+
+      const timeline = gsap.timeline({
+        defaults: { duration: 1 },
+        scrollTrigger: {
+          end: () =>
+            `+=${(cards.length - 1) * window.innerHeight * SCROLL_PER_STAMP}`,
+          invalidateOnRefresh: true,
+          pin: true,
+          scrub: 0.6,
+          start: "top top",
+          trigger: stage,
+        },
+      });
+
+      for (const [index, card] of cards.entries()) {
+        if (index === 0) {
           continue;
         }
-        gsap.fromTo(
-          card,
-          { filter: "brightness(1)", scale: 1 },
-          {
-            ease: "none",
-            filter: `brightness(${COVERED_BRIGHTNESS})`,
-            scale: COVERED_SCALE,
-            scrollTrigger: {
-              end: () => `top ${getComputedStyle(next).top}`,
-              scrub: true,
-              start: "top bottom",
-              trigger: next,
-            },
-            transformOrigin: "50% 0%",
-          }
-        );
+        const step = index - 1;
+        const pile = PILE[step % PILE.length];
+        timeline
+          .fromTo(
+            card,
+            { y: () => window.innerHeight },
+            { ease: "power2.out", y: 0 },
+            step
+          )
+          .to(cards[step], { ease: "none", ...pile }, step);
       }
     });
 
     return () => mm.revert();
-  }, [listRef]);
+  }, [stageRef]);
 }
