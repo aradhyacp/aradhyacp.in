@@ -27,7 +27,8 @@ const PILE = [
  * Phones: pins the stamp stage for a stretch of scrolling. The first
  * stamp sits in the middle of the screen; each step of scrolling brings
  * the next stamp up from the bottom and lays it on top, and the one it
- * covers is turned aside into a loose pile. Scrolling back up reverses it.
+ * covers is turned aside into a loose pile, its printed text fading out so
+ * it can't peek out from under the new stamp. Scrolling back up reverses it.
  *
  * `stageRef` is the full-screen stage; each `[data-stack-card]` inside it
  * is one stamp, all stacked in the same grid cell by CSS.
@@ -73,7 +74,12 @@ export function useStampStack(stageRef: RefObject<HTMLElement | null>) {
             { ease: "power2.out", y: 0 },
             step
           )
-          .to(cards[step], { ease: "none", ...pile }, step);
+          .to(cards[step], { ease: "none", ...pile }, step)
+          .to(
+            cards[step].querySelectorAll("[data-stack-text]"),
+            { autoAlpha: 0, duration: 0.4, ease: "none" },
+            step
+          );
       }
     });
 

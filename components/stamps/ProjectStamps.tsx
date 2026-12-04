@@ -135,7 +135,10 @@ function StampFace({
       >
         <StampArt ink={project.ink} seed={project.seed} />
       </motion.span>
-      <span className="mt-[6%] flex items-end justify-between gap-3 text-[var(--ink)]">
+      <span
+        className="mt-[6%] flex items-end justify-between gap-3 text-[var(--ink)]"
+        data-stack-text
+      >
         <span className="min-w-0 font-serif text-[11cqi] italic leading-[0.95]">
           {project.name}
         </span>
@@ -159,7 +162,10 @@ function StampFacePlaceholder() {
 
 function Stub({ project }: { project: StampProject }) {
   return (
-    <span className="flex h-full items-center px-[8%] py-[6%] font-medium text-[5.6cqi] text-[var(--ink)] leading-snug">
+    <span
+      className="flex h-full items-center px-[8%] py-[6%] font-medium text-[5.6cqi] text-[var(--ink)] leading-snug"
+      data-stack-text
+    >
       {project.tagline}
     </span>
   );
