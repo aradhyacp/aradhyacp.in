@@ -110,6 +110,20 @@ const calendarTheme = {
   light: ["#e3e6da", "#b7dcba", "#7cc487", "#3fa05a", "#1a7f37"],
 };
 
+/**
+ * Phone tab layout: a 12-column grid with four short labels on the top row
+ * (3 columns each) and the three longer ones below (4 columns each).
+ */
+const MOBILE_TAB_CLASS: Record<string, string> = {
+  ai: "order-1 col-span-3",
+  backend: "order-2 col-span-3",
+  data: "order-4 col-span-3",
+  frontend: "order-6 col-span-4",
+  infra: "order-3 col-span-3",
+  langs: "order-7 col-span-4",
+  observability: "order-5 col-span-4",
+};
+
 /** Stable keys per row position, so switching tabs morphs text in place. */
 const STACK_ROW_KEYS = Array.from(
   { length: Math.max(...techCategories.map((cat) => cat.items.length)) },
@@ -275,11 +289,12 @@ export default function GitHubStack() {
 
         {/* Right: category tabs + numbered index */}
         <motion.div {...fadeUp}>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 border-onsheet/15 border-b">
+          <div className="grid grid-cols-12 sm:flex sm:flex-wrap sm:gap-x-6 sm:gap-y-2 sm:border-onsheet/15 sm:border-b">
             {techCategories.map((category) => (
               <button
                 className={cn(
-                  "type-label relative pb-3 transition-colors",
+                  "type-label relative border-onsheet/15 border-b py-3 text-left tracking-[0.1em] transition-colors sm:order-none sm:border-b-0 sm:pt-0 sm:tracking-[0.18em]",
+                  MOBILE_TAB_CLASS[category.id],
                   activeTab === category.id
                     ? "text-onsheet"
                     : "text-onsheet/40 hover:text-onsheet/70"
@@ -301,8 +316,12 @@ export default function GitHubStack() {
             ))}
           </div>
 
-          {/* Rows stay put across tabs; only the names morph. */}
-          <ol className="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
+          {/*
+            Rows stay put across tabs; only the names morph. The list is
+            sized for the longest category, so switching tabs never moves
+            the content below.
+          */}
+          <ol className="grid min-h-[calc(8*(3.25rem+1px))] grid-cols-1 content-start gap-x-10 sm:min-h-[calc(4*(3.25rem+1px))] sm:grid-cols-2">
             <AnimatePresence initial={false}>
               {activeCategory?.items.map((tech, index) => (
                 <motion.li
