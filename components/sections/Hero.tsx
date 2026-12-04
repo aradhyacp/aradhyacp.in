@@ -139,25 +139,15 @@ export default function Hero() {
         initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
         transition={{ delay: 0.7, duration: 0.7 }}
       >
-        {/* A fixed 2×2 grid on phones; a single row from sm up */}
-        <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+        {/* Two by two on phones, each pill only as wide as its label; one row from sm up */}
+        <div className="grid grid-cols-[repeat(2,max-content)] justify-items-start gap-3 sm:flex sm:flex-wrap">
+          <ArrowPill href="https://github.com/aradhyacp" label="GitHub" />
           <ArrowPill
-            className="justify-center sm:justify-start"
-            href="https://github.com/aradhyacp"
-            label="GitHub"
-          />
-          <ArrowPill
-            className="justify-center sm:justify-start"
             href="https://linkedin.com/in/tejpal-aradhya-c-p"
             label="LinkedIn"
           />
+          <ArrowPill href="mailto:boss@aradhyacp.in" label="Email" />
           <ArrowPill
-            className="justify-center sm:justify-start"
-            href="mailto:boss@aradhyacp.in"
-            label="Email"
-          />
-          <ArrowPill
-            className="justify-center sm:justify-start"
             href="https://github.com/aradhyacp/resume-archives/raw/refs/heads/main/Tejpal_Aradhya_CP.pdf"
             label="Resume"
           />
