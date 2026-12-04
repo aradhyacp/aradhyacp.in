@@ -30,15 +30,20 @@ const PILE = [
  * covers is turned aside into a loose pile, its printed text fading out so
  * it can't peek out from under the new stamp. Scrolling back up reverses it.
  *
- * `stageRef` is the full-screen stage; each `[data-stack-card]` inside it
+ * `pinRef` is what stays on screen while pinned (defaults to the stage);
+ * `stageRef` is the stamp stage; each `[data-stack-card]` inside it
  * is one stamp, all stacked in the same grid cell by CSS.
  */
-export function useStampStack(stageRef: RefObject<HTMLElement | null>) {
+export function useStampStack(
+  stageRef: RefObject<HTMLElement | null>,
+  pinRef?: RefObject<HTMLElement | null>
+) {
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) {
       return;
     }
+    const pinned = pinRef?.current ?? stage;
     gsap.registerPlugin(ScrollTrigger);
 
     const mm = gsap.matchMedia();
@@ -57,7 +62,7 @@ export function useStampStack(stageRef: RefObject<HTMLElement | null>) {
           pin: true,
           scrub: 0.6,
           start: "top top",
-          trigger: stage,
+          trigger: pinned,
         },
       });
 
@@ -84,5 +89,5 @@ export function useStampStack(stageRef: RefObject<HTMLElement | null>) {
     });
 
     return () => mm.revert();
-  }, [stageRef]);
+  }, [pinRef, stageRef]);
 }

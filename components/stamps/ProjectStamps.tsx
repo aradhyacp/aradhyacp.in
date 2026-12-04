@@ -27,6 +27,7 @@ import {
   type CSSProperties,
   type KeyboardEvent,
   type MouseEvent,
+  type RefObject,
   useCallback,
   useEffect,
   useRef,
@@ -352,8 +353,11 @@ function StampModal({
  * stub, then the stamp grows into a dialog with the full details.
  */
 export default function ProjectStamps({
+  pinRef,
   projects,
 }: {
+  /** Phones: the full-screen block to pin (header + stamps). Defaults to the stamp stage. */
+  pinRef?: RefObject<HTMLElement | null>;
   projects: StampProject[];
 }) {
   const reducedMotion = useReducedMotion();
@@ -361,7 +365,7 @@ export default function ProjectStamps({
   const [open, setOpen] = useState<string | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  useStampStack(stageRef);
+  useStampStack(stageRef, pinRef);
   const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -407,7 +411,7 @@ export default function ProjectStamps({
             stamps share one grid cell; the rest wait below the screen.
           */}
           <div
-            className="max-sm:motion-safe:flex max-sm:motion-safe:h-[100svh] max-sm:motion-safe:items-center max-sm:motion-safe:justify-center max-sm:motion-safe:overflow-y-clip"
+            className="max-sm:motion-safe:flex max-sm:motion-safe:h-full max-sm:motion-safe:items-center max-sm:motion-safe:justify-center max-sm:motion-safe:overflow-y-clip"
             ref={stageRef}
           >
             <ul className="mx-auto grid max-w-7xl grid-cols-1 justify-items-center gap-y-12 max-sm:motion-safe:w-full sm:grid-cols-2 sm:gap-x-8 lg:flex lg:justify-center lg:gap-8 lg:pb-8 max-sm:motion-safe:*:[grid-area:1/1]">
@@ -416,7 +420,7 @@ export default function ProjectStamps({
                 const isOpen = open === project.name;
                 return (
                   <li
-                    className="w-full max-w-[320px] [transform:rotate(var(--turn))] max-sm:motion-safe:pointer-events-none lg:w-[min(300px,21vw)] lg:[transform:translateY(var(--arc-y))_rotate(var(--arc-r))]"
+                    className="w-full max-w-[320px] [transform:rotate(var(--turn))] max-sm:motion-safe:pointer-events-none max-sm:motion-safe:w-[min(100%,calc((100svh-16rem)*0.66))] lg:w-[min(300px,21vw)] lg:[transform:translateY(var(--arc-y))_rotate(var(--arc-r))]"
                     key={project.name}
                     style={slotStyle(index, projects.length, project.ink)}
                   >
