@@ -416,11 +416,20 @@ export default function ProjectStamps({
                 const isOpen = open === project.name;
                 return (
                   <li
-                    className="w-full max-w-[320px] [transform:rotate(var(--turn))] lg:w-[min(300px,21vw)] lg:[transform:translateY(var(--arc-y))_rotate(var(--arc-r))]"
+                    className="w-full max-w-[320px] [transform:rotate(var(--turn))] max-sm:motion-safe:pointer-events-none lg:w-[min(300px,21vw)] lg:[transform:translateY(var(--arc-y))_rotate(var(--arc-r))]"
                     key={project.name}
                     style={slotStyle(index, projects.length, project.ink)}
                   >
-                    <div data-stack-card>
+                    {/*
+                      Phones: every slot shares one grid cell and only this
+                      card moves, so the slot itself lets taps through and
+                      the card takes them; otherwise the last slot's empty
+                      box would cover the stamp on screen.
+                    */}
+                    <div
+                      className="max-sm:motion-safe:pointer-events-auto"
+                      data-stack-card
+                    >
                       <Tooltip open={isOpen || isTearing ? false : undefined}>
                         <TooltipTrigger asChild>
                           <button
