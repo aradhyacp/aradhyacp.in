@@ -287,7 +287,7 @@ function Kpis({ active, contrib }: { active: boolean; contrib: Contribution }) {
       <KpiTile
         caption="on GitHub"
         className="col-span-2 sm:col-span-1"
-        icon={<Star aria-hidden="true" className="h-3.5 w-3.5 fill-current" />}
+        icon={<Star aria-hidden="true" className="h-3.5 w-3.5" />}
         label="Stars"
         on={active}
         value={compact.format(contrib.stars).toLowerCase()}

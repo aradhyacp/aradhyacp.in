@@ -115,7 +115,7 @@ export default function KpiTile({
       )}
     >
       <p className="flex items-center gap-1.5 text-sm text-white/60">
-        {icon ? <span className="text-[#e3b341]">{icon}</span> : null}
+        {icon ? <span className="text-white">{icon}</span> : null}
         {label}
       </p>
       <div className="mt-3 mb-2">
