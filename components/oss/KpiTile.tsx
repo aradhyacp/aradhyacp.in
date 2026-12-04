@@ -1,3 +1,6 @@
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
 /** 5×7 dot-matrix glyphs. "#" is a lit dot. */
 const GLYPHS: Record<string, readonly string[]> = {
   ".": ["", "", "", "", "", "", "#"],
@@ -50,7 +53,11 @@ const layout = (text: string) => {
   return { dots, width: Math.max(1, col - 1) * PITCH };
 };
 
-/** A number drawn in round dots. Dots light up left to right when `on`. */
+/**
+ * A number drawn in round dots. Dots light up left to right when `on`.
+ * The height is fixed, so every figure uses the same dot size; long
+ * figures grow wider and only shrink if the tile is too narrow.
+ */
 function DotNumber({ on, value }: { on: boolean; value: string }) {
   const { dots, width } = layout(value);
   return (
@@ -82,6 +89,9 @@ function DotNumber({ on, value }: { on: boolean; value: string }) {
 interface KpiTileProps {
   /** One short line under the number. */
   caption: string;
+  className?: string;
+  /** Small mark shown before the label. */
+  icon?: ReactNode;
   label: string;
   /** Lights the dots; they fade in left to right when this turns on. */
   on: boolean;
@@ -89,10 +99,25 @@ interface KpiTileProps {
 }
 
 /** A single figure: what it is, the number in dots, and one line of context. */
-export default function KpiTile({ caption, label, on, value }: KpiTileProps) {
+export default function KpiTile({
+  caption,
+  className,
+  icon,
+  label,
+  on,
+  value,
+}: KpiTileProps) {
   return (
-    <div className="min-w-0 overflow-hidden rounded-2xl bg-[#0b0e0c] px-4 py-4 text-white">
-      <p className="text-sm text-white/60">{label}</p>
+    <div
+      className={cn(
+        "min-w-0 overflow-hidden rounded-2xl bg-[#0b0e0c] px-4 py-4 text-white",
+        className
+      )}
+    >
+      <p className="flex items-center gap-1.5 text-sm text-white/60">
+        {icon ? <span className="text-[#e3b341]">{icon}</span> : null}
+        {label}
+      </p>
       <div className="mt-3 mb-2">
         <DotNumber on={on} value={value} />
       </div>
