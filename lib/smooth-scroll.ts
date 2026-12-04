@@ -6,6 +6,8 @@ import type Lenis from "lenis";
  */
 let instance: Lenis | null = null;
 let locks = 0;
+/** A scroll asked for while an overlay held the lock; it runs on release. */
+let pending: (() => void) | null = null;
 
 export function setLenis(lenis: Lenis | null): void {
   instance = lenis;
@@ -14,8 +16,16 @@ export function setLenis(lenis: Lenis | null): void {
   }
 }
 
-/** Scrolls to an element, smoothly when Lenis is running. */
+/**
+ * Scrolls to an element, smoothly when Lenis is running. Called while an
+ * overlay (the ⌘K menu) holds the scroll lock, it waits until the lock is
+ * released, since a stopped Lenis ignores scrollTo.
+ */
 export function scrollToElement(element: HTMLElement): void {
+  if (locks > 0) {
+    pending = () => scrollToElement(element);
+    return;
+  }
   if (instance) {
     instance.scrollTo(element);
     return;
@@ -48,12 +58,19 @@ export function lockScroll(): () => void {
     if (locks === 0) {
       root.style.removeProperty("overflow");
       instance?.start();
+      const run = pending;
+      pending = null;
+      run?.();
     }
   };
 }
 
 /** Scrolls back to the top of the page, smoothly when Lenis is running. */
 export function scrollToTop(): void {
+  if (locks > 0) {
+    pending = scrollToTop;
+    return;
+  }
   if (instance) {
     instance.scrollTo(0);
     return;
