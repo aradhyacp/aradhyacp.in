@@ -10,6 +10,17 @@ const fadeUp = {
   whileInView: { opacity: 1, y: 0 },
 };
 
+/** Tools used during the internship. */
+const STACK = [
+  "Next.js",
+  "Node.js",
+  "TypeScript",
+  "Payload CMS",
+  "PostgreSQL",
+  "PostHog",
+  "Vercel Chat SDK",
+] as const;
+
 export default function Experience() {
   const RaisonLogo = () => (
     <svg
@@ -193,10 +204,20 @@ export default function Experience() {
                 <div className="hairline flex-1" />
               </div>
 
-              <p className="type-label text-onsheet/60">
-                [Next.js · Node.js · TypeScript · Payload CMS · PostgreSQL ·
-                PostHog · Vercel Chat SDK]
-              </p>
+              <ul className="grid grid-cols-2 gap-x-8 border-onsheet/15 border-t">
+                {STACK.map((tech) => (
+                  <li
+                    className="flex items-center gap-3 border-onsheet/15 border-b py-3 text-onsheet/85"
+                    key={tech}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 shrink-0 bg-signal"
+                    />
+                    {tech}
+                  </li>
+                ))}
+              </ul>
             </div>
           </motion.div>
         </div>
