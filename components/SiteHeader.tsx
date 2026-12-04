@@ -134,7 +134,7 @@ export default function SiteHeader() {
         </ul>
       </nav>
 
-      {/* Right: search, theme, resume, GitHub */}
+      {/* Right: search, theme, resume, GitHub (not on phones) */}
       <div className="pointer-events-auto flex items-center gap-2">
         <button
           aria-keyshortcuts="Meta+K Control+K"
@@ -178,8 +178,9 @@ export default function SiteHeader() {
         >
           Resume
         </a>
+        {/* Hidden on phones to keep the header uncluttered */}
         <a
-          className={solidButton}
+          className={`${solidButton} max-sm:hidden`}
           href={LINKS.github}
           rel="noopener noreferrer"
           target="_blank"
