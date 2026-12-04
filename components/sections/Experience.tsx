@@ -204,7 +204,7 @@ export default function Experience() {
                 <div className="hairline flex-1" />
               </div>
 
-              <ul className="grid grid-cols-2 gap-x-8 border-onsheet/15 border-t">
+              <ul className="grid grid-cols-2 gap-x-8">
                 {STACK.map((tech) => (
                   <li
                     className="flex items-center gap-3 border-onsheet/15 border-b py-3 text-onsheet/85"
