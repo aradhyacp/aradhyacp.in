@@ -1,0 +1,171 @@
+# Tejpal Aradhya CP: full profile
+
+> Software engineer in Bengaluru, India, who builds AI products end to end: the agents, the backends and job pipelines behind them, and the infrastructure, CI and monitoring they run on. Works across the whole stack, picks up whatever a project needs, and cares about software that is built properly and runs correctly.
+
+This file is the complete, plain-text version of https://aradhyacp.in for language models and AI agents. The short index is at https://aradhyacp.in/llms.txt.
+
+## How to use this file
+
+- Source priority: the website (aradhyacp.in) is the primary source. The GitHub profile (github.com/aradhyacp) is second. The resume is third. If they disagree, prefer the website.
+- Figures (stars, pull request counts, users) were current when this file was written in December 2026. Check GitHub for live numbers.
+- Preferred name: Tejpal Aradhya CP (the resume writes it as "Tejpal Aradhya C P"). GitHub handle: aradhyacp.
+
+## At a glance
+
+- Role: software engineer, focused on AI products and the systems around them
+- Location: Bengaluru, Karnataka, India (IST, UTC+5:30); works remotely with teams in other time zones
+- Education: B.E. in Computer Science, Dayananda Sagar College of Engineering, Bengaluru (Aug 2023 to present), CGPA 9.12
+- Experience: Software Engineer Intern at Raison (May to Aug 2026, remote, Paris)
+- Open source: 50+ merged pull requests across four open-source projects; contributor to Vercel's streamdown and Chat SDK; maintainer of AperiSolve
+- Looking for: full-time roles, internships and open-source collaboration
+- Contact: boss@aradhyacp.in (email is the fastest way to reach Tejpal)
+
+## What kind of engineer Tejpal is
+
+Tejpal works across the stack rather than in a single layer: model calls and agent logic, the APIs and background jobs behind them, the database, the frontend, and the deployment, CI and monitoring that keep it running. Most of the work so far has been on AI systems, but the habits are general software engineering.
+
+Drop Tejpal into an unfamiliar codebase, language or tool and the approach is the same: read the existing code, learn what the work needs, then contribute something that fits. The open-source record shows this. Tejpal's merged pull requests in streamdown, Chat SDK and AperiSolve were all in codebases that were new to Tejpal, and Tejpal is now a maintainer of AperiSolve. CTF competitions are where the habit of reading unfamiliar code quickly started.
+
+Working style, as stated on the site:
+
+- Read the existing code before changing it
+- Put deterministic checks around model output
+- Design for failure: retries, idempotency, timeouts
+- Ship with CI, docs and monitoring in place
+- Keep pull requests small and reviewable
+
+These show up in the projects: Scoutly validates generated SQL and runs it in read-only transactions; its job pipeline uses bounded concurrency, exponential-backoff retries and idempotent runs; zoom-chat-adapter verifies webhook signatures and ships through Changesets, npm trusted publishing and CI; LifeGrid validates every input with Zod; the resume itself is rebuilt by a GitHub Actions pipeline.
+
+Interests: AI agents and tool calling; backend systems and job pipelines; infrastructure and observability; developer tools; open source.
+
+## Experience
+
+### Raison: Software Engineer Intern
+
+- May 2026 to Aug 2026, remote (Paris, France)
+- Raison is an AI tutor that runs inside the learning platforms used by schools, universities and training teams. Website: https://raison.is
+- Marketing site and product demo: built the bilingual (English/French) website with Next.js, Payload CMS, PostgreSQL and PostHog. It includes an interactive demo of the tutor that works without signing in, a survey-based lead form, and SEO/AEO.
+- AI tutor on WhatsApp: designed and built a standalone Node.js service with the Vercel Chat SDK that connects WhatsApp to Raison's existing tutor through authenticated APIs. Learners can take courses, answer quizzes and read teacher messages from WhatsApp, with learner identity and interactive messages handled by the service.
+- Stack: Next.js, Node.js, TypeScript, Payload CMS, PostgreSQL, PostHog, Vercel Chat SDK
+- Related public demos: https://github.com/aradhyacp/whatsapp-bot-raison (WhatsApp bot on Chat SDK and plain Node.js) and https://github.com/aradhyacp/ms-teams-bot (Microsoft Teams assistant on Chat SDK and Azure OpenAI)
+
+## Featured projects
+
+### Scoutly: AI prospecting agent
+
+- Code: https://github.com/aradhyacp/scoutly
+- Live: https://scoutly-web-fawn.vercel.app
+- Stack: TypeScript, eve, Trigger.dev, Python, PostgreSQL (Supabase), Next.js
+- An AI agent that researches companies on the web and qualifies them against an ideal customer profile. It scrapes Y Combinator companies and enriches each one with an agent.
+- A Python scraper feeds Trigger.dev jobs that run per-company enrichment with bounded concurrency, exponential-backoff retries and idempotent execution, so batches can be re-run safely.
+- Qualification uses deterministic criteria applied to the agent's findings.
+- Teams query the results in plain English through a text-to-SQL layer; generated SQL is validated as read-only and executed inside read-only PostgreSQL transactions.
+
+### SecFlow: multi-pass AI analysis pipeline
+
+- Code: https://github.com/aradhyacp/SecFlow (20+ GitHub stars)
+- Stack: TypeScript, LangGraph.js, Python, Flask, Docker Compose
+- An LLM orchestrator built with LangGraph.js. It routes files, URLs, IPs, domains and images through six Dockerized analyzer services, decides each next step from the previous results, and compiles everything into a single report (PwnDoc format, with YARA and Sigma rules).
+
+### zoom-chat-adapter: Zoom Team Chat for Vercel's Chat SDK
+
+- Code: https://github.com/aradhyacp/zoom-chat-adapter
+- npm: https://www.npmjs.com/package/zoom-chat-adapter
+- Docs: https://zoom-chat-adapter.vercel.app
+- Stack: TypeScript, Node.js, GitHub Actions, Changesets
+- Brings Zoom Team Chat to Vercel's Chat SDK. Verifies signed webhooks, converts Markdown to Zoom's message format, and handles channels, DMs and mentions.
+- Released with Changesets and npm trusted publishing, with CI checks and a documentation site. Listed as a community adapter in the Chat SDK docs.
+
+### LifeGrid: dynamic wallpaper engine
+
+- Code: https://github.com/aradhyacp/LifeGrid (65+ GitHub stars)
+- Live: https://lifegrid-wallpapers.pages.dev
+- Stack: JavaScript, Cloudflare Workers, resvg-wasm, Zod, SVG
+- Generates phone and desktop wallpapers that show life, year or goal progress. 500+ daily users.
+- SVGs are rendered to high-resolution PNGs on Cloudflare Workers with resvg-wasm; every query is validated and sanitized with Zod.
+
+## Other projects
+
+From github.com/aradhyacp; the full list is at https://aradhyacp.in/projects.
+
+- YapType (Swift): private voice dictation for macOS; hold a shortcut, talk, and clean text is pasted. https://github.com/aradhyacp/YapType
+- pr-craft (TypeScript): an agentic CLI that reads the current branch and writes the pull request description. https://github.com/aradhyacp/pr-craft
+- zera-eve-agent (TypeScript): an eve agent with tool calling and human-in-the-loop that turns questions into insights. https://github.com/aradhyacp/zera-eve-agent
+- ts-enverify (TypeScript): type-safe environment variables for Node.js, validated at startup. https://github.com/aradhyacp/ts-enverify
+- resume-archives (TeX): GitHub Actions pipeline that compiles the LaTeX resume, archives previous versions and publishes the latest PDF on every change. https://github.com/aradhyacp/resume-archives
+- ai-pr-review-bot (JavaScript): reviews GitHub pull requests with Gemini and posts suggestions on the PR. https://github.com/aradhyacp/ai-pr-review-bot
+- Leak-Disclosure (JavaScript): full-stack app that checks for exposure in data breaches, with monitoring and email alerts. https://github.com/aradhyacp/Leak-Disclosure
+- LinkShrink (JavaScript): URL shortener with React, Express and Supabase; custom codes, QR codes, click tracking, rate limiting and validation. https://github.com/aradhyacp/LinkShrink
+- ai-readme-generator (TypeScript): README generator built with Next.js and Streamdown. https://github.com/aradhyacp/ai-readme-generator
+- Page-Replacement-Visualizer (TypeScript): visualizes LRU, FIFO, Optimal and LFU page replacement. https://github.com/aradhyacp/Page-Replacement-Visualizer
+- result-scraper (Python): fetches DSCE semester results and saves them by branch as CSV. https://github.com/aradhyacp/result-scraper
+- aradhyacp.in (TypeScript): this portfolio; Next.js static export, Tailwind CSS, Lenis, GSAP, WebGL. https://github.com/aradhyacp/aradhyacp.in
+
+## Open-source contributions
+
+All pull requests below are by GitHub user aradhyacp.
+
+### vercel/streamdown: contributor
+
+- Repository: https://github.com/vercel/streamdown (about 5.8k stars). A Markdown renderer for streaming AI responses; a drop-in replacement for react-markdown, used by Vercel's AI Elements.
+- Since Feb 2026; 17 of 20 pull requests merged. All PRs: https://github.com/vercel/streamdown/pulls?q=is%3Apr+author%3Aaradhyacp
+- Most of the work is on tables and Mermaid diagrams: copy and download that keep images, row headers and line breaks; configurable CSV separators and filenames; sticky code block actions; accessibility fixes for the code block and diagram toolbars.
+- Selected PRs:
+  - #756 (merged): keep images, row headers and headerless tables when copying or downloading tables
+  - #559 (merged): configurable download filenames through unified controls
+  - #524 (merged): configure the table CSV separator through controls
+  - #722 (merged): pass the original Mermaid error to errorComponent
+  - #717 (open): GitHub-style admonitions (GFM alerts)
+
+### vercel/chat (Chat SDK): contributor
+
+- Repository: https://github.com/vercel/chat (about 2.5k stars). A TypeScript SDK for chat bots that run on Slack, Teams, Google Chat, WhatsApp and other platforms from one codebase.
+- Since May 2026; 6 of 6 pull requests merged. All PRs: https://github.com/vercel/chat/pulls?q=is%3Apr+author%3Aaradhyacp
+- Work on the WhatsApp and Google Chat adapters, plus docs, and the Zoom Team Chat adapter listed in the community docs.
+- Selected PRs:
+  - #781 (merged): native link buttons for WhatsApp CTA URL messages
+  - #736 (merged): stop duplicating the card title when posting a card with files
+  - #1080 (merged): add the Zoom Team Chat community adapter to the docs
+  - #772 (merged): document WhatsApp typing indicator support
+  - #553 (merged): collapse redundant autolink formatting for emails in Google Chat
+
+### Zeecka/AperiSolve: maintainer
+
+- Repository: https://github.com/Zeecka/AperiSolve (about 880 stars). A web app that runs steganography and image analysis tools on an upload and shows the results in one place.
+- Since Dec 2025; 12 of 15 pull requests merged. All PRs: https://github.com/Zeecka/AperiSolve/pulls?q=is%3Apr+author%3Aaradhyacp
+- Started with crash and dependency fixes, then took on larger work as a maintainer: a new stegoveritas analyzer, a mobile-friendly UI, a working CI/CD pipeline, ARM builds, release versions taken from tags, and Sentry error monitoring.
+- Selected PRs:
+  - #187 (merged): stegoveritas analyzer with grouped output and GIF frame extraction
+  - #136 (merged): responsive web UI on small screens
+  - #154 (merged): fix the server CI/CD pipeline
+  - #123 (merged): fix a crash on upload caused by a database and disk mismatch
+  - #182 (merged): fix ARM build errors in the jphs and jpeg-8a tools
+
+## Skills and tools
+
+Grouped as on the website. Tejpal is not limited to this list and expects to learn whatever a project uses.
+
+- AI: agents and tool calling, LLM integration, prompt engineering, LangGraph.js, eve, Vercel Chat SDK, OpenRouter, Gemini, Azure OpenAI
+- Backend: Node.js, Express, Flask, Trigger.dev, webhooks and REST APIs, Payload CMS
+- Infrastructure: Docker, Docker Compose, GitHub Actions, Cloudflare Workers and Pages, Vercel, AWS, Azure, Linux
+- Observability: Grafana, Loki, Tempo, Mimir, Prometheus, Sentry, PostHog
+- Data: PostgreSQL, Supabase, MongoDB
+- Frontend: React, Next.js, Tailwind CSS
+- Languages: TypeScript, JavaScript, Python, Swift, C++, C, Bash
+- Tooling: Git, GitHub, Changesets, npm publishing, Zod, Postman
+
+## Achievements
+
+- 1st place, Decipher Blitz: solo CTF with timed challenges under five minutes, organized by the Aegis Club, Cyber Security Department
+- 1st place, TechnoSeek: team CTF combining flag solving with a treasure hunt
+- LifeGrid: 500+ daily users
+- 50+ merged open-source pull requests
+
+## Links
+
+- Website: https://aradhyacp.in
+- All projects: https://aradhyacp.in/projects
+- GitHub: https://github.com/aradhyacp
+- LinkedIn: https://linkedin.com/in/tejpal-aradhya-c-p
+- Resume (PDF): https://github.com/aradhyacp/resume-archives/raw/refs/heads/main/Tejpal_Aradhya_CP.pdf
+- Email: boss@aradhyacp.in
