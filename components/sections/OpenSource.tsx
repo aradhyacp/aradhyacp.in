@@ -360,14 +360,16 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
         </span>
       </button>
 
-      {/* Open state; a fixed min width on wide screens stops reflow while it grows */}
+      {/* Open state. On desktop every panel keeps the width it has when open
+          (the row minus the two closed cards and gaps), so text never rewraps
+          while the panel grows and the row height stays constant. */}
       <div
         aria-hidden={!active}
         className={cn(
-          "relative flex h-full min-w-0 flex-col p-6 transition-opacity md:p-8 2xl:min-w-[1100px]",
+          "relative flex h-full min-w-0 flex-col p-6 transition-opacity md:p-8 lg:min-w-[calc(100cqw-216px)]",
           active
             ? "opacity-100 delay-200 duration-500"
-            : "pointer-events-none absolute inset-0 opacity-0 duration-150 max-lg:hidden"
+            : "pointer-events-none opacity-0 duration-150 max-lg:hidden"
         )}
       >
         <div className="flex items-start justify-between gap-6">
@@ -472,7 +474,7 @@ export default function OpenSource() {
 
       <motion.div
         {...fadeUp}
-        className="flex flex-col gap-3 lg:min-h-[600px] lg:flex-row"
+        className="flex flex-col gap-3 [container-type:inline-size] lg:min-h-[600px] lg:flex-row"
       >
         {contributions.map((contrib, index) => (
           <Panel
