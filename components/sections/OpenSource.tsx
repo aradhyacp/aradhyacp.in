@@ -1,7 +1,7 @@
 "use client";
 
 import { IconBrandGithub } from "@tabler/icons-react";
-import { ArrowUpRight, GitMerge, GitPullRequest } from "lucide-react";
+import { ArrowUpRight, GitMerge, GitPullRequest, Star } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import { type ReactNode, useCallback, useState } from "react";
@@ -282,9 +282,13 @@ const PrRow = ({
 
 function Kpis({ active, contrib }: { active: boolean; contrib: Contribution }) {
   return (
-    <div className="grid grid-cols-3 gap-3">
+    // Phones: stars span the full width (the longest figure), the other two
+    // share the row below. From sm up, three across.
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
       <KpiTile
         caption="on GitHub"
+        className="col-span-2 sm:col-span-1"
+        icon={<Star aria-hidden="true" className="h-3.5 w-3.5" />}
         label="Stars"
         on={active}
         value={compact.format(contrib.stars).toLowerCase()}
@@ -353,8 +357,8 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
         tabIndex={active ? -1 : 0}
         type="button"
       >
-        <span className="flex w-full items-center justify-between gap-3 font-mono text-onsheet/50 text-xs">
-          {number(index)}
+        <span className="flex items-center justify-between gap-3 font-mono text-onsheet/50 text-xs lg:w-full">
+          <span className="max-lg:hidden">{number(index)}</span>
           <span className="text-onsheet/70">{contrib.mark}</span>
         </span>
         <span className="font-medium text-xl tracking-tight max-lg:order-first lg:rotate-180 lg:text-2xl lg:[writing-mode:vertical-rl]">
@@ -362,20 +366,27 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
         </span>
       </button>
 
-      {/* Open state; a fixed min width on wide screens stops reflow while it grows */}
+      {/* Open state. On desktop every panel keeps the width it has when open
+          (the row minus the two closed cards and gaps), so text never rewraps
+          while the panel grows and the row height stays constant. */}
       <div
         className={cn(
-          "relative flex h-full min-w-0 flex-col p-6 transition-opacity md:p-8 2xl:min-w-[1100px]",
+          "relative flex h-full min-w-0 flex-col p-6 transition-opacity md:p-8 lg:min-w-[calc(100cqw-216px)]",
           active
             ? "opacity-100 delay-200 duration-500"
-            : "pointer-events-none absolute inset-0 opacity-0 duration-150 max-lg:hidden"
+            : "pointer-events-none opacity-0 duration-150 max-lg:hidden"
         )}
       >
         <div className="flex items-start justify-between gap-6">
           <div className="min-w-0">
             <p className="font-mono text-sm text-white/85">
-              {number(index)} · {contrib.org} · {contrib.role} ·{" "}
-              {contrib.language} · {contrib.forks} forks
+              {/* Phones get the short version */}
+              <span className="max-md:hidden">{number(index)} · </span>
+              {contrib.org} · {contrib.role}
+              <span className="max-md:hidden">
+                {" "}
+                · {contrib.language} · {contrib.forks} forks
+              </span>
             </p>
             <h3 className="mt-2 font-medium text-4xl tracking-[-0.03em] xl:text-5xl">
               {/* The morph is empty while closed, so keep the name as text */}
@@ -483,7 +494,7 @@ export default function OpenSource() {
 
       <motion.div
         {...fadeUp}
-        className="flex flex-col gap-3 lg:min-h-[600px] lg:flex-row"
+        className="flex flex-col gap-3 [container-type:inline-size] lg:min-h-[600px] lg:flex-row"
       >
         {contributions.map((contrib, index) => (
           <Panel

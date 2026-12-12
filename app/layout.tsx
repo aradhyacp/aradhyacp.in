@@ -57,7 +57,10 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   icons: {
     apple: [{ url: "/pfp.webp" }],
-    icon: [{ url: "/pfp.ico" }],
+    icon: [
+      { sizes: "any", url: "/favicon.ico" },
+      { type: "image/png", url: "/favicon.png" },
+    ],
   },
   keywords: [
     "Aradhya CP",

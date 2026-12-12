@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { useRef } from "react";
 import ProjectStamps, {
   type StampProject,
 } from "@/components/stamps/ProjectStamps";
@@ -75,6 +76,7 @@ const fadeUp = {
 };
 
 export default function Projects() {
+  const pinRef = useRef<HTMLDivElement>(null);
   return (
     <section
       aria-labelledby="projects-heading"
@@ -88,12 +90,29 @@ export default function Projects() {
         {...fadeUp}
         className="type-statement -mt-8 mb-16 max-w-2xl text-xl md:mb-20 md:text-2xl"
       >
-        Selected projects. Open a stamp for the details.
-      </motion.p>
+        <SectionHeader
+          className="max-sm:motion-safe:mb-3"
+          wordmark="Projects"
+        />
 
-      <motion.div {...fadeUp}>
-        <ProjectStamps projects={projects} />
-      </motion.div>
+        <motion.p
+          {...fadeUp}
+          className="type-statement -mt-8 mb-16 max-w-2xl text-xl max-sm:motion-safe:mt-0 max-sm:motion-safe:mb-4 md:mb-20 md:text-2xl"
+        >
+          Selected projects. Open a stamp for the details.
+        </motion.p>
+
+        {/* Opacity only: a transform here would break the phone pin */}
+        <motion.div
+          className="max-sm:motion-safe:min-h-0 max-sm:motion-safe:flex-1"
+          initial={{ opacity: 0 }}
+          transition={{ duration: 0.7 }}
+          viewport={{ margin: "-100px", once: true }}
+          whileInView={{ opacity: 1 }}
+        >
+          <ProjectStamps pinRef={pinRef} projects={projects} />
+        </motion.div>
+      </div>
 
       <motion.div {...fadeUp} className="mt-16 flex justify-center">
         <ArrowPill

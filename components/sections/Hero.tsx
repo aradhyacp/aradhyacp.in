@@ -144,7 +144,8 @@ export default function Hero() {
         initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
         transition={{ delay: 0.7, duration: 0.7 }}
       >
-        <div className="flex flex-wrap gap-3">
+        {/* Two by two on phones, each pill only as wide as its label; one row from sm up */}
+        <div className="grid grid-cols-[repeat(2,max-content)] justify-items-start gap-3 sm:flex sm:flex-wrap">
           <ArrowPill href="https://github.com/aradhyacp" label="GitHub" />
           <ArrowPill
             href="https://linkedin.com/in/tejpal-aradhya-c-p"
