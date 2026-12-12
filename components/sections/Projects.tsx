@@ -77,11 +77,12 @@ const fadeUp = {
 export default function Projects() {
   return (
     <section
+      aria-labelledby="projects-heading"
       className="relative bg-sheet px-6 py-24 text-onsheet md:px-12 lg:px-20"
       data-zone="sheet"
       id="projects"
     >
-      <SectionHeader wordmark="Projects" />
+      <SectionHeader id="projects-heading" wordmark="Projects" />
 
       <motion.p
         {...fadeUp}

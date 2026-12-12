@@ -132,7 +132,11 @@ function StampFace({
         layoutId={`art-${project.name}`}
         transition={{ duration: 0.5, ease: EASE }}
       >
-        <StampArt ink={project.ink} seed={project.seed} />
+        <StampArt
+          ink={project.ink}
+          label={`Halftone artwork for ${project.name}`}
+          seed={project.seed}
+        />
       </motion.span>
       <span className="mt-[6%] flex items-end justify-between gap-3 text-[var(--ink)]">
         <span className="min-w-0 font-serif text-[11cqi] italic leading-[0.95]">
@@ -249,7 +253,11 @@ function StampModal({
             layoutId={`art-${project.name}`}
             transition={{ duration: 0.5, ease: EASE }}
           >
-            <StampArt ink={project.ink} seed={project.seed} />
+            <StampArt
+              ink={project.ink}
+              label={`Halftone artwork for ${project.name}`}
+              seed={project.seed}
+            />
           </motion.div>
 
           <motion.div

@@ -27,6 +27,7 @@ const LINK_ROW = [
 export default function Contact() {
   return (
     <section
+      aria-labelledby="contact-heading"
       className="relative isolate flex min-h-[86vh] flex-col overflow-hidden bg-[#111214] text-[#f1f2ec]"
       id="contact"
     >
@@ -44,6 +45,7 @@ export default function Contact() {
         <motion.h2
           {...reveal(0)}
           className="font-normal font-sans text-[clamp(3.25rem,9vw,8rem)] leading-[0.95] tracking-[-0.045em]"
+          id="contact-heading"
         >
           Get in touch
         </motion.h2>

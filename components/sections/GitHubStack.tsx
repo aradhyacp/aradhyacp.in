@@ -176,11 +176,12 @@ export default function GitHubStack() {
 
   return (
     <section
+      aria-labelledby="stack-heading"
       className="relative bg-sheet px-6 py-24 text-onsheet md:px-12 lg:px-20"
       data-zone="sheet"
       id="stack"
     >
-      <SectionHeader wordmark="GitHub" />
+      <SectionHeader id="stack-heading" wordmark="GitHub" />
 
       {/* Contribution graph + commit facts filling the right side */}
       <motion.div {...fadeUp} className="mb-20 border border-onsheet/15">
@@ -206,6 +207,10 @@ export default function GitHubStack() {
             className="no-scrollbar ml-6 overflow-x-auto p-5 md:p-8"
             ref={calendarRef}
           >
+            <p className="sr-only">
+              GitHub contribution calendar for aradhyacp. Profile:
+              github.com/aradhyacp.
+            </p>
             {mounted ? (
               <GitHubCalendar
                 blockMargin={BLOCK_MARGIN}
@@ -252,9 +257,12 @@ export default function GitHubStack() {
             the dashboards that monitor it.
           </h3>
 
-          <div className="grid grid-cols-3 border-onsheet/15 border-t border-l sm:grid-cols-4">
+          <ul
+            aria-label="Technologies I use"
+            className="grid grid-cols-3 border-onsheet/15 border-t border-l sm:grid-cols-4"
+          >
             {iconGrid.map((tech) => (
-              <div
+              <li
                 className="group flex flex-col items-center gap-2 border-onsheet/15 border-r border-b p-4"
                 key={tech.name}
               >
@@ -268,9 +276,9 @@ export default function GitHubStack() {
                 <span className="font-mono text-[10px] text-onsheet/50 uppercase tracking-wider">
                   {tech.name}
                 </span>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </motion.div>
 
         {/* Right: category tabs + numbered index */}
@@ -302,7 +310,10 @@ export default function GitHubStack() {
           </div>
 
           {/* Rows stay put across tabs; only the names morph. */}
-          <ol className="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
+          <ol
+            aria-label={`${activeCategory?.label ?? "Technology"} stack`}
+            className="grid grid-cols-1 gap-x-10 sm:grid-cols-2"
+          >
             <AnimatePresence initial={false}>
               {activeCategory?.items.map((tech, index) => (
                 <motion.li

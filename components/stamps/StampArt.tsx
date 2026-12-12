@@ -163,11 +163,18 @@ const paint = (canvas: HTMLCanvasElement, seed: number, ink: string) => {
 interface StampArtProps {
   className?: string;
   ink: string;
+  /** Text alternative for the artwork. */
+  label?: string;
   seed: number;
 }
 
 /** Pixel-halftone vignette, redrawn at device resolution whenever it resizes. */
-export default function StampArt({ className, ink, seed }: StampArtProps) {
+export default function StampArt({
+  className,
+  ink,
+  label = "Halftone artwork",
+  seed,
+}: StampArtProps) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -191,11 +198,13 @@ export default function StampArt({ className, ink, seed }: StampArtProps) {
 
   return (
     <canvas
+      aria-label={label}
       className={cn(
         "block aspect-square h-auto w-full bg-[color-mix(in_srgb,var(--ink)_7%,var(--stamp-ground))]",
         className
       )}
       ref={ref}
+      role="img"
     />
   );
 }
