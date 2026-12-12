@@ -84,14 +84,17 @@ export default function Projects() {
       data-zone="sheet"
       id="projects"
     >
-      <SectionHeader id="projects-heading" wordmark="Projects" />
-
-      <motion.p
-        {...fadeUp}
-        className="type-statement -mt-8 mb-16 max-w-2xl text-xl md:mb-20 md:text-2xl"
+      {/*
+        Phones (motion allowed): the header, intro and stamps fill one
+        screen, which stays pinned while the stamps stack up.
+      */}
+      <div
+        className="max-sm:motion-safe:flex max-sm:motion-safe:h-[100svh] max-sm:motion-safe:flex-col max-sm:motion-safe:pt-20 max-sm:motion-safe:pb-6"
+        ref={pinRef}
       >
         <SectionHeader
           className="max-sm:motion-safe:mb-3"
+          id="projects-heading"
           wordmark="Projects"
         />
 
