@@ -123,13 +123,13 @@ export default function SiteFooter() {
           </button>
         </motion.div>
 
-        {/* Index + elsewhere, on one ruled line */}
+        {/* Index + elsewhere: one ruled line, or two columns on phones */}
         <motion.div
           {...rise(0.12)}
-          className="mt-10 flex flex-col gap-4 border-onsheet/15 border-y py-4 text-sm sm:flex-row sm:items-center sm:justify-between"
+          className="mt-10 grid grid-cols-2 gap-6 border-onsheet/15 border-y py-5 text-sm sm:flex sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:py-4"
         >
           <nav aria-label="Footer">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <ul className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
               {indexLinks.map((section) => (
                 <li key={section.id}>
                   <a className={linkClass} href={`/#${section.id}`}>
@@ -144,7 +144,7 @@ export default function SiteFooter() {
               </li>
             </ul>
           </nav>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <ul className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
             {elsewhere.map((link) => (
               <li key={link.label}>
                 <a className={linkClass} href={link.href} {...external}>
