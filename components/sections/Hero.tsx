@@ -52,6 +52,7 @@ export default function Hero() {
 
   return (
     <section
+      aria-labelledby="hero-heading"
       className="relative flex min-h-screen flex-col overflow-hidden bg-sheet text-onsheet"
       data-zone="sheet"
       id="hero"
@@ -72,7 +73,10 @@ export default function Hero() {
       {/* Name and one line on what I do, with the photo card on the right */}
       <div className="relative grid flex-1 items-center gap-12 px-6 py-16 md:px-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 lg:px-20">
         <div>
-          <h1 className="font-normal text-[clamp(2.75rem,6.4vw,6rem)] leading-[1.02] tracking-[-0.045em]">
+          <h1
+            className="font-normal text-[clamp(2.75rem,6.4vw,6rem)] leading-[1.02] tracking-[-0.045em]"
+            id="hero-heading"
+          >
             <motion.span {...enter(0, reducedMotion)} className="block">
               Tejpal Aradhya CP
             </motion.span>
@@ -121,8 +125,9 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Role marquee band */}
+      {/* Role marquee band; the scrolling copy is aria-hidden, so list the roles once as text */}
       <div className="border-onsheet/15 border-y">
+        <p className="sr-only">Roles: {ROLES.join(", ")}.</p>
         <Marquee
           className="py-3"
           itemClassName="type-label !text-xs text-onsheet/70"

@@ -257,6 +257,7 @@ const PrRow = ({
   return (
     <li>
       <a
+        aria-label={`${pr.state === "merged" ? "Merged" : "Open"} pull request #${pr.number} in ${contrib.repo}: ${pr.title}`}
         className="group flex items-start gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-black/15"
         href={prLink(contrib, pr)}
         rel="noopener noreferrer"
@@ -323,6 +324,7 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
   const tab = active ? 0 : -1;
   return (
     <article
+      aria-label={`${contrib.repo}, ${contrib.org} open source contribution`}
       className={cn(
         "relative min-w-0 overflow-hidden rounded-2xl transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:basis-24",
         active ? "text-white lg:grow" : "text-onsheet max-lg:h-16 lg:grow-0"
@@ -368,7 +370,6 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
           (the row minus the two closed cards and gaps), so text never rewraps
           while the panel grows and the row height stays constant. */}
       <div
-        aria-hidden={!active}
         className={cn(
           "relative flex h-full min-w-0 flex-col p-6 transition-opacity md:p-8 lg:min-w-[calc(100cqw-216px)]",
           active
@@ -388,9 +389,13 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
               </span>
             </p>
             <h3 className="mt-2 font-medium text-4xl tracking-[-0.03em] xl:text-5xl">
-              <TextMorph as="span" duration={500}>
-                {active ? contrib.repo : ""}
-              </TextMorph>
+              {/* The morph is empty while closed, so keep the name as text */}
+              <span aria-hidden="true">
+                <TextMorph as="span" duration={500}>
+                  {active ? contrib.repo : ""}
+                </TextMorph>
+              </span>
+              <span className="sr-only">{contrib.repo}</span>
             </h3>
             <p className="mt-3 line-clamp-2 max-w-2xl text-[17px] text-white leading-relaxed">
               {contrib.description}
@@ -411,7 +416,10 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
             <p className="px-3 font-mono text-sm text-white/80 uppercase tracking-[0.12em]">
               Selected pull requests
             </p>
-            <ul className="mt-2 space-y-0.5">
+            <ul
+              aria-label={`Selected pull requests in ${contrib.repo}`}
+              className="mt-2 space-y-0.5"
+            >
               {contrib.prs.map((pr) => (
                 <PrRow
                   contrib={contrib}
@@ -422,6 +430,7 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
               ))}
             </ul>
             <a
+              aria-label={`All ${contrib.total} pull requests in ${contrib.repo}`}
               className="mt-4 ml-3 inline-flex w-fit items-center gap-2 rounded-full border border-white/40 px-5 py-2.5 text-[15px] text-white transition-colors hover:border-white hover:bg-white/10"
               href={allPrsLink(contrib)}
               rel="noopener noreferrer"
@@ -437,6 +446,7 @@ function Panel({ active, contrib, index, onActivate }: PanelProps) {
 
       {/* Sits in the cut-away corner, on the page background */}
       <a
+        aria-label={`${contrib.repo} repository on GitHub`}
         className={cn(
           "group absolute right-0 bottom-0 flex h-[var(--notch-h)] w-[calc(var(--notch-w)-56px)] items-center justify-end gap-3 pr-1 text-onsheet transition-opacity duration-500",
           active ? "opacity-100 delay-300" : "pointer-events-none opacity-0"
@@ -469,10 +479,11 @@ export default function OpenSource() {
 
   return (
     <section
+      aria-labelledby="oss-heading"
       className="relative bg-sheet px-6 py-24 text-onsheet md:px-12 lg:px-20"
       id="oss"
     >
-      <SectionHeader wordmark="Open Source" />
+      <SectionHeader id="oss-heading" wordmark="Open Source" />
 
       <motion.p
         {...fadeUp}

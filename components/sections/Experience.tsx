@@ -124,11 +124,12 @@ export default function Experience() {
 
   return (
     <section
+      aria-labelledby="experience-heading"
       className="relative bg-sheet px-6 py-24 text-onsheet md:px-12 lg:px-20"
       data-zone="sheet"
       id="experience"
     >
-      <SectionHeader wordmark="Experience" />
+      <SectionHeader id="experience-heading" wordmark="Experience" />
 
       {/* Indented to where the content sat beside the old folio rail */}
       <div className="lg:pl-[106px]">

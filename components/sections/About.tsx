@@ -38,11 +38,12 @@ const fadeUp = {
 export default function About() {
   return (
     <section
+      aria-labelledby="about-heading"
       className="relative bg-sheet px-6 py-24 text-onsheet md:px-12 lg:px-20"
       data-zone="sheet"
       id="about"
     >
-      <SectionHeader wordmark="About" />
+      <SectionHeader id="about-heading" wordmark="About" />
 
       {/* Indented to where the content sat beside the old folio rail */}
       <div className="lg:pl-[106px]">

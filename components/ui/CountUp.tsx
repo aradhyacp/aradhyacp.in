@@ -43,9 +43,14 @@ export default function CountUp({
     return () => controls.stop();
   }, [inView, value, suffix, decimals, reducedMotion]);
 
+  // The animated copy starts at 0 and is client-only, so expose the final
+  // value as text for screen readers and crawlers.
   return (
-    <span className={className} ref={ref}>
-      {`0${suffix}`}
-    </span>
+    <>
+      <span aria-hidden="true" className={className} ref={ref}>
+        {`0${suffix}`}
+      </span>
+      <span className="sr-only">{`${value.toFixed(decimals)}${suffix}`}</span>
+    </>
   );
 }
